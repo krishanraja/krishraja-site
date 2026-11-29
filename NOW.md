@@ -28,6 +28,7 @@ Event organisers and leaders checking who Krish is. It sends the right visitor t
 
 Lifecycle: live at https://www.krishraja.com, deployed by Vercel from `main`. The detail is in `README.md`; each session's closeout note folds into this file from `now-notes/` on main (`.github/workflows/closeout-fold.yml`); the notes before 14 Nov are kept verbatim in `docs/history/now-notes/`.
 
+- the North Star now names what it serves above it (the Serves line Krish approved on 2026-11-29), so the auditor's vision check can trace its number to the Ikigai or the priority ladder. (2026-11-29)
 - The proof-feed test now pins retired-names.json by its sha256, the same hash the ai-harness kill list pins for the voice check, so a change to the retired names fails npm test until both pins move together. docs/proof-feed.md says who reads the feed today (the voice check reads retired-names.json; nothing fetches proof.json yet), and the README has a section on the site's place in the fleet, with the missing return path for booked talks named as a proposal for Krish. (2026-11-29)
 - Documentation checked against the code. The README now says what the site does in Krish's second brain, names the two profile pages and the three Vercel functions, lists `discovery.ts` and `enquiry-address.json` in the copy table, and lists `hero:check` and `profiles:check`; CLAUDE.md lists those checks, what CI runs, and the enquiry and proof-feed docs. The stale Lovable plan (`.lovable/plan.md`, which described components deleted on 13 Nov) is gone, and decorative divider lines in comments became plain comments with the same words. Every relative link and backticked path in the docs resolves, apart from canon and generated references to other repositories. (2026-11-29)
 - Built the approved contact and leadership designs. Both layouts give email the primary position and offer advisory, publishing and call booking as secondary links. All five leadership badges fit on two rows on phones down to 320px. The unit suite, production build, 11 responsive hero checks and 79 mobile checks passed locally. (2026-11-21)
@@ -60,7 +61,7 @@ Lifecycle: live at https://www.krishraja.com, deployed by Vercel from `main`. Th
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-11-29): On main, set NOW.md's frontmatter repo to krishanraja/krishraja-site and roll the older "Where it is right now" bullets into docs/history, edits a branch may not make.
+- Next (2026-11-29): none from this change.
 - Mark confirmed bookings `booked` in `public.site_enquiries` (or tell Control Center to), so the North Star number is real.
 - Paste the 3 Dec Lightning Lesson's Maven link, title and line into `lessons.upcoming` once it exists in Maven.
 - krishraja.ai and www.krishraja.ai redirect permanently (308) to www.krishraja.com, keeping the path, on Vercel since 14 Nov 2026 (Krish moved the domain's nameservers to Vercel; read back that night: `/thinking?x=1` lands on www.krishraja.com with 200). The old copy of the site it served is gone. (2026-11-14)
