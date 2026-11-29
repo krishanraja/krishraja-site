@@ -44,7 +44,7 @@ const PROOF = resolve(root, 'public/proof.json');
 const RETIRED = resolve(root, 'project-documentation/retired-names.json');
 const RETIRED_HEADLINES = resolve(root, 'project-documentation/retired-headlines.json');
 
-/* ------------------------------------------------------------------ meta */
+/* meta */
 
 // Every value is escaped: "B&T" or a quote in a title would otherwise break the tag.
 const esc = (v: string) =>
@@ -110,7 +110,7 @@ const metaBlock = (profile?: DiscoveryProfile): string => {
   ].join('\n');
 };
 
-/* --------------------------------------------------------------- json-ld */
+/* json-ld */
 
 // Nothing here fabricates a rating, a review count or a venture count. The
 // properties that must never appear are listed in
@@ -254,7 +254,7 @@ const jsonLdBlock = (profile?: DiscoveryProfile): string =>
     '    </script>',
   ].join('\n');
 
-/* ------------------------------------------------------------- prerender */
+/* prerender */
 
 // The page is a React app, and most AI crawlers (GPTBot, ClaudeBot,
 // PerplexityBot) read the HTML without running JavaScript, so to them #root
@@ -313,7 +313,7 @@ const prerenderBlock = (): string => {
   ].join('\n');
 };
 
-/* -------------------------------------------------------------- llms.txt */
+/* llms.txt */
 
 const bullet = (w: { name: string; qualifier?: string; detail: string }) => {
   const head = w.qualifier ? `**${w.name}** (${w.qualifier})` : `**${w.name}**`;
@@ -392,7 +392,7 @@ const llmsTxt = (): string => {
   ].join('\n');
 };
 
-/* ------------------------------------------------------------ proof.json */
+/* proof.json */
 
 // The approved proof, machine-readable, for Control Center, the pitch writers
 // and the voice check: everything here is already published on the site, read
@@ -478,7 +478,7 @@ const proofJson = (): string => {
   return JSON.stringify(feed, null, 2) + '\n';
 };
 
-/* ------------------------------------------------------- site.webmanifest */
+/* site.webmanifest */
 
 // Was hand-kept and had drifted: it named the site "Builder of AI Products"
 // and carried a theme colour nothing else used.
@@ -505,7 +505,7 @@ const webmanifest = (): string =>
     2,
   ) + '\n';
 
-/* ----------------------------------------------------------- sitemap.xml */
+/* sitemap.xml */
 
 const sitemapXml = (): string =>
   [
@@ -532,7 +532,7 @@ const sitemapXml = (): string =>
     '',
   ].join('\n');
 
-/* ------------------------------------------------------------------ main */
+/* main */
 
 const replaceBetween = (source: string, marker: string, body: string): string => {
   const start = `<!-- content:${marker}:start -->`;

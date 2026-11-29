@@ -446,10 +446,10 @@ export interface SectionLink {
   readonly section: SectionHeader;
 }
 
-/* ---------------------------------------------------------------------------
+/*
  * The homepage built on 9 Nov 2026: loader, the three ways in, the live
  * channel and the enquiry form. Section framing stays SectionHeader.
- * ------------------------------------------------------------------------ */
+ */
 
 /** One of the three ways in. The card anatomy is fixed: label, title, one line, one button. */
 export interface HomeOption {

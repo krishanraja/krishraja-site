@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { home, site } from '@/content';
 
-/* ------------------------------------------------------------------ buttons */
+/* buttons */
 
 type Tone = 'dark' | 'white' | 'mint' | 'accent' | 'outline';
 
@@ -26,7 +26,7 @@ export const Btn = ({
   return <button type="button" className={cls} onClick={onClick}>{inner}</button>;
 };
 
-/* ------------------------------------------------------------------ reveals */
+/* reveals */
 
 /** Adds `.in` to every `.h-r` under the page once it scrolls into view. Starts after the loader. */
 export const useReveals = (enabled: boolean) => {
@@ -45,7 +45,7 @@ export const useReveals = (enabled: boolean) => {
   }, [enabled]);
 };
 
-/* ------------------------------------------------------------------ loader */
+/* loader */
 
 const seen = () => { try { return sessionStorage.getItem('kr-loaded') === '1'; } catch { return false; } };
 

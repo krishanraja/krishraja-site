@@ -7,10 +7,43 @@ There is exactly one thing sold here, Mindmake, and it is sold on
 [mindmake.co](https://mindmake.co) rather than on this site. No prices appear in
 this repo.
 
+**What it does for Krish.** In his AI second brain this repository is an engine, not a brain
+structure or a consultant. It is his public face and the one approved record of what may be said
+about him: each piece he publishes lands on it with no extra step, and every speaking enquiry is
+counted. It serves the job of using what is around him better, turning the talks, sessions and
+pieces he already has into bookings.
+
+## Its place in the fleet
+
+The site is one of Krish's repositories, and four links tie it to the rest:
+
+1. **Enquiries.** The enquiry form, every email link and every Calendly link post one row to
+   `/api/enquiry`, which forwards it to Control Center, where it lands in his Pipeline. A row he
+   marks `booked` is what the North Star counts (`docs/NORTH_STAR.md`, `docs/enquiry-trace.md`).
+2. **The approved record.** `public/proof.json` (`docs/proof-feed.md`) and
+   `project-documentation/retired-names.json` are what anyone writing in his name should check
+   against: the figures, sessions and appearances the site publishes, and the names that must
+   not come back. Control Center's voice check applies `retired-names.json` at the hash the
+   ai-harness kill list pins; nothing reads `proof.json` yet.
+3. **The live channel.** `/api/live` reads Make Your Mind Up's feed and YouTube channel, so the
+   homepage window shows the latest pieces.
+4. **Subscribe referrals.** Both subscribe links carry `utm_source=krishraja.com` and three more
+   tags from one constant in `src/content/site.ts`, so growth-makeyourmindup, which counts new
+   subscribers, can tell which came from this site.
+
+**The gap, a proposal for Krish:** nothing comes back the other way yet. A talk booked from an
+enquiry counts only when he marks the row `booked` by hand, and an organiser's questions never
+reach the site's copy. One option is for Control Center to suggest `booked` on his one list when a
+speaking enquiry's event appears in his calendar, with his tap still deciding.
+
 ## Stack
 
-Vite 5, React 18, TypeScript, Tailwind CSS 3, shadcn/ui. Single page. Deployed as a static
-build.
+Vite 5, React 18, TypeScript, Tailwind CSS 3, shadcn/ui. Deployed by Vercel from `main` as a
+static build. The homepage is one page with short section addresses (`/thinking` and the rest);
+the executive profile (`/executive-profile`) and the AI keynote speaker page
+(`/ai-keynote-speaker`) have their own generated HTML. Three Vercel functions sit beside it:
+`api/contact.js` (sends the enquiry form), `api/enquiry.js` (counts enquiries,
+`docs/enquiry-trace.md`) and `api/live.js` (the live channel).
 
 Desktop and mobile render as two separate component trees, swapped whole by
 `useIsMobileResolved()` in `src/pages/Index.tsx`. Both trees read the same copy.
@@ -43,6 +76,8 @@ npm run links:check    # requests every external URL in the content layer
 npm run generate   # regenerate meta, JSON-LD, llms.txt, sitemap.xml, webmanifest
 npm run media      # rebuild public/media/ from the masters in public/files/ (slow)
 npm run brand      # favicons, app icons and the share card, from the bitmoji
+npm run hero:check     # the hero at phone and desktop sizes, after a build (starts its own preview)
+npm run profiles:check # each profile address serves its own HTML, after a build
 ```
 
 ## Where copy lives
@@ -62,6 +97,8 @@ npm run brand      # favicons, app icons and the share card, from the bitmoji
 | `portfolio.ts` | Mindmake, its three branches and the other builds. Not rendered; feeds `llms.txt` |
 | `contact.ts` | The four ways in |
 | `links.ts` | The short section addresses (`/thinking` and the rest) |
+| `discovery.ts` | The executive profile and AI keynote speaker pages |
+| `enquiry-address.json` | The one published enquiry address, read by the form and `api/contact.js` |
 | `nav.ts` | Navigation, dock and footer labels |
 
 Every module is annotated with its type from `src/content/types.ts`, so a missing field is
