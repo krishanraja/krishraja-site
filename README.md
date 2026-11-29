@@ -7,6 +7,29 @@ There is exactly one thing sold here, Mindmake, and it is sold on
 [mindmake.co](https://mindmake.co) rather than on this site. No prices appear in
 this repo.
 
+## Its place in the fleet
+
+The site is one of Krish's repositories, and four links tie it to the rest:
+
+1. **Enquiries.** The enquiry form, every email link and every Calendly link post one row to
+   `/api/enquiry`, which forwards it to Control Center, where it lands in his Pipeline. A row he
+   marks `booked` is what the North Star counts (`docs/NORTH_STAR.md`, `docs/enquiry-trace.md`).
+2. **The approved record.** `public/proof.json` (`docs/proof-feed.md`) and
+   `project-documentation/retired-names.json` are what anyone writing in his name should check
+   against: the figures, sessions and appearances the site publishes, and the names that must
+   not come back. Control Center's voice check applies `retired-names.json` at the hash the
+   ai-harness kill list pins; nothing reads `proof.json` yet.
+3. **The live channel.** `/api/live` reads Make Your Mind Up's feed and YouTube channel, so the
+   homepage window shows the latest pieces.
+4. **Subscribe referrals.** Both subscribe links carry `utm_source=krishraja.com` and three more
+   tags from one constant in `src/content/site.ts`, so growth-makeyourmindup, which counts new
+   subscribers, can tell which came from this site.
+
+**The gap, a proposal for Krish:** nothing comes back the other way yet. A talk booked from an
+enquiry counts only when he marks the row `booked` by hand, and an organiser's questions never
+reach the site's copy. One option is for Control Center to suggest `booked` on his one list when a
+speaking enquiry's event appears in his calendar, with his tap still deciding.
+
 ## Stack
 
 Vite 5, React 18, TypeScript, Tailwind CSS 3, shadcn/ui. Single page. Deployed as a static
