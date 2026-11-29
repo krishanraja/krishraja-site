@@ -4,6 +4,8 @@ Status: Current
 Owner: Krish Raja
 Last verified: 2026-10-18
 
+Serves: Mindmake, the mission rung of the priority ladder: confirmed paid speaking bookings from event organisers who find his talks on krishraja.com and ask in one place.
+
 > By February 2027, krishraja.com is the reason event organisers book Krish: they find the talks, the rooms that changed their minds, and one way to ask.
 
 Set by Krish on 18 October 2026. It is not reached yet. It is what every session in this repository works toward.
