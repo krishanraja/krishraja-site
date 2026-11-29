@@ -1,4 +1,0 @@
-Status: The proof-feed test now pins retired-names.json by its sha256, the same hash the ai-harness kill list pins for the voice check, so a change to the retired names fails npm test until both pins move together. docs/proof-feed.md says who reads the feed today (the voice check reads retired-names.json; nothing fetches proof.json yet), and the README has a section on the site's place in the fleet, with the missing return path for booked talks named as a proposal for Krish.
-Changed: Retired-names pin (kept byte-exact on every checkout by .gitattributes), proof-feed readers and the README's fleet section; npm run typecheck, npm test and npm run build pass.
-Next: On main, set NOW.md's frontmatter repo to krishanraja/krishraja-site and roll the older "Where it is right now" bullets into docs/history, edits a branch may not make.
-North Star check (2026-11-29): holds.
