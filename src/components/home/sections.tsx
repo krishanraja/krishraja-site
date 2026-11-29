@@ -16,7 +16,7 @@ import { speakerProfile } from '@/content/discovery';
 
 type Tree = { mobile: boolean };
 const d = (ms: number): CSSProperties => ({ ['--d' as string]: `${ms}ms` });
-/* ------------------------------------------------------------------ hero */
+/* hero */
 
 const TrustStrip = () => (
   <div className="h-exp" data-trust-strip>
@@ -77,7 +77,7 @@ export const HomeHero = ({ mobile }: Tree) => {
   );
 };
 
-/* ------------------------------------------------------------------ three ways in */
+/* three ways in */
 
 export const WaysIn = ({ mobile }: Tree) => {
   const ask = useAsk();
@@ -139,7 +139,7 @@ const OnScreenVideo = ({ src, poster }: { src: string; poster: string }) => {
   return <video ref={setEl} className="bg" muted loop playsInline preload="none" poster={poster} aria-hidden />;
 };
 
-/* ------------------------------------------------------------------ live channel */
+/* live channel */
 
 const fmtDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
@@ -195,7 +195,7 @@ export const Channel = ({ mobile }: Tree) => {
   );
 };
 
-/* ------------------------------------------------------------------ in public */
+/* in public */
 
 export const InPublic = ({ mobile }: Tree) => {
   const [filter, setFilter] = useState<string>('all');
@@ -262,7 +262,7 @@ export const InPublic = ({ mobile }: Tree) => {
   );
 };
 
-/* ------------------------------------------------------------------ sessions */
+/* sessions */
 
 export const Sessions = ({ mobile }: Tree) => {
   const enquire = useAsk();

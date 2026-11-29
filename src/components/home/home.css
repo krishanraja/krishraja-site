@@ -191,7 +191,7 @@
 .home--m .h-acts { flex-direction: column; align-items: stretch; width: 100%; }
 .home--m .h-acts .h-btn { width: 100%; }
 
-/* ---------- loader ---------- */
+/* loader */
 .h-loader { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; background: #0a0a0a; color: #fff; border-radius: 0 0 2rem 2rem; transition: transform .75s cubic-bezier(.22,1,.36,1); font-family: 'Onest', system-ui, sans-serif; }
 .h-loader.out { transform: translateY(-100%); }
 .h-loader .c { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; text-align: center; transition: opacity .5s, transform .5s; }
@@ -205,7 +205,7 @@
 .h-loader .row { display: flex; justify-content: space-between; font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: rgba(255,255,255,.45); }
 .h-loader .row span:last-child { color: rgba(255,255,255,.8); font-variant-numeric: tabular-nums; }
 
-/* ---------- hero ---------- */
+/* hero */
 .h-hero { position: relative; background-color: #fbfaf8; background-image: radial-gradient(rgba(17,17,17,.09) 1px, transparent 1.3px), radial-gradient(60% 50% at 90% 0%, rgba(207,128,71,.10), transparent 70%), radial-gradient(50% 45% at 0% 100%, rgba(127,240,198,.10), transparent 70%); background-size: 22px 22px, 100% 100%, 100% 100%; border-radius: 0 0 2rem 2rem; overflow: hidden; }
 .h-hero .grid { display: flex; flex-direction: column; gap: 2rem; padding-top: 5.5rem; padding-bottom: 3rem; }
 .home--d .h-hero .grid { padding-top: 7rem; padding-bottom: 4rem; }
@@ -225,7 +225,7 @@
 .h-exp li { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; }
 .h-exp img { display: block; height: auto; max-height: 1.35rem; width: auto; max-width: 100%; filter: grayscale(1) contrast(1.2); opacity: .85; }
 
-/* ---------- brain ---------- */
+/* brain */
 .h-brain { position: relative; background: var(--ink); color: #fff; border-radius: var(--r-card); overflow: hidden; height: 34rem; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); touch-action: pan-y; }
 .home--d .h-brain { height: min(40rem, calc(100vh - 10rem)); min-height: 32rem; }
 .h-brain canvas { position: absolute; inset: 0; }
@@ -236,7 +236,7 @@
 .h-lobe.on i { background: var(--accent); }
 .home--m .h-lobe { display: none; }
 
-/* ---------- three ways in ---------- */
+/* three ways in */
 .h-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
 .home--d .h-opts { gap: 1.5rem; }
 /* Three across only when a card is wide enough for its button on one line; one column below that. */
@@ -269,7 +269,7 @@
 .home--m .h-opt .h-btn { padding-left: 1.05rem; gap: .5rem; font-size: .8125rem; }
 @media (hover: hover) and (pointer: fine) { .h-opt { transition: transform .4s var(--ease-hover); } .h-opt:hover { transform: translateY(-6px); } }
 
-/* ---------- rails (mobile tree only) ---------- */
+/* rails (mobile tree only) */
 /* overflow-y must be hidden: overflow-x:auto alone computes overflow-y to auto, and the reveal's
    translateY gives the rail a few pixels of vertical overflow, so a vertical swipe that starts on a
    card scrolled the rail instead of the page. pan-y keeps the page's vertical scroll. */
@@ -281,7 +281,7 @@
 .home--m .h-swipe { display: block; }
 .h-dark .h-swipe { color: rgba(255,255,255,.5); }
 
-/* ---------- live channel ---------- */
+/* live channel */
 .h-live { background: var(--ink); color: #fff; border-radius: var(--r-card); padding: 2.25rem 1.25rem; }
 .home--d .h-live { padding: 4rem 3rem; }
 .h-live .mast { display: flex; flex-direction: column; gap: .9rem; min-width: 0; }
@@ -309,7 +309,7 @@
 .home--m .h-live .foot { flex-direction: column; align-items: stretch; }
 .h-live .stamp { color: rgba(255,255,255,.5); }
 
-/* ---------- in public ---------- */
+/* in public */
 .h-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; max-width: 36rem; margin-bottom: 1.75rem; }
 .home--m .h-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .h-choices button { height: 2.75rem; min-height: 44px; padding: 0 .75rem; border-radius: 9999px; font-size: .8125rem; font-weight: 500; box-shadow: inset 0 0 0 1px var(--line); color: rgba(17,17,17,.7); background: transparent; white-space: nowrap; border: 0; cursor: pointer; transition: background .25s, color .25s; }
@@ -332,7 +332,7 @@
 .home--d .h-piece p { min-height: calc(2em * 1.45); }
 @media (hover: hover) and (pointer: fine) { .h-piece:hover .shot img { transform: scale(1.035); } }
 
-/* ---------- sessions ---------- */
+/* sessions */
 .h-sessions .wrap { display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
 .home--d .h-sessions .wrap { grid-template-columns: 7fr 4fr; gap: 4rem; align-items: start; }
 .h-sessions .wrap > * { min-width: 0; }
@@ -360,10 +360,10 @@
 .h-setlist .go svg { width: 1rem; height: 1rem; }
 @media (hover: hover) and (pointer: fine) { .h-setlist a:hover::before { opacity: 1; } .h-setlist a:hover .go { transform: translateX(4px); } }
 
-/* ---------- in public: two rows on desktop, the rest behind one button ---------- */
+/* in public: two rows on desktop, the rest behind one button */
 .h-more { display: flex; justify-content: center; margin-top: 2rem; }
 
-/* ------------------------------------------------------------------ title reveal (BlockTitle) */
+/* title reveal (BlockTitle) */
 /* Hidden until the reveal observer reaches it, then each line is wiped in by a bar. */
 .h-blk:not(.in) { visibility: hidden; }
 .blk-line { display: block; }

@@ -82,7 +82,7 @@ const need = (src: string, out: string, label: string, recipe: unknown = null) =
   return true;
 };
 
-/* ----------------------------------------------------------------- slides */
+/* slides */
 
 for (const slide of deck.slides) {
   const src = resolve(FILES, 'slides', slide.source);
@@ -98,7 +98,7 @@ for (const slide of deck.slides) {
   }
 }
 
-/* -------------------------------------------------- attendee brand logos */
+/* attendee brand logos */
 
 /**
  * Twenty-eight employer marks for the Lightning Lessons strip, sized by area
@@ -153,7 +153,7 @@ for (const brand of lessons.attendees) {
   built.push(`brands/${brand.slug}.webp`);
 }
 
-/* ------------------------------------------------------------ appearances */
+/* appearances */
 
 /**
  * The manifest is the authority on which captures may be published. Parsed
@@ -212,7 +212,7 @@ for (const item of appearances.items) {
   }
 }
 
-/* ------------------------------------------------------------------ done  */
+/* done */
 
 if (check) {
   if (missing.length) {

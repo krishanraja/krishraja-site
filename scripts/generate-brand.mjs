@@ -30,7 +30,7 @@ const MASTER = resolve(root, 'src/assets/krish_bitmoji.jpg');
 const MINT = '#7ff0c6';
 const INK = '#0a0a0a';
 
-/* ---------------------------------------------------------- the cutout */
+/* the cutout */
 
 // The master is a bitmoji on white. Flood-fill the white from the edges so the
 // background goes and the white of the eyes stays.
@@ -60,7 +60,7 @@ const cutout = async () => {
   return sharp(data, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
 };
 
-/* ------------------------------------------------------------ the icons */
+/* the icons */
 
 // A mint disc with the bitmoji rising out of the bottom of it: the face fills
 // the disc, so it still reads as a face at 16 pixels.
@@ -110,7 +110,7 @@ const ico = (pngs) => {
   return Buffer.concat([head, ...pngs.map((p) => p.buf)]);
 };
 
-/* ------------------------------------------------------------- the card */
+/* the card */
 
 const card = async (figurePng) => {
   // Inlined: a page set from a string has no origin, so it may not load file:// fonts.
@@ -152,7 +152,7 @@ const card = async (figurePng) => {
   return sharp(png).png({ compressionLevel: 9, palette: false }).toBuffer();
 };
 
-/* ------------------------------------------------------------------ main */
+/* main */
 
 const figure = await cutout();
 

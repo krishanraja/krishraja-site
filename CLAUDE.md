@@ -149,7 +149,12 @@ npm run links:check    # requests every external URL in the content layer
 npm run generate   # regenerate index.html meta, llms.txt, sitemap.xml, webmanifest
 npm run media      # transcode public/files/ masters into public/media/ (slow, run by hand)
 npm run brand      # favicons, app icons and the 1200x630 share card, from the bitmoji (run by hand)
+npm run hero:check     # the hero at eleven sizes, 320px to 1440px; after a build, starts its own preview
+npm run profiles:check # /executive-profile and /ai-keynote-speaker serve their own HTML; after a build
 ```
+
+CI (`.github/workflows/ci.yml`) runs `npm test`, `npm run typecheck`, `npm run lint`,
+`npm run build`, `npm run profiles:check` and `npm run hero:check` on every pull request and every push to main.
 
 ## `npx tsc --noEmit` checks nothing. Use `npm run typecheck`.
 
@@ -522,3 +527,5 @@ These are not oversights. Each was removed on purpose and must not come back.
 
 - `project-documentation/POSITIONING.md`: the spine, approved meta, retired names and spines
 - `project-documentation/FACTS.md`: every number with its source, and the unresolved conflicts
+- `docs/enquiry-trace.md`: how the form sends and how enquiries are counted
+- `docs/proof-feed.md`: `public/proof.json`, the approved proof feed, and who reads it

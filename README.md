@@ -7,6 +7,12 @@ There is exactly one thing sold here, Mindmake, and it is sold on
 [mindmake.co](https://mindmake.co) rather than on this site. No prices appear in
 this repo.
 
+**What it does for Krish.** In his AI second brain this repository is an engine, not a brain
+structure or a consultant. It is his public face and the one approved record of what may be said
+about him: each piece he publishes lands on it with no extra step, and every speaking enquiry is
+counted. It serves the job of using what is around him better, turning the talks, sessions and
+pieces he already has into bookings.
+
 ## Its place in the fleet
 
 The site is one of Krish's repositories, and four links tie it to the rest:
@@ -32,8 +38,12 @@ speaking enquiry's event appears in his calendar, with his tap still deciding.
 
 ## Stack
 
-Vite 5, React 18, TypeScript, Tailwind CSS 3, shadcn/ui. Single page. Deployed as a static
-build.
+Vite 5, React 18, TypeScript, Tailwind CSS 3, shadcn/ui. Deployed by Vercel from `main` as a
+static build. The homepage is one page with short section addresses (`/thinking` and the rest);
+the executive profile (`/executive-profile`) and the AI keynote speaker page
+(`/ai-keynote-speaker`) have their own generated HTML. Three Vercel functions sit beside it:
+`api/contact.js` (sends the enquiry form), `api/enquiry.js` (counts enquiries,
+`docs/enquiry-trace.md`) and `api/live.js` (the live channel).
 
 Desktop and mobile render as two separate component trees, swapped whole by
 `useIsMobileResolved()` in `src/pages/Index.tsx`. Both trees read the same copy.
@@ -66,6 +76,8 @@ npm run links:check    # requests every external URL in the content layer
 npm run generate   # regenerate meta, JSON-LD, llms.txt, sitemap.xml, webmanifest
 npm run media      # rebuild public/media/ from the masters in public/files/ (slow)
 npm run brand      # favicons, app icons and the share card, from the bitmoji
+npm run hero:check     # the hero at phone and desktop sizes, after a build (starts its own preview)
+npm run profiles:check # each profile address serves its own HTML, after a build
 ```
 
 ## Where copy lives
@@ -85,6 +97,8 @@ npm run brand      # favicons, app icons and the share card, from the bitmoji
 | `portfolio.ts` | Mindmake, its three branches and the other builds. Not rendered; feeds `llms.txt` |
 | `contact.ts` | The four ways in |
 | `links.ts` | The short section addresses (`/thinking` and the rest) |
+| `discovery.ts` | The executive profile and AI keynote speaker pages |
+| `enquiry-address.json` | The one published enquiry address, read by the form and `api/contact.js` |
 | `nav.ts` | Navigation, dock and footer labels |
 
 Every module is annotated with its type from `src/content/types.ts`, so a missing field is
