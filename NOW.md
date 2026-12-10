@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/krish-raja
 product: krishraja.com
-as_of: 2026-11-29
+as_of: 2026-12-10
 head: 952bf56
 lifecycle: live
 production_url: https://www.krishraja.com
@@ -22,12 +22,13 @@ krishraja.com, Krish Raja's personal site: what he has built, what he is buildin
 
 Event organisers and leaders checking who Krish is. It sends the right visitor to Mindmake.
 
-## Where it is right now (as of 2026-11-29)
+## Where it is right now (as of 2026-12-10)
 
 <!-- north-star-state {"week_of":"2026-11-16","week_target":"private","current":"private","current_as_of":"2026-11-16","current_source":"Control Center site_enquiries with status booked (krishraja.com's enquiries, marked by Krish)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Confirmed paid speaking bookings: at 0% of this week's target (figures private). Everything else pauses unless it moves the number.
 
 Lifecycle: live at https://www.krishraja.com, deployed by Vercel from `main`. The detail is in `README.md`; each session's closeout note folds into this file from `now-notes/` on main (`.github/workflows/closeout-fold.yml`); the notes before 14 Nov are kept verbatim in `docs/history/now-notes/`.
 
+- The line under "Your AI Chief of Staff." now reads "For commercial and operating leaders in media, entertainment, sport and creative businesses who owe their board an AI position." (also the /operate label), the credential reads "Content creator", every subscribe link goes to makeyourmindup.ai/go/subscribe?from=mm&src=krishraja-home, and "Book a call with me", "Book an immersion session" and both "Get in touch" buttons go to mindmake.co/?from=mm&src=krishraja-home and still count as `call` rows. Calendly is off the site. Tests 203, typecheck, lint, build, profiles:check, hero:check at 11 sizes and mobile:check 79 passed 0 failed. (2026-12-10)
 - the North Star now names what it serves above it (the Serves line Krish approved on 2026-11-29), so the auditor's vision check can trace its number to the Ikigai or the priority ladder. (2026-11-29)
 - The proof-feed test now pins retired-names.json by its sha256, the same hash the ai-harness kill list pins for the voice check, so a change to the retired names fails npm test until both pins move together. docs/proof-feed.md says who reads the feed today (the voice check reads retired-names.json; nothing fetches proof.json yet), and the README has a section on the site's place in the fleet, with the missing return path for booked talks named as a proposal for Krish. (2026-11-29)
 - Documentation checked against the code. The README now says what the site does in Krish's second brain, names the two profile pages and the three Vercel functions, lists `discovery.ts` and `enquiry-address.json` in the copy table, and lists `hero:check` and `profiles:check`; CLAUDE.md lists those checks, what CI runs, and the enquiry and proof-feed docs. The stale Lovable plan (`.lovable/plan.md`, which described components deleted on 13 Nov) is gone, and decorative divider lines in comments became plain comments with the same words. Every relative link and backticked path in the docs resolves, apart from canon and generated references to other repositories. (2026-11-29)
@@ -47,6 +48,7 @@ Lifecycle: live at https://www.krishraja.com, deployed by Vercel from `main`. Th
 
 ## What changed recently
 
+- 2026-12-10 Krish's brief of 10 Dec 2026. The homepage's speaking, immersion and general enquiry forms no longer open from those buttons, so they write anonymous `call` rows instead of named `enquiry` rows (docs/enquiry-trace.md).
 - 2026-11-29 Retired-names pin (kept byte-exact on every checkout by .gitattributes), proof-feed readers and the README's fleet section; npm run typecheck, npm test and npm run build pass.
 - 2026-11-29 README.md, CLAUDE.md, .lovable/plan.md removed, comment dividers in scripts/ and src/components/home/ and src/content/types.ts.
 - 2026-11-21 The browser test measures the default badge layout before changing the root font size for the separate accessibility check. This keeps a transient reflow in Android desktop-site mode out of the two-row measurement.
@@ -61,13 +63,13 @@ Lifecycle: live at https://www.krishraja.com, deployed by Vercel from `main`. Th
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-11-29): none from this change.
+- Next (2026-12-10): Krish confirms how a booking that starts on mindmake.co from this site (src=krishraja-home) gets marked `booked` in site_enquiries, since the homepage now records only the click.
 - Mark confirmed bookings `booked` in `public.site_enquiries` (or tell Control Center to), so the North Star number is real.
 - Paste the 3 Dec Lightning Lesson's Maven link, title and line into `lessons.upcoming` once it exists in Maven.
 - krishraja.ai and www.krishraja.ai redirect permanently (308) to www.krishraja.com, keeping the path, on Vercel since 14 Nov 2026 (Krish moved the domain's nameservers to Vercel; read back that night: `/thinking?x=1` lands on www.krishraja.com with 200). The old copy of the site it served is gone. (2026-11-14)
 - Re-run LinkedIn Post Inspector on the new card, and submit the sitemap in Google Search Console and Bing Webmaster Tools.
 - Months for the Dan Pratl, Justin Kramm and dothinkdo 2026 appearances and a year for the Captify hire, so In public is dated throughout.
-- North Star check (2026-11-29): holds.
+- North Star check (2026-12-10): holds.
 
 ## Read next
 
