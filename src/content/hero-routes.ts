@@ -4,7 +4,7 @@ import { lessons } from './lessons';
 const toolkit = site.links.mindmake + '/2-minute-ai-upgrade-toolkit';
 
 export const heroRoutes = [
-  { id: 'media', short: 'Media', title: 'Subscribe to Make Your Mind Up', detail: 'My media channel', href: site.links.content },
+  { id: 'media', short: 'Media', title: 'Subscribe to Make Your Mind Up', detail: 'My media channel', href: site.links.subscribe },
   { id: 'immersion', short: 'Immersion', title: 'See an AI Immersion Session', detail: 'One-off drop-in · For your team', href: '#' + lessons.id },
   { id: 'sprint', short: 'Sprint', title: 'Explore the AI Brain Sprint', detail: '30 days · Build with me', href: site.links.mindmake },
   { id: 'ongoing', short: 'Ongoing', title: 'Discuss a longer-term engagement', detail: 'Ongoing advisory', href: null },

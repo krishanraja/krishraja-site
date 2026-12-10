@@ -15,6 +15,9 @@
 import { chromium, devices } from 'playwright';
 
 const URL = process.argv[2] ?? 'http://127.0.0.1:4173/';
+// site.links.booking in src/content/site.ts. This script runs under plain Node,
+// which cannot import the TypeScript content layer.
+const BOOKING = 'https://mindmake.co/?from=mm&src=krishraja-home';
 const EXECUTABLE = process.env.CHROMIUM_PATH ?? '/opt/pw-browsers/chromium';
 
 const failures = [];
@@ -271,16 +274,20 @@ for (const [name, profile] of phones) {
     rails.filter((r) => !r.overflowing).map((r) => r.id).join('; '),
   );
 
-  // The contact sheet is the site's one ask. It has to open.
-  const contactButton = page.locator('[role="navigation"] button').last();
-  await contactButton.click();
-  await page.waitForTimeout(600);
-  const sheetOpen = await page.evaluate(
-    () => document.querySelector('dialog[open], [role="dialog"]') !== null,
+  // The dock's contact slot is the site's one ask. Since 10 Dec 2026 (Krish) it
+  // goes to the booking address on mindmake.co, site.links.booking, instead of
+  // opening the enquiry form, so it must be that link and open in a new tab.
+  const contactSlot = page.locator('[role="navigation"][aria-label] a').last();
+  const slot = {
+    label: (await contactSlot.innerText()).trim(),
+    href: await contactSlot.getAttribute('href'),
+    target: await contactSlot.getAttribute('target'),
+  };
+  check(
+    slot.label === 'Get in touch' && slot.href === BOOKING && slot.target === '_blank',
+    `${name}: the dock's Get in touch goes to the booking address`,
+    `${slot.label} -> ${slot.href}`,
   );
-  check(sheetOpen, `${name}: the contact sheet opens from the dock`);
-  await page.keyboard.press('Escape');
-  await page.waitForTimeout(400);
 
   // Nothing invented. The eyebrow labels are gone from every section header.
   const invented = await page.evaluate(() => {

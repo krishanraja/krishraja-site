@@ -329,13 +329,16 @@ media query.
 
 "Work with me" was section 9 until 12 August 2026. It was a whole section explaining one
 card whose button linked to themindmaker.ai, which is what Contact does in a single row,
-so it folded in there. "Get in touch" opens the enquiry form. The delivery and email-app
-paths are documented in `docs/enquiry-trace.md`.
+so it folded in there. "Get in touch", "Book an immersion session" and "Book a call with me"
+go to the booking address on mindmake.co, `site.links.booking` (Krish, 2026-12-10); until then
+"Get in touch" opened the enquiry form, which the hero's longer-term engagement route and the
+profile pages still open. The delivery and email-app paths are documented in
+`docs/enquiry-trace.md`.
 
 ## Enquiries are counted server-side: `api/enquiry.js`
 
-The enquiry form, every email link and every Calendly link post one row to
-`/api/enquiry`, which validates it and forwards it to a Control Center route with a
+The enquiry form, every email link and every booking link (`site.links.booking`, Calendly
+until 10 Dec 2026) post one row to `/api/enquiry`, which validates it and forwards it to a Control Center route with a
 one-write bearer held only in server environment variables (`ENQUIRY_FORWARD_URL`,
 `ENQUIRY_FORWARD_BEARER`). No database address or key lives in this project, and the
 page never knows where rows go: **the build fails if the public script mentions a

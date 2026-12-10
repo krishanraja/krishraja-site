@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { nav } from '@/content';
-import { useAsk } from '@/components/home/EnquiryDialog';
+import { nav, site } from '@/content';
 import { icon as resolveIcon } from '@/lib/icon-map';
 
 const sections = nav.dockItems;
@@ -12,10 +11,10 @@ const sections = nav.dockItems;
  * "Get in touch" button, so the dock stood two rows tall, five of its nine
  * destinations sat off-screen, and it spent 110px of permanent height
  * restating headings the page shows anyway. Contact is the fifth slot and the
- * accent one, because the site has exactly one ask.
+ * accent one, because the site has exactly one ask. Since 10 Dec 2026 it links
+ * to the booking address on mindmake.co instead of opening the enquiry form.
  */
 const MobileActionDock = () => {
-  const ask = useAsk();
   const [activeId, setActiveId] = useState<string>(sections[0].id);
   const barRef = useRef<HTMLDivElement>(null);
 
@@ -92,17 +91,18 @@ const MobileActionDock = () => {
           );
         })}
 
-        <button
-          type="button"
-          onClick={() => ask()}
-          aria-label={nav.contactAria}
+        <a
+          href={site.links.booking}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-placement="dock"
           className="mobile-tap-spring flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[10px] font-semibold text-primary"
         >
           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground">
             <Mail className="h-3 w-3" strokeWidth={2.4} />
           </span>
           {nav.ctaLabel}
-        </button>
+        </a>
       </div>
     </div>
   );

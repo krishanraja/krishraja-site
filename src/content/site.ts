@@ -18,14 +18,23 @@ import enquiryAddress from './enquiry-address.json';
 const DOMAINS_LIVE = true;
 
 /**
- * Make Your Mind Up's subscribe page, tagged the way the publication engine
- * tags its own links (growth-makeyourmindup engine/route.py): source, medium,
- * campaign, and a lower-case utm_content per placement. Without the tags a
- * reader who subscribes from this site reads as unattributed. krishraja.com is
- * counted as an organic source (Krish, 2026-11-14, ruling 5.12, SYNTHESIS D9).
+ * Every subscribe link on the page: the hero's media route, the channel card
+ * and the Make Your Mind Up section (Krish, 2026-12-10). The go route tags the
+ * visit itself (it redirects with utm_source=mm, utm_medium=krishraja-home and
+ * utm_campaign=go-subscribe), so this page no longer adds a tag per placement.
+ * It replaced home.makeyourmindup.ai/subscribe with the four utm tags of
+ * ruling 5.12 (2026-11-14).
  */
-const subscribeFrom = (placement: string) =>
-  `https://home.makeyourmindup.ai/subscribe?utm_source=krishraja.com&utm_medium=referral&utm_campaign=growth&utm_content=${placement}`;
+const SUBSCRIBE = 'https://makeyourmindup.ai/go/subscribe?from=mm&src=krishraja-home';
+
+/**
+ * Where "Book a call with me", "Book an immersion session" and every "Get in
+ * touch" button go (Krish, 2026-12-10): Mindmake's front door, tagged as coming
+ * from this page. It replaced the Calendly intro call and the enquiry form. The
+ * enquiry trace counts a click on it as a `call` (src/lib/enquiry.ts), so it
+ * must stay distinct from the plain mindmake.co link, which is not counted.
+ */
+const BOOKING = 'https://mindmake.co/?from=mm&src=krishraja-home';
 
 const hosts = DOMAINS_LIVE
   ? {
@@ -212,17 +221,10 @@ export const site: SiteContent = {
     // `npm run links:check`. This is the owned channel page, and it is the
     // capture source the content index already records for this appearance.
     signalAndNoise: 'https://www.signalandnoise.ai/executive-voices',
-    // Pinned to the event type on Krish's instruction, 2026-08-29, so a booking
-    // lands on the intro call rather than a profile page the visitor still has
-    // to choose from. Verified 200 on the day it was set. The trade-off the
-    // account root avoided is real: renaming or retiring this event type WILL
-    // 404 the contact section, so re-verify it if the event is ever changed.
-    calendly: 'https://calendly.com/krish-raja/krish-raja',
-    // The two subscribe buttons: the "Your choice of engagement" card and the
-    // Make Your Mind Up section. One placement name each.
-    subscribe: {
-      build: subscribeFrom('home-build-card'),
-      live: subscribeFrom('home-live-section'),
-    },
+    // Was calendly.com/krish-raja/krish-raja, pinned to the intro call event
+    // type on 2026-08-29, until Krish moved booking to mindmake.co on
+    // 2026-12-10. Verified 200 on the day it was set.
+    booking: BOOKING,
+    subscribe: SUBSCRIBE,
   },
 };

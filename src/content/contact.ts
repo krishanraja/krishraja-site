@@ -47,9 +47,10 @@ export const contact: ContactContent = {
       external: true,
     },
     {
+      // Shown as its host only: the tracking query is for Mindmake, not the reader.
       action: 'Book a call with me',
-      detail: 'calendly.com/krish-raja/krish-raja',
-      href: site.links.calendly,
+      detail: new URL(site.links.booking).host,
+      href: site.links.booking,
       icon: 'calendar',
       external: true,
     },

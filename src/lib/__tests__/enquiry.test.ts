@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { enquiryRow, shouldRecord } from '../enquiry';
+import { contact, home, site } from '@/content';
+import { enquiryRow, shouldRecord, traceKind } from '../enquiry';
 
 /**
  * The row the page posts to /api/enquiry must pass that endpoint and the table
@@ -46,6 +47,22 @@ describe('enquiry trace', () => {
   it('records the referring host only, and never its own host', () => {
     stub('/', 'https://www.krishraja.com/thinking');
     expect(enquiryRow('email', 'copy').referrer_host).toBeNull();
+  });
+
+  // Ruling (Krish, 2026-12-10): "Book a call with me", "Book an immersion
+  // session" and "Get in touch" all go to the tagged mindmake.co address, which
+  // replaced Calendly. A click on any of them must still be a counted call.
+  it('counts the booking address as a call, and the plain mindmake.co link as nothing', () => {
+    expect(site.links.booking).toBe('https://mindmake.co/?from=mm&src=krishraja-home');
+    const bookCall = contact.links.find((l) => l.action === 'Book a call with me');
+    const immersion = home.practice.options.find((o) => o.id === 'speaking');
+    expect(bookCall?.href).toBe(site.links.booking);
+    expect(immersion?.href).toBe(site.links.booking);
+    expect(traceKind(site.links.booking)).toBe('call');
+    expect(traceKind(site.links.mindmake)).toBeNull();
+    expect(traceKind(`${site.links.mindmake}/`)).toBeNull();
+    expect(traceKind(`mailto:${site.email}?subject=Hi`)).toBe('email');
+    expect(traceKind('https://calendly.com/krish-raja/krish-raja')).toBeNull();
   });
 
   it('never sends status, booking fields or notes, which the policy refuses', () => {

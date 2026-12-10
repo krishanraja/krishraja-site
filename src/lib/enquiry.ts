@@ -10,7 +10,9 @@
  *   enquiry  the form was completed and the email written (name, event, date
  *            and message, exactly as typed; nothing else about the reader)
  *   email    the published address was opened or copied
- *   call     the booking link was opened
+ *   call     the booking link was opened: site.links.booking, the tagged
+ *            mindmake.co address behind "Book a call with me", "Book an
+ *            immersion session" and "Get in touch" (Calendly until 10 Dec 2026)
  *
  * Fire and forget: a failed post never blocks the mail app or the link. Only the
  * production hosts post, so local builds, previews and the mobile check stay
@@ -86,21 +88,29 @@ const placementOf = (el: Element): string => {
 };
 
 /**
+ * Which intent a link's href is, if any. The booking address carries its own
+ * query, so the plain mindmake.co link ("See the advisory practice") is not a
+ * call and is not counted.
+ */
+export const traceKind = (href: string): Exclude<EnquiryKind, 'enquiry'> | null => {
+  if (href.toLowerCase().startsWith(`mailto:${site.email}`.toLowerCase())) return 'email';
+  if (href.replace(/\/$/, '').startsWith(site.links.booking.replace(/\/$/, ''))) return 'call';
+  return null;
+};
+
+/**
  * One listener for every email and booking link, on both trees, so a new
  * button anywhere is counted without anyone remembering to wire it.
  */
 export const installEnquiryTrace = () => {
   if (typeof document === 'undefined') return;
-  const mail = `mailto:${site.email}`.toLowerCase();
-  const call = site.links.calendly.replace(/\/$/, '');
   document.addEventListener(
     'click',
     (e) => {
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
       if (!a) return;
-      const href = a.getAttribute('href') ?? '';
-      if (href.toLowerCase().startsWith(mail)) recordEnquiry('email', placementOf(a));
-      else if (href.replace(/\/$/, '').startsWith(call)) recordEnquiry('call', placementOf(a));
+      const kind = traceKind(a.getAttribute('href') ?? '');
+      if (kind) recordEnquiry(kind, placementOf(a));
     },
     true,
   );

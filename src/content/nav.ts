@@ -50,6 +50,4 @@ export const nav: NavContent = {
     { id: 'the-thinking', label: 'Thinking', icon: 'monitor' },
     { id: 'selected-work', label: 'In public', icon: 'award' },
   ],
-  contactAria: 'Contact options',
-
 };

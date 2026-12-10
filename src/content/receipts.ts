@@ -78,7 +78,7 @@ export const receipts: ReceiptsContent = {
   credentials: [
     'Founder, mind/make OS',
     'Media 30 Under 30, Strategy',
-    'Content creator (9k subscribers)',
+    'Content creator',
     'Harvard Business School (Finance)',
     'Masters (Interaction Design)',
     'Qualified in Teaching, Linguistics, Music, Psychology, Computing',

@@ -25,23 +25,28 @@ const renderedLines = paragraph => paragraph.evaluate(element => {
   return lines.map(line => line.words.join(' '));
 });
 
-async function checkLead(page, label, exactLines = false) {
+// operate.title in src/content/operate.ts, Krish's line of 2026-12-10. It
+// replaced the two-part "The pace of change is intense. I'm here to help."
+const lead = 'For commercial and operating leaders in media, entertainment, sport and creative businesses who owe their board an AI position.';
+// site.links.booking in src/content/site.ts, where every "Get in touch" goes.
+const booking = 'https://mindmake.co/?from=mm&src=krishraja-home';
+
+async function checkLead(page, label) {
   const lines = await renderedLines(page.locator('#hero .mp-sub'));
-  assert.equal(lines.join(' '), "The pace of change is intense. I'm here to help.", label);
-  assert(lines.at(-1).endsWith("I'm here to help."), label + ' split the final phrase: ' + lines.join(' | '));
-  if (exactLines) assert.deepEqual(lines, ['The pace of change is intense.', "I'm here to help."], label + ' did not keep the two thoughts on separate lines');
+  assert.equal(lines.join(' '), lead, label);
   const hierarchy = await page.locator('#hero .mp-sub').evaluate(element => {
-    const context = element.querySelector('.mp-context');
-    const promise = element.querySelector('.mp-promise');
+    const line = element.querySelector('.mp-context');
     return {
-      context: parseFloat(getComputedStyle(context).fontSize),
-      promise: parseFloat(getComputedStyle(promise).fontSize),
+      h1: parseFloat(getComputedStyle(element.closest('#hero').querySelector('h1')).fontSize),
+      line: parseFloat(getComputedStyle(line).fontSize),
+      fits: element.scrollWidth <= element.clientWidth + 1,
       routeIsGrouped: element.closest('.mp-decision')?.querySelector('.mr-route') !== null,
       bridgeWidth: element.closest('.mp-decision')?.querySelector('.mp-bridge')?.getBoundingClientRect().width ?? 0,
     };
   });
-  assert(hierarchy.promise >= hierarchy.context * 1.45, label + ' lost the editorial type hierarchy');
-  assert(hierarchy.routeIsGrouped, label + ' separated the reassurance from the route selector');
+  assert(hierarchy.h1 >= hierarchy.line * 1.45, label + ' lost the type hierarchy under the H1');
+  assert(hierarchy.fits, label + ' pushed the line under the H1 sideways');
+  assert(hierarchy.routeIsGrouped, label + ' separated the line under the H1 from the route selector');
   assert(hierarchy.bridgeWidth >= 40, label + ' lost the copper bridge into the selector');
 }
 
@@ -100,7 +105,7 @@ try {
       const open = stage.getByRole('button', { name:'Open my brain' });
       await open.waitFor();
       await page.evaluate(() => document.fonts.ready);
-      await checkLead(page, width + (mobile ? 'px portrait' : 'px desktop'), true);
+      await checkLead(page, width + (mobile ? 'px portrait' : 'px desktop'));
       assert.equal(await page.locator('#hero .mr-index').count(), 6);
       assert.equal(await page.locator('#hero .mr-index[type="button"]').count(), 6);
       assert.deepEqual(await page.locator('#hero .mr-index').allTextContents(),
@@ -174,12 +179,19 @@ try {
       assert.equal(page.url(), routeUrl);
       assert.equal(await page.locator('#hero .mr-mainlink').getAttribute('data-route'), 'immersion');
       await page.locator('#hero .mr-mainlink').click();
-      const sessionContact = page.locator('#lightning-lessons').getByRole('button',{name:'Get in touch'});
-      await sessionContact.evaluate(el => el.scrollIntoView({ block:'center' }));
+      // Get in touch leaves for the booking address on mindmake.co (Krish,
+      // 2026-12-10) instead of opening the form, so it is checked, not followed.
+      const sessionContact = page.locator('#lightning-lessons').getByRole('link',{name:'Get in touch'});
+      assert.equal(await sessionContact.getAttribute('href'), booking);
+      assert.equal(await sessionContact.getAttribute('target'), '_blank');
+      // The form is still the longer-term engagement route's: check its delivery from there.
+      await page.locator('#hero [data-route="ongoing"].mr-index').evaluate(el => el.scrollIntoView({ block:'center' }));
       await page.waitForTimeout(900);
-      await sessionContact.evaluate(el => el.click());
+      await page.locator('#hero [data-route="ongoing"].mr-index').click();
+      assert.equal(await page.locator('#hero .mr-mainlink').getAttribute('data-route'), 'ongoing');
+      await page.locator('#hero .mr-mainlink').evaluate(el => el.click());
       const dialog = page.getByRole('dialog');
-      assert.equal(await dialog.locator('.mr-context').textContent(),'AI Immersion Session');
+      assert.equal(await dialog.locator('.mr-context').textContent(),'Longer-term engagement');
       assert.equal(await dialog.locator('.mr-emailto strong').innerText(),'krish@mindmake.co');
       const contactRoute = await contactRequested;
       const submit = dialog.locator('button[type=submit]');
