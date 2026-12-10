@@ -17,9 +17,11 @@ pieces he already has into bookings.
 
 The site is one of Krish's repositories, and four links tie it to the rest:
 
-1. **Enquiries.** The enquiry form, every email link and every Calendly link post one row to
+1. **Enquiries.** The enquiry form, every email link and every booking link post one row to
    `/api/enquiry`, which forwards it to Control Center, where it lands in his Pipeline. A row he
    marks `booked` is what the North Star counts (`docs/NORTH_STAR.md`, `docs/enquiry-trace.md`).
+   The booking link is `mindmake.co/?from=mm&src=krishraja-home` since 10 Dec 2026, behind "Book a
+   call with me", "Book an immersion session" and "Get in touch"; it replaced Calendly.
 2. **The approved record.** `public/proof.json` (`docs/proof-feed.md`) and
    `project-documentation/retired-names.json` are what anyone writing in his name should check
    against: the figures, sessions and appearances the site publishes, and the names that must
@@ -27,9 +29,13 @@ The site is one of Krish's repositories, and four links tie it to the rest:
    ai-harness kill list pins; nothing reads `proof.json` yet.
 3. **The live channel.** `/api/live` reads Make Your Mind Up's feed and YouTube channel, so the
    homepage window shows the latest pieces.
-4. **Subscribe referrals.** Both subscribe links carry `utm_source=krishraja.com` and three more
-   tags from one constant in `src/content/site.ts`, so growth-makeyourmindup, which counts new
-   subscribers, can tell which came from this site.
+4. **Subscribe referrals.** All three subscribe links (the hero's media route and both Subscribe
+   buttons) go to `makeyourmindup.ai/go/subscribe?from=mm&src=krishraja-home`, one constant in
+   `src/content/site.ts` (Krish, 2026-12-10). The go route redirects with `utm_source=mm`,
+   `utm_medium=krishraja-home` and `utm_campaign=go-subscribe`, so growth-makeyourmindup, which
+   counts new subscribers, can tell which came from this site, but no longer which button: the
+   per-placement `utm_content` of ruling 5.12 went with the old `home.makeyourmindup.ai/subscribe`
+   links.
 
 **The gap, a proposal for Krish:** nothing comes back the other way yet. A talk booked from an
 enquiry counts only when he marks the row `booked` by hand, and an organiser's questions never

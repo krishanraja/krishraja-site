@@ -5,7 +5,7 @@ Added: 14 November 2026 (fleet integration audit). Rebuilt server-side the same 
 
 The North Star is confirmed paid speaking bookings (`docs/NORTH_STAR.md`). An
 enquiry used to leave no trace: the form only writes an email in the reader's own
-mail app, and the email and Calendly links are plain links. Now each of those
+mail app, and the email and booking links are plain links. Now each of those
 moments becomes one row in a table Control Center can read.
 
 The first version wrote to the database from the browser, which put the database
@@ -16,7 +16,9 @@ server variable (`scripts/public-script-guard.ts`, run by `vite.config.ts`).
 
 ## Contact form delivery
 
-The desktop header, mobile dock, immersion session and longer-term engagement open the same form. The speaking card also asks for the event and date. A submission is addressed to the published mailbox in `src/content/enquiry-address.json`.
+The hero's longer-term engagement route opens the form on the homepage, and each profile page opens it for its own ask (`/ai-keynote-speaker` as the speaking form, which also asks for the event and date; `/executive-profile` for a leadership or advisory brief). A submission is addressed to the published mailbox in `src/content/enquiry-address.json`.
+
+Until 10 December 2026 the mobile dock's "Get in touch", the sessions section's "Get in touch" and the "Book an immersion session" card opened this form too (as a general, an immersion and a speaking enquiry). Krish moved all three, and "Book a call with me", to the booking address on mindmake.co that day (`site.links.booking`, `https://mindmake.co/?from=mm&src=krishraja-home`), which replaced the Calendly intro call.
 
 `GET /api/contact` reports whether this deployment can send. With a production sending-only `RESEND_API_KEY` for the verified domain, a visitor's explicit submission posts to `/api/contact`. The server sets the recipient and uses the visitor's address for replies. It acknowledges the submission after the provider returns a message ID. Retries of the same draft use the same idempotency key. A provider receipt confirms acceptance for delivery.
 
@@ -69,7 +71,7 @@ The row it forwards:
 |---|---|---|
 | `enquiry` | the speaking form is completed and the email written | `name`, `event`, `event_when`, `message`, exactly as typed |
 | `email` | a `mailto:` link to the published address is opened, or the address is copied | none |
-| `call` | a link to the Calendly booking page is opened | none |
+| `call` | a link to the booking address is opened: `https://mindmake.co/?from=mm&src=krishraja-home`, behind "Book a call with me", "Book an immersion session" and both "Get in touch" buttons (Calendly until 10 December 2026) | none |
 
 Every row also carries `placement` (the section id the link sat in, `ask-form`,
 or `copy`), `landing` (the path the visitor arrived on, e.g. `/lessons`) and
@@ -78,6 +80,19 @@ or `copy`), `landing` (the path the visitor arrived on, e.g. `/lessons`) and
 `email` and `call` are intents. Someone can open the mail app and never send, so
 they are a ceiling, not a count of enquiries. An `enquiry` row is the stronger
 signal: the reader wrote the email, though they may still not press send.
+
+**Since 10 December 2026 the homepage's main asks are `call` rows, not `enquiry`
+rows.** "Book an immersion session" (placement `build`), the sessions section's
+"Get in touch" (`lightning-lessons`) and the dock's "Get in touch" (`dock`) used to
+write `enquiry` rows with a name and an event when the form was sent (`ask-form`,
+`immersion`, `general`). They now write an anonymous `call` row on the click, and
+the conversation happens on mindmake.co, which this table does not see. So
+`call_opens` before and after that date are not like for like, homepage `enquiry`
+rows now come only from the longer-term engagement route, and a booking that
+starts on mindmake.co is counted only when Krish marks a row `booked` or adds one.
+The plain `https://mindmake.co` link ("See the advisory practice") is not counted,
+before or since: the trace matches the booking address with its query
+(`traceKind` in `src/lib/enquiry.ts`, tested in `src/lib/__tests__/enquiry.test.ts`).
 
 ## Where rows end up, and how to count
 

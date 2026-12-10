@@ -133,7 +133,7 @@ const evidence = appearances.items.filter((a) => a.href);
 // Unlike the page, the generated files keep it after the date passes, so they
 // stay deterministic; clearing it in lessons.ts takes it out of both.
 const upcoming = isAnnounced(lessons.upcoming) ? lessons.upcoming : null;
-const booking = contact.links.find((l) => l.href === site.links.calendly);
+const booking = contact.links.find((l) => l.href === site.links.booking);
 
 // The live channel, in its own words from home.ts: the line under its name and
 // the series it runs, e.g. "follow.the.money (Mon)".
@@ -465,7 +465,7 @@ const proofJson = (): string => {
     })),
     contact: {
       email: site.email,
-      booking: site.links.calendly,
+      booking: site.links.booking,
       enquiryForm: `${site.url}/${sectionLinks.find((l) => l.section.id === contact.id)?.path ?? ''}`,
     },
     retired: {

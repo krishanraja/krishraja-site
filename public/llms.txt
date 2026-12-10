@@ -76,7 +76,7 @@ MA Design Strategy (Distinction), University for the Creative Arts. BA English L
 
 ## Contact
 
-- [Subscribe to Make Your Mind Up](https://makeyourmindup.ai)
+- [Subscribe to Make Your Mind Up](https://makeyourmindup.ai/go/subscribe?from=mm&src=krishraja-home)
 - [See an AI Immersion Session](https://www.krishraja.com/lessons)
 - [Explore the AI Brain Sprint](https://mindmake.co)
 - [Discuss a longer-term engagement](mailto:krish@mindmake.co?subject=Longer-term%20engagement)
@@ -85,4 +85,4 @@ MA Design Strategy (Distinction), University for the Creative Arts. BA English L
 
 krish@mindmake.co · krishraja.com · linkedin.com/in/krish-raja
 
-Book a call with me: https://calendly.com/krish-raja/krish-raja
+Book a call with me: https://mindmake.co/?from=mm&src=krishraja-home

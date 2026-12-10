@@ -84,8 +84,8 @@ interface EngagementFit {
   readonly close: string;
 }
 
+/** The section's title is the line under the hero's H1, so the hero and /operate say the same thing. */
 export interface OperateContent extends SectionHeader {
-  readonly titleParts: readonly [string, string];
   readonly pillars: readonly Pillar[];
 }
 
@@ -361,7 +361,6 @@ export interface NavContent {
   readonly linkedInAria: string;
   readonly dockAria: string;
   readonly dockItems: readonly DockItem[];
-  readonly contactAria: string;
 }
 
 /** One employer or engagement, as prose for llms.txt. */
@@ -429,9 +428,10 @@ export interface SiteContent {
     readonly content: string;
     readonly ctrl: string;
     readonly signalAndNoise: string;
-    readonly calendly: string;
-    /** The tagged subscribe address for each of the two subscribe buttons. */
-    readonly subscribe: { readonly build: string; readonly live: string };
+    /** Book a call, book an immersion session, get in touch: one address, counted as a `call`. */
+    readonly booking: string;
+    /** The one subscribe address, for the hero's media route and both Subscribe buttons. */
+    readonly subscribe: string;
   };
 }
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import BlockTitle from './BlockTitle';
 import { ArrowUpRight } from 'lucide-react';
-import { appearances, hero, home, lessons, operate, type ChannelItem } from '@/content';
+import { appearances, hero, home, lessons, operate, site, type ChannelItem } from '@/content';
 import { asset } from '@/lib/asset-map';
 import { useMobileViewportHeight } from '@/hooks/use-mobile';
 import { sectionIdForPath } from '@/hooks/use-land-on-section';
@@ -31,8 +31,7 @@ const TrustStrip = () => (
 
 const HeroLead = () => (
   <p className="mp-sub">
-    <span className="mp-context">{operate.titleParts[0]}</span>
-    <span className="mp-promise">{operate.titleParts[1]}</span>
+    <span className="mp-context">{operate.title}</span>
   </p>
 );
 
@@ -265,7 +264,6 @@ export const InPublic = ({ mobile }: Tree) => {
 /* sessions */
 
 export const Sessions = ({ mobile }: Tree) => {
-  const enquire = useAsk();
   // The next session, once Krish has announced it in src/content/lessons.ts.
   // Read on mount, so it never shows after it has started.
   const [next] = useState(() => (isAhead(lessons.upcoming, Date.now()) ? lessons.upcoming : null));
@@ -278,7 +276,7 @@ export const Sessions = ({ mobile }: Tree) => {
         </div>
         <div className="wrap">
           <div>
-            {mobile && <div className="mr-session-cta"><Btn label={routeCopy.contact} onClick={() => enquire('immersion')} /></div>}
+            {mobile && <div className="mr-session-cta"><Btn label={routeCopy.contact} href={site.links.booking} external /></div>}
             <ol className={`h-setlist${next ? ' has-next' : ''}`}>
               {next && (
                 <li className="h-r next">
@@ -305,7 +303,7 @@ export const Sessions = ({ mobile }: Tree) => {
             <aside className="mr-session-card" aria-label={routeCopy.immersion}>
               <img src="/media/home/stage.jpg" loading="lazy" alt="" />
               <div><h3>{routeCopy.sessionInvite}</h3><p>{routeCopy.sessionLine}</p>
-                <Btn label={routeCopy.contact} tone="white" onClick={() => enquire('immersion')} />
+                <Btn label={routeCopy.contact} tone="white" href={site.links.booking} external />
               </div>
             </aside>
           )}
