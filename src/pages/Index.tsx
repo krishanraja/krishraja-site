@@ -15,6 +15,28 @@ import MobileIndex from '@/components/mobile/MobileIndex';
 import { useIsMobileResolved } from '@/hooks/use-mobile';
 import { useLandOnSection } from '@/hooks/use-land-on-section';
 
+/**
+ * The desktop page as people see it once the loader has gone: every section in
+ * order, then the footer. Exported so scripts/generate-static.mts can render
+ * the same words into public/index.md.
+ */
+export const DesktopPage = () => (
+  <>
+    <main id="main" tabIndex={-1}>
+      <HomeHero mobile={false} />
+      <WaysIn mobile={false} />
+      <SlideDeck />
+      <Channel mobile={false} />
+      <InPublic mobile={false} />
+      <Sessions mobile={false} />
+      <ProofPoints />
+      <Contact />
+    </main>
+
+    <Footer />
+  </>
+);
+
 const DesktopIndex = () => {
   useEffect(() => {
     const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
@@ -38,18 +60,7 @@ const DesktopIndex = () => {
         <PageLoader onDone={() => setReady(true)} />
         <a href="#main" className="skip-link">{nav.skipLink}</a>
 
-        <main id="main" tabIndex={-1}>
-          <HomeHero mobile={false} />
-          <WaysIn mobile={false} />
-          <SlideDeck />
-          <Channel mobile={false} />
-          <InPublic mobile={false} />
-          <Sessions mobile={false} />
-          <ProofPoints />
-          <Contact />
-        </main>
-
-        <Footer />
+        <DesktopPage />
       </div>
     </AskProvider>
   );

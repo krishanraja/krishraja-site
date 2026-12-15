@@ -6,8 +6,9 @@
 
 Krish Raja is an AI-native commercial strategy leader and the founder of Mindmake. Sixteen years scaling commercial businesses across Microsoft, Nine Entertainment, SingTel and Captify. He now builds the AI systems that run commercial engines in content, media and IP businesses.
 
-- [Executive profile](https://www.krishraja.com/executive-profile). Krish Raja’s executive profile for senior leadership and advisory roles in creative, media and entertainment technology. See his record at Nine, Captify and Nexxen.
-- [AI keynote speaker](https://www.krishraja.com/ai-keynote-speaker). Book Krish Raja for an AI keynote. Watch his leadership demo, explore talks on AI and the future of work, and see his Sydney Opera House speaking experience.
+- [Krish Raja](https://www.krishraja.com/index.md) (https://www.krishraja.com/)
+- [Executive profile](https://www.krishraja.com/executive-profile.md) (https://www.krishraja.com/executive-profile). Krish Raja’s executive profile for senior leadership and advisory roles in creative, media and entertainment technology. See his record at Nine, Captify and Nexxen.
+- [AI keynote speaker](https://www.krishraja.com/ai-keynote-speaker.md) (https://www.krishraja.com/ai-keynote-speaker). Book Krish Raja for an AI keynote. Watch his leadership demo, explore talks on AI and the future of work, and see his Sydney Opera House speaking experience.
 
 - Headline: AI-Native Commercial Strategy Leader
 - Founder of Mindmake (https://mindmake.co)

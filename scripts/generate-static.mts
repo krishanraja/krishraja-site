@@ -4,6 +4,9 @@
  *   index.html      meta tags and both JSON-LD blocks, between markers
  *   public/llms.txt the whole file
  *   public/sitemap.xml the whole file
+ *   public/index.md, public/<profile>.md   Markdown copies of the pages
+ *   public/llms-full.txt the three Markdown copies, one after another
+ *   vercel.json     the headers that serve the Markdown copies
  *
  * Runs automatically before `npm run build`. Never hand-edit the outputs.
  *
@@ -31,6 +34,9 @@ import { heroRoutes, routeCopy } from '../src/content/hero-routes.js';
 import { deck } from '../src/content/deck.js';
 import { discoveryProfiles, type DiscoveryProfile } from '../src/content/discovery.js';
 import DiscoveryDocument from '../src/components/DiscoveryDocument.js';
+import { DesktopPage } from '../src/pages/Index.js';
+import { AskProvider } from '../src/components/home/EnquiryDialog.js';
+import { markupToMarkdown } from './markdown-mirror.js';
 import { isAnnounced, longDate } from '../src/lib/upcoming.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,6 +49,82 @@ const MANIFEST = resolve(root, 'public/site.webmanifest');
 const PROOF = resolve(root, 'public/proof.json');
 const RETIRED = resolve(root, 'project-documentation/retired-names.json');
 const RETIRED_HEADLINES = resolve(root, 'project-documentation/retired-headlines.json');
+const LLMS_FULL = resolve(root, 'public/llms-full.txt');
+const VERCEL = resolve(root, 'vercel.json');
+
+/* markdown copies */
+
+// Each page has a Markdown copy at <page>.md (the homepage at /index.md), for
+// answer engines that read Markdown more reliably than a React page. The copy
+// is converted mechanically from the markup the page itself renders, so it
+// carries the same words in the same order and nothing a reader does not see.
+const mdUrl = (profile?: DiscoveryProfile) => site.url + (profile ? profile.path : '/index') + '.md';
+const htmlUrl = (profile?: DiscoveryProfile) => (profile ? site.url + profile.path : site.canonical);
+const mdFile = (profile?: DiscoveryProfile) => 'public' + (profile ? profile.path : '/index') + '.md';
+
+export const profileMarkup = (profile: DiscoveryProfile): string =>
+  renderToStaticMarkup(createElement(DiscoveryDocument, { profile }));
+
+/**
+ * The homepage as people see it once it has loaded: the desktop tree's
+ * sections and footer, rendered on the server. The components read a few
+ * browser globals while they render (the address, a media query, whether the
+ * tab is visible), so a still, desktop-sized, motion-allowed browser stands in
+ * for the duration and is taken away again.
+ */
+export const homeMarkup = (): string => {
+  const g = globalThis as Record<string, unknown>;
+  const stand: Record<string, unknown> = {
+    matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }),
+    innerWidth: 1280,
+    innerHeight: 800,
+    location: { hash: '', pathname: '/', search: '', href: site.canonical },
+    document: { hidden: false, documentElement: { style: {} } },
+    window: g,
+  };
+  const added = Object.keys(stand).filter((k) => !(k in g));
+  for (const k of added) g[k] = stand[k];
+  const error = console.error;
+  // React's development warnings about a client-only page rendered on the
+  // server (useLayoutEffect, fetchPriority) are expected here and say nothing.
+  console.error = (...args: unknown[]) => { if (!/^Warning:/.test(String(args[0]))) error(...args); };
+  try {
+    return renderToStaticMarkup(createElement(AskProvider, null, createElement(DesktopPage)));
+  } finally {
+    console.error = error;
+    for (const k of added) delete g[k];
+  }
+};
+
+const homeMd = (): string => markupToMarkdown(homeMarkup(), htmlUrl());
+const profileMd = (profile: DiscoveryProfile): string => markupToMarkdown(profileMarkup(profile), htmlUrl(profile));
+
+const llmsFullTxt = (): string =>
+  [
+    { profile: undefined, md: homeMd() },
+    ...discoveryProfiles.map((profile) => ({ profile, md: profileMd(profile) })),
+  ]
+    .map(({ profile, md }) => `Source: ${htmlUrl(profile)}\nMarkdown: ${mdUrl(profile)}\n\n${md}`)
+    .join('\n---\n\n');
+
+// Only headers: the Markdown copies are served as Markdown, each naming its
+// page as canonical. Routing, rewrites and the build are left to Vercel's
+// defaults, as before this file existed.
+const vercelJson = (): string =>
+  JSON.stringify(
+    {
+      $schema: 'https://openapi.vercel.sh/vercel.json',
+      headers: [
+        { source: '/(.*)\\.md', headers: [{ key: 'Content-Type', value: 'text/markdown; charset=utf-8' }] },
+        ...[undefined, ...discoveryProfiles].map((profile) => ({
+          source: mdUrl(profile).slice(site.url.length),
+          headers: [{ key: 'Link', value: `<${htmlUrl(profile)}>; rel="canonical"` }],
+        })),
+      ],
+    },
+    null,
+    2,
+  ) + '\n';
 
 /* meta */
 
@@ -105,7 +187,8 @@ const metaBlock = (profile?: DiscoveryProfile): string => {
     `    <!-- Identity: every profile that is verifiably his -->`,
     ...site.sameAs.map((u) => `    <link rel="me" href="${esc(u)}" />`),
     ``,
-    `    <!-- A plain-text briefing for answer engines -->`,
+    `    <!-- The same page as Markdown, and a plain-text briefing, for answer engines -->`,
+    `    <link rel="alternate" type="text/markdown" href="${mdUrl(profile)}" />`,
     `    <link rel="alternate" type="text/plain" href="/llms.txt" title="${esc(site.name)}, briefing for AI assistants" />`,
   ].join('\n');
 };
@@ -339,7 +422,8 @@ const llmsTxt = (): string => {
     '',
     site.bio,
     '',
-    ...discoveryProfiles.map(p => `- [${p.label}](${site.url}${p.path}). ${p.description}`),
+    `- [${site.name}](${mdUrl()}) (${htmlUrl()})`,
+    ...discoveryProfiles.map(p => `- [${p.label}](${mdUrl(p)}) (${htmlUrl(p)}). ${p.description}`),
     '',
     `- Headline: ${site.spine}`,
     `- Founder of Mindmake (${site.links.mindmake})`,
@@ -582,9 +666,16 @@ export const artifacts = (): Artifact[] => {
     ...discoveryProfiles.map(profile => {
       const label = profile.path.slice(1) + '/index.html';
       const path = resolve(root, label);
-      return { path, label, expected: documentHtml(renderToStaticMarkup(createElement(DiscoveryDocument, { profile })), profile), actual: readOrNull(path) };
+      return { path, label, expected: documentHtml(profileMarkup(profile), profile), actual: readOrNull(path) };
     }),
     { path: LLMS, label: 'public/llms.txt', expected: llmsTxt(), actual: readOrNull(LLMS) },
+    { path: resolve(root, mdFile()), label: mdFile(), expected: homeMd(), actual: readOrNull(resolve(root, mdFile())) },
+    ...discoveryProfiles.map((profile) => {
+      const path = resolve(root, mdFile(profile));
+      return { path, label: mdFile(profile), expected: profileMd(profile), actual: readOrNull(path) };
+    }),
+    { path: LLMS_FULL, label: 'public/llms-full.txt', expected: llmsFullTxt(), actual: readOrNull(LLMS_FULL) },
+    { path: VERCEL, label: 'vercel.json', expected: vercelJson(), actual: readOrNull(VERCEL) },
     { path: SITEMAP, label: 'public/sitemap.xml', expected: sitemapXml(), actual: readOrNull(SITEMAP) },
     { path: MANIFEST, label: 'public/site.webmanifest', expected: webmanifest(), actual: readOrNull(MANIFEST) },
     { path: PROOF, label: 'public/proof.json', expected: proofJson(), actual: readOrNull(PROOF) },
