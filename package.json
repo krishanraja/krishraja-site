@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "generate": "tsx scripts/generate-static.mts",
-    "generate:check": "tsx scripts/generate-static.mts --check",
+    "generate": "tsx --tsconfig tsconfig.app.json --import ./scripts/asset-stubs.mjs scripts/generate-static.mts",
+    "generate:check": "tsx --tsconfig tsconfig.app.json --import ./scripts/asset-stubs.mjs scripts/generate-static.mts --check",
     "media": "tsx scripts/generate-media.mts",
     "media:check": "tsx scripts/generate-media.mts --check",
     "brand": "node scripts/generate-brand.mjs",

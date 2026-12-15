@@ -210,6 +210,22 @@ The favicon, app icons and `public/og-image.png` come from `npm run brand`, whic
 them from `src/assets/krish_bitmoji.jpg`. After re-rendering the card, bump the `?v=` on
 `site.ogImage`, or LinkedIn and WhatsApp keep showing the old one.
 
+Each page also has a **Markdown copy** for answer engines: `public/index.md`,
+`public/executive-profile.md` and `public/ai-keynote-speaker.md`, joined in
+`public/llms-full.txt`. They are converted mechanically by `scripts/markdown-mirror.ts`
+from the markup the page itself renders (the homepage from the desktop tree people see,
+not the crawler copy), so they carry the same words in the same order and nothing else;
+`markdown-mirror.test.ts` compares them word for word. Each page links its copy with
+`rel="alternate" type="text/markdown"`, `llms.txt` lists each copy beside its page, and the
+sitemap does not list them. `vercel.json` is generated too and holds only the headers that
+serve them as Markdown with their page as canonical. Never hand-edit any of them, and
+never write words into a copy that the page does not show.
+
+`middleware.ts` counts AI crawler visits (Vercel Routing Middleware, page paths and
+.md/.txt only). It posts host, path and the crawler's slug from `src/lib/ai-crawler.ts`
+to Control Center after the response, only when `AEO_CRAWLER_TOKEN` is set, and never
+changes or delays a response.
+
 `public/proof.json` is generated the same way: the approved proof as one machine-readable
 feed for Control Center and the engines, published facts only, plus the retired list. Its
 contract is `docs/proof-feed.md`.

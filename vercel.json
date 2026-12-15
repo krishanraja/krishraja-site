@@ -1,0 +1,41 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/(.*)\\.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/index.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.krishraja.com/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/executive-profile.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.krishraja.com/executive-profile>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/ai-keynote-speaker.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.krishraja.com/ai-keynote-speaker>; rel=\"canonical\""
+        }
+      ]
+    }
+  ]
+}
