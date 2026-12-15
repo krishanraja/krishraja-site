@@ -40,11 +40,19 @@ describe('Markdown copies', () => {
     expect(md).toContain(`# ${profile.headline}`);
   });
 
-  it('index.md has the words of the homepage people see, not the crawler summary', () => {
+  it('index.md has the words of the homepage people see', () => {
     const md = read('public/index.md');
     const words = visibleWords(homeMarkup());
     expect(words.length).toBeGreaterThan(500);
     expect(markdownWords(md)).toEqual(words);
+  });
+
+  it('the crawler copy in index.html has the words of the homepage people see, and index.md the same', () => {
+    const words = visibleWords(homeMarkup());
+    const served = visibleWords(prerender(read('index.html')));
+    expect(served.length).toBeGreaterThan(500);
+    expect(served).toEqual(words);
+    expect(markdownWords(read('public/index.md'))).toEqual(served);
   });
 
   it('every page links its copy, llms.txt lists each copy beside its page, and the sitemap does not', () => {

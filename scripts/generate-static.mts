@@ -36,7 +36,7 @@ import { discoveryProfiles, type DiscoveryProfile } from '../src/content/discove
 import DiscoveryDocument from '../src/components/DiscoveryDocument.js';
 import { DesktopPage } from '../src/pages/Index.js';
 import { AskProvider } from '../src/components/home/EnquiryDialog.js';
-import { markupToMarkdown } from './markdown-mirror.js';
+import { markupToMarkdown, markupToPlainHtml } from './markdown-mirror.js';
 import { isAnnounced, longDate } from '../src/lib/upcoming.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -341,60 +341,18 @@ const jsonLdBlock = (profile?: DiscoveryProfile): string =>
 
 // The page is a React app, and most AI crawlers (GPTBot, ClaudeBot,
 // PerplexityBot) read the HTML without running JavaScript, so to them #root
-// was empty. This is the same story in plain HTML: who he is, the record, the
-// rooms, how to book. React replaces it on mount, and until then it is
-// visually hidden with the screen-reader pattern, so nobody sees it flash.
-// Visitors without JavaScript can still follow every hero option.
+// was empty. This is the homepage people see, in plain HTML: the same words
+// in the same order, converted mechanically from the desktop tree that
+// public/index.md comes from, with nothing written only for a crawler. React
+// replaces it on mount, and until then it is visually hidden with the
+// screen-reader pattern, so nobody sees it flash.
 const heroDestinations = heroRoutes.map(route => ({
   ...route,
   url: route.href?.startsWith('#') ? `${site.url}/lessons` :
     route.href ?? `mailto:${site.email}?subject=${encodeURIComponent(routeCopy.ongoing)}`,
 }));
 
-const prerenderBlock = (): string => {
-  const li = (s: string) => `          <li>${s}</li>`;
-  const a = (href: string, text: string) => `<a href="${esc(href)}">${esc(text)}</a>`;
-  return [
-    '      <div class="prerender">',
-    `        <h1>${esc(site.name)}</h1>`,
-    `        <p>${esc(site.spine)}. ${esc(site.description)}</p>`,
-    '        <nav aria-label="Professional profiles">',
-    ...discoveryProfiles.map(p => `          ${a(p.path, p.label)}`),
-    '        </nav>',
-    `        <h2>${esc(routeCopy.region)}</h2>`,
-    '        <ul>',
-    ...heroDestinations.map(route => li(a(route.url, route.title))),
-    '        </ul>',
-    `        <h2>${esc(site.nowHeading)}</h2>`,
-    '        <ul>',
-    ...site.now.map((w) => li(`<strong>${esc(w.name)}</strong>: ${esc(w.detail)}`)),
-    '        </ul>',
-    '        <h2>Commercial track record</h2>',
-    '        <ul>',
-    ...receipts.roles.map((r) =>
-      li(`<strong>${esc(r.org)}</strong>${r.title ? `, ${esc(r.title)}` : ''}: ${esc(r.detail)}`),
-    ),
-    '        </ul>',
-    '        <h2>Speaking, podcasts and press</h2>',
-    '        <ul>',
-    ...evidence.map((x) => li(`${a(x.href!, x.title)}, ${esc(x.outlet)}${x.year ? `, ${x.year}` : ''}`)),
-    '        </ul>',
-    `        <h2>${a(site.links.content, channel.title)}</h2>`,
-    `        <p>${esc(channel.sub)} ${esc(channelSeries)}.</p>`,
-    `        <h2>${esc(lessons.title)}</h2>`,
-    `        <p>${esc(lessons.sub)}</p>`,
-    '        <ul>',
-    ...(upcoming ? [li(`${a(upcoming.link, upcoming.title)}, ${esc(longDate(upcoming))}`)] : []),
-    ...lessons.lessons.map((l) => li(`${a(l.link, l.title)}: ${esc(l.description)}`)),
-    '        </ul>',
-    `        <h2>${esc(contact.title)}</h2>`,
-    `        <p>${a(`mailto:${site.email}`, site.email)}${booking ? ` · ${a(booking.href, booking.action)}` : ''} · ${a(site.links.linkedin, 'LinkedIn')} · ${a(site.links.mindmake, 'Mindmake')}</p>`,
-    '        <nav>',
-    ...sectionLinks.map((l) => `          ${a(`/${l.path}`, l.section.title)}`),
-    '        </nav>',
-    '      </div>',
-  ].join('\n');
-};
+export const prerenderBlock = (): string => `      <div class="prerender">${markupToPlainHtml(homeMarkup())}</div>`;
 
 /* llms.txt */
 

@@ -201,10 +201,14 @@ which runs automatically before every build. Do not hand-edit them. Edit
 `src/content/site.ts` and run `npm run generate`.
 
 `index.html` also carries a **crawler copy** of the page inside `#root`, between
-`content:prerender` markers: who he is, the record, every appearance with its link, how to
-book. Most AI crawlers read HTML without running JavaScript, so without it they saw an
-empty page. React replaces it on mount and it is visually hidden until then. It is
-generated with everything else; never hand-edit it.
+`content:prerender` markers: the homepage people see, in plain HTML, converted mechanically
+by `scripts/markdown-mirror.ts` from the same desktop tree as `public/index.md`, so it has
+the same words in the same order and nothing written only for a crawler (Ruling, Krish,
+2026-12-15: the crawler copy carries the visible homepage's words, not a separate summary).
+Most AI crawlers read HTML without running JavaScript, so without it they saw an empty
+page. React replaces it on mount and it is visually hidden until then. It is generated with
+everything else, `markdown-mirror.test.ts` compares its words with the page's; never
+hand-edit it.
 
 The favicon, app icons and `public/og-image.png` come from `npm run brand`, which renders
 them from `src/assets/krish_bitmoji.jpg`. After re-rendering the card, bump the `?v=` on
@@ -213,8 +217,8 @@ them from `src/assets/krish_bitmoji.jpg`. After re-rendering the card, bump the 
 Each page also has a **Markdown copy** for answer engines: `public/index.md`,
 `public/executive-profile.md` and `public/ai-keynote-speaker.md`, joined in
 `public/llms-full.txt`. They are converted mechanically by `scripts/markdown-mirror.ts`
-from the markup the page itself renders (the homepage from the desktop tree people see,
-not the crawler copy), so they carry the same words in the same order and nothing else;
+from the markup the page itself renders (the homepage from the desktop tree people see),
+so they carry the same words in the same order and nothing else;
 `markdown-mirror.test.ts` compares them word for word. Each page links its copy with
 `rel="alternate" type="text/markdown"`, `llms.txt` lists each copy beside its page, and the
 sitemap does not list them. `vercel.json` is generated too and holds only the headers that
