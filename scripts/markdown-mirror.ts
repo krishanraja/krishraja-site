@@ -161,3 +161,56 @@ export const visibleWords = (html: string): string[] =>
     .join('')
     .split(/\s+/)
     .filter(Boolean);
+
+// The tags the crawler copy keeps: structure, links and emphasis. Everything
+// else (spans, images, icons, classes, handlers) is left out; its text stays.
+const KEEP = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'ul', 'ol', 'li', 'nav', 'section', 'header', 'footer', 'blockquote', 'strong', 'b', 'em', 'br']);
+const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/**
+ * Plain HTML for a rendered page: the same visible text, in the same order,
+ * with only headings, paragraphs, lists, links and emphasis kept. It is the
+ * homepage's crawler copy in index.html, so a crawler that does not run
+ * JavaScript reads the words people see and nothing else. Every other block
+ * becomes a div and every control becomes a span with a space either side,
+ * so `visibleWords` reads the same words from it as from the page.
+ */
+export const markupToPlainHtml = (html: string): string => {
+  let out = '';
+  const open: string[] = [];
+  for (const t of visibleTokens(html)) {
+    if (t.kind === 'text') { out += escapeHtml(t.text!); continue; }
+    const tag = t.tag!;
+    if (t.kind === 'open') {
+      if (tag === 'br') { out += '<br>'; continue; }
+      const kept = tag === 'a' ? (t.attrs!.href ? `a href="${t.attrs!.href.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"` : 'a')
+        : KEEP.has(tag) ? tag : BLOCK.has(tag) ? 'div' : /^(button|label|td|th)$/.test(tag) ? 'span' : '';
+      open.push(kept.split(' ')[0]);
+      if (kept === 'span') out += ' <span>';
+      else if (kept) out += `<${kept}>`;
+    } else {
+      if (tag === 'br') continue;
+      const kept = open.pop();
+      if (kept === 'span') out += '</span> ';
+      else if (kept) out += `</${kept}>`;
+    }
+  }
+  // Elements left with no words (a logo list, an image frame) go, keeping the
+  // break between the words either side of them.
+  for (let before = ''; before !== out; ) {
+    before = out;
+    out = out.replace(/<(em)>\s*<\/em>|<([a-z0-9]+)(?: [^>]*)?>(\s*)<\/\2>/g, (_, em, _tag, space) => (em ? '' : space || ' '));
+  }
+  // The page lays out the text either side of every tag but em apart (a list
+  // item, a label over its detail), so a reader that drops the tags without
+  // laying them out must still find a space there, never two words run on.
+  out = out
+    .replace(/([^\s>])(<(?!\/?em>)[^>]+>)/g, '$1 $2')
+    .replace(/(<(?!\/?em>)[^>]+>)([^\s<])/g, '$1 $2');
+  // A space the page puts between words sits outside the tags, not inside.
+  for (let before = ''; before !== out; ) {
+    before = out;
+    out = out.replace(/(<[a-z][^>]*>)( +)/g, '$2$1').replace(/( +)(<\/[a-z0-9]+>)/g, '$2$1');
+  }
+  return out.replace(/ {2,}/g, ' ');
+};
