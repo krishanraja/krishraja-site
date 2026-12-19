@@ -34,6 +34,20 @@ describe('POST /api/enquiry', () => {
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 
+  it('fails loudly in production while the store is not configured', async () => {
+    const fetchImpl = okFetch();
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const res = await call(
+      createHandler({ env: { VERCEL_ENV: 'production', ENQUIRY_FORWARD_URL: STORE.ENQUIRY_FORWARD_URL }, fetchImpl }),
+      request({ kind: 'call', placement: 'contact' }),
+    );
+    expect(res.statusCode).toBe(503);
+    expect(res.headers['x-enquiry-recorded']).toBe('no');
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(log).toHaveBeenCalledWith('enquiry not recorded: ENQUIRY_FORWARD_BEARER unset in production');
+    log.mockRestore();
+  });
+
   it('forwards one validated row with the bearer when configured', async () => {
     const fetchImpl = okFetch();
     const res = await call(

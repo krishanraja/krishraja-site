@@ -61,7 +61,9 @@ the Vercel project for Production:
 
 Neither has a `VITE_` prefix, so neither can reach the script. **While either is
 unset, the endpoint validates and answers `204` with `x-enquiry-recorded: no`,
-and forwards nothing.** Both are set in Production as of 14 November 2026, so a
+and forwards nothing.** On the production deployment it instead logs
+`enquiry not recorded: <variable> unset in production` and answers `503`, so a
+lost variable shows in the function logs rather than silently zeroing the count. Both are set in Production as of 14 November 2026, so a
 real enquiry answers `x-enquiry-recorded: yes`. A `502` means the forward was
 refused or unreachable; the function logs only the status.
 

@@ -12,7 +12,10 @@
  *
  * While either variable is unset the endpoint still validates the request and
  * answers 204 with `x-enquiry-recorded: no`, so the page behaves the same and
- * nothing is sent anywhere.
+ * nothing is sent anywhere. On the production deployment (VERCEL_ENV=production)
+ * that would drop every row while the page still looked fine, so there it logs
+ * an error naming the missing variable and answers 503 instead: the page posts
+ * fire and forget, so the visitor sees nothing, but the function logs do.
  *
  *   enquiry  the speaking form was completed (name and event required)
  *   email    the published address was opened or copied (no personal fields)
@@ -127,6 +130,12 @@ export function createHandler({ env = process.env, fetchImpl = fetch, now } = {}
     const bearer = env.ENQUIRY_FORWARD_BEARER;
     if (!url || !bearer) {
       res.setHeader('x-enquiry-recorded', 'no');
+      if (env.VERCEL_ENV === 'production') {
+        // Names only, never a value.
+        const missing = [!url && 'ENQUIRY_FORWARD_URL', !bearer && 'ENQUIRY_FORWARD_BEARER'].filter(Boolean).join(', ');
+        console.error(`enquiry not recorded: ${missing} unset in production`);
+        return res.status(503).end();
+      }
       return res.status(204).end();
     }
 
