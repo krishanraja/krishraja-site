@@ -1,5 +1,5 @@
-<!-- krish-repo-context:start brain=6010f5eab8de sha=2637e7fc7cc9 -->
-# krish-raja: operating context
+<!-- krish-repo-context:start brain=8c2dabed3d9e sha=b2ab162f3740 -->
+# krishraja-site: operating context
 
 Generated from the central ai-harness brain. This is a route inventory, not a certification of current architecture. Read the section for the work at hand; repository-owned sources establish current facts. The nightly publisher rechecks source paths and named commands. This file grants no product action or spending authority.
 
