@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/krish-raja
 product: krishraja.com
-as_of: 2026-12-19
+as_of: 2026-12-20
 head: 952bf56
 lifecycle: live
 production_url: https://www.krishraja.com
@@ -22,12 +22,13 @@ krishraja.com, Krish Raja's personal site: what he has built, what he is buildin
 
 Event organisers and leaders checking who Krish is. It sends the right visitor to Mindmake.
 
-## Where it is right now (as of 2026-12-19)
+## Where it is right now (as of 2026-12-20)
 
 <!-- north-star-state {"week_of":"2026-11-16","week_target":"private","current":"private","current_as_of":"2026-11-16","current_source":"Control Center site_enquiries with status booked (krishraja.com's enquiries, marked by Krish)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Confirmed paid speaking bookings: at 0% of this week's target (figures private). Everything else pauses unless it moves the number.
 
 Lifecycle: live at https://www.krishraja.com, deployed by Vercel from `main`. The detail is in `README.md`; each session's closeout note folds into this file from `now-notes/` on main (`.github/workflows/closeout-fold.yml`); the notes before 14 Nov are kept verbatim in `docs/history/now-notes/`.
 
+- Each client now loads the shared guidance once without a circular import. (2026-12-20)
 - /api/enquiry now answers 503 and logs which forward variable is missing when ENQUIRY_FORWARD_URL or ENQUIRY_FORWARD_BEARER is unset on the production deployment, instead of a silent 204 that would zero the enquiry count unseen; previews and local builds keep the 204. (2026-12-19)
 - Built, PR open on claude/aeo-decisions-2026-12-15. The hidden crawler copy in index.html is now the visible homepage in plain HTML, converted mechanically from the same desktop tree as public/index.md, with the same words in the same order and no new or reworded words; generate:check keeps it in sync and a test compares its words with the page's and with index.md. (2026-12-15)
 - Built, PR open on claude/gallant-heisenberg-dki52y. Markdown copies of the homepage and both profile pages (public/index.md, public/executive-profile.md, public/ai-keynote-speaker.md), converted mechanically from the markup each page renders and checked word for word against it by a test; llms-full.txt joins them; every page links its copy as text/markdown and llms.txt lists each copy beside its page; vercel.json holds only the Markdown headers; middleware.ts counts AI crawler visits (host, path, slug only) for Control Center once AEO_CRAWLER_TOKEN is set. Tests 236, typecheck, lint, build, generate:check, profiles:check, hero:check at 11 sizes and mobile:check 79 passed 0 failed. No new copy. (2026-12-15)
@@ -67,13 +68,13 @@ Lifecycle: live at https://www.krishraja.com, deployed by Vercel from `main`. Th
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-19): After merge, read the Vercel function logs for "enquiry not recorded" once to confirm production still forwards (a real row answers x-enquiry-recorded: yes).
+- Next (2026-12-20): Verify that the repository administration publisher sees no pending changes.
 - Mark confirmed bookings `booked` in `public.site_enquiries` (or tell Control Center to), so the North Star number is real.
 - Paste the 3 Dec Lightning Lesson's Maven link, title and line into `lessons.upcoming` once it exists in Maven.
 - krishraja.ai and www.krishraja.ai redirect permanently (308) to www.krishraja.com, keeping the path, on Vercel since 14 Nov 2026 (Krish moved the domain's nameservers to Vercel; read back that night: `/thinking?x=1` lands on www.krishraja.com with 200). The old copy of the site it served is gone. (2026-11-14)
 - Re-run LinkedIn Post Inspector on the new card, and submit the sitemap in Google Search Console and Bing Webmaster Tools.
 - Months for the Dan Pratl, Justin Kramm and dothinkdo 2026 appearances and a year for the Captify hire, so In public is dated throughout.
-- North Star check (2026-12-19): holds.
+- North Star check (2026-12-20): holds.
 
 ## Read next
 
