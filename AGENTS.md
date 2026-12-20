@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Read `CLAUDE.md` first: it is the operating contract for this repository.
+If your session starts here, follow the [operating contract](CLAUDE.md) before working. If Claude already loaded it, continue below.
 
 <!-- north-star:start -->
 ## North Star: read it first, every session
@@ -14,7 +14,7 @@ This repository's North Star is [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md): an a
 - Only Krish changes it.
 <!-- north-star:end -->
 
-<!-- krish-repo-admin:start brain=6010f5eab8de sha=0cc207a2c492 -->
+<!-- krish-repo-admin:start brain=8c2dabed3d9e sha=0cc207a2c492 -->
 ## Administer this repository
 
 Use `docs/HARNESS_CONTEXT.md` for the owning workflow, source of truth and checks. Preserve the goal and accepted decisions when a revision changes one part; explain material trade-offs. Verify the downstream result. Record corrections and observed outcomes through the existing capture path. Experimental results retain their conditions; inferred requirements remain proposals.
