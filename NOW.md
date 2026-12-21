@@ -28,6 +28,7 @@ Event organisers deciding who to book, and leaders checking who Krish is. A book
 
 The site is live at https://www.krishraja.com, deployed by Vercel from `main`. How it runs is in `README.md`; older state is in `docs/history/LOG.md`. A session's closeout note folds into this file from `now-notes/` on main (`.github/workflows/closeout-fold.yml`).
 
+- `npm audit` reads zero, down from 23 with 2 critical, after updates that include the page router every visitor loads. Every appearance linked on the site opens, except two hosts that refuse automated checks; the Balancing the Grind interview stays on the wall as a plain card because its page is gone. (2026-12-21)
 - **The count can miss a real booking.** It reads rows marked `booked` in `site_enquiries`, and Control Center has no button that sets it: Clear marks an enquiry replied and Purge marks it declined. A paid talk confirmed since 14 November stays out of the number until a session records it. The recovery is the Next line below.
 - **Asking works.** Each enquiry form sends email directly (`/api/contact` reported available on 21 December), and forms, email links and booking links are each recorded once through `/api/enquiry`.
 - **Only speaking enquiries reach Krish's one list.** Control Center matches the email subject "Speaking enquiry:", so a leadership or longer-term enquiry arrives in the inbox and is stored, and never becomes a list item.
@@ -36,6 +37,7 @@ The site is live at https://www.krishraja.com, deployed by Vercel from `main`. H
 
 ## What changed recently
 
+- 2026-12-21 a fleet check found known holes in the site's packages, one press link answering 404, and a closeout fold that checked for an old hook and would have failed on the next note. The fold now reads the expected hash from the harness's own workflow.
 - 2026-12-21 Every document checked against the code and the live site. The enquiry document said a booking was one tap in Control Center; no such tap exists, and the documents now say so.
 - 2026-12-20 Each client loads the shared guidance once, without a circular import (#79, #80).
 - 2026-12-19 `/api/enquiry` answers 503 and logs the missing variable when its forward is unset in production. Before, a silent 204 would have zeroed the enquiry count unseen (#77).
