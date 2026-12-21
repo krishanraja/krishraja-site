@@ -5,7 +5,7 @@ sees the rooms they changed, and asks in one place.
 
 The number is **confirmed paid speaking bookings**. Its target, deadline and weekly ladder are in
 [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md); where it stands and the one next step are in
-[`NOW.md`](NOW.md). It is stalled. Put work that brings an organiser closer to asking, or makes a
+[`NOW.md`](NOW.md). Put work that brings an organiser closer to asking, or makes a
 booking count, ahead of everything else here.
 
 It is a portfolio site: what Krish has built, is building and publishes.

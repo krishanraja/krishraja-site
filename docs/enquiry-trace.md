@@ -102,7 +102,8 @@ write `enquiry` rows with a name and an event when the form was sent (`ask-form`
 the conversation happens on mindmake.co, which this table does not see. So
 `call_opens` before and after that date are not like for like, homepage `enquiry`
 rows now come only from the longer-term engagement route, and a booking that
-starts on mindmake.co is counted only when Krish marks a row `booked` or adds one.
+starts on mindmake.co is counted only when a session adds or marks a `booked` row for it
+("How a booking is recorded", below).
 The plain `https://mindmake.co` link ("See the advisory practice") is not counted,
 before or since: the trace matches the booking address with its query
 (`traceKind` in `src/lib/enquiry.ts`, tested in `src/lib/__tests__/enquiry.test.ts`).
