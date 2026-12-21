@@ -1,3 +1,7 @@
+> **Historical.** Archived 2026-12-21 by the documentation sweep. Not current guidance.
+> Replaced by: `NOW.md` and `README.md`.
+> Reason: closeout note already folded into `NOW.md`; kept word for word below.
+
 Status: Merged and live. #32 Maven profile now `maven.com/mindmake` (old address redirects) and `links:check` reports moved links. #33 enquiries counted: form, email and Calendly opens write one row each to `public.site_enquiries` in the fleet Supabase (Mindmaker OS), insert-only RLS, production hosts only; a real production click returned 201 and landed. #34 next-session slot `lessons.upcoming` (3 Dec 2026, 12:00 New York, link and title empty) plus the lessons and booking link in llms.txt and the crawler copy. Each PR: lint, typecheck, tests (158), build, mobile:check 79 passed 0 failed, links:check 0 failed; the slot was also checked filled on four profiles. No new copy.
 Next: Krish pastes the 3 Dec Maven link and title into `lessons.upcoming`, and marks confirmed bookings `booked`. Control Center reads `site_enquiries` with the service role (queries in `docs/enquiry-trace.md`).
 Changed: Supabase migration `site_enquiries_krishraja_com` on Mindmaker OS. Three self-test rows marked `spam`, not deleted.

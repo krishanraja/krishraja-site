@@ -2,6 +2,8 @@
 
 If your session starts here, follow the [operating contract](CLAUDE.md) before working. If Claude already loaded it, continue below.
 
+**Outcome:** confirmed paid speaking bookings. Read the gap and the one next step in `NOW.md`, and put it to Krish first when the task you were given does not move the number.
+
 <!-- north-star:start -->
 ## North Star: read it first, every session
 

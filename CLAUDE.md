@@ -18,8 +18,13 @@ Guidance for Claude Code and any other agent working in this repo.
 
 ## What this is
 
-krishraja.com, the personal site of Krish Raja. It is a **portfolio site**. Its job is proof:
-what he has built, what he is building, and what he publishes.
+krishraja.com, the personal site of Krish Raja. **Its outcome is confirmed paid speaking
+bookings**: the target and ladder are in `docs/NORTH_STAR.md`, today's gap and the one next step
+in `NOW.md`. Before you change anything, ask whether it helps an organiser find a talk, trust it
+or ask. If it does none of those, say so first and put the Next line in `NOW.md` to Krish.
+
+It is a **portfolio site**. It earns the booking with proof: what Krish has built, is building
+and publishes.
 
 It is not a shop. There is exactly one thing he sells (Mindmake) and it is sold somewhere
 else, on mindmake.co.
@@ -146,7 +151,8 @@ npm test           # vitest, includes the positioning consistency suite
 npm run typecheck  # tsc -b. Plain `tsc --noEmit` checks NOTHING here, see below
 npm run mobile:check   # drives a real browser at four phone sizes, needs a server on :4173
 npm run links:check    # requests every external URL in the content layer
-npm run generate   # regenerate index.html meta, llms.txt, sitemap.xml, webmanifest
+npm run generate   # regenerate index.html meta, llms.txt, Markdown copies, proof.json, sitemap.xml, webmanifest
+npm run generate:check # fails if a generated file has drifted from the content layer
 npm run media      # transcode public/files/ masters into public/media/ (slow, run by hand)
 npm run brand      # favicons, app icons and the 1200x630 share card, from the bitmoji (run by hand)
 npm run hero:check     # the hero at eleven sizes, 320px to 1440px; after a build, starts its own preview
@@ -363,7 +369,8 @@ one-write bearer held only in server environment variables (`ENQUIRY_FORWARD_URL
 `ENQUIRY_FORWARD_BEARER`). No database address or key lives in this project, and the
 page never knows where rows go: **the build fails if the public script mentions a
 database, a key prefix, a JWT or those variable names.** Never add a `VITE_` variable
-holding an address, a key or a bearer. Krish marks a row `booked`; that count is the North Star number.
+holding an address, a key or a bearer. Rows with status `booked` are the North Star number, and no
+button sets that status yet (`docs/enquiry-trace.md`).
 The contract is in `docs/enquiry-trace.md`.
 
 ## Short section addresses: `krishraja.com/thinking`
@@ -421,7 +428,8 @@ The next live session has its own slot, `lessons.upcoming` in `src/content/lesso
 paste its Maven `link`, `title` and `description` and it heads the session list on both
 trees, with its date in place of the number, and goes into the crawler copy, `llms.txt`
 and the JSON-LD as an `EducationEvent`. Until both a link and a title are filled it renders
-nothing, and the page hides it once its start time passes. Clear it after the session.
+nothing, and the page hides it once its start time passes. Clear it after the session. The
+3 December 2026 slot was never filled; `NOW.md` holds the way out.
 
 The designed In public thumbnails (`public/media/thumbs/`, the `thumb` field) are rendered
 separately from `public/files/thumbs/render.html` by `scripts/render-thumbs.cjs`; its header

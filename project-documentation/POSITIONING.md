@@ -65,7 +65,7 @@ Everything else varies by surface:
 
 ## What he sells
 
-Mindmaker, and nothing else. Everything else on krishraja.com is build work, writing or
+Mindmake, and nothing else. Everything else on krishraja.com is build work, writing or
 receipts.
 
 **No prices on this site.** Pricing lives on mindmake.co only, so there is exactly one
@@ -141,13 +141,13 @@ businesses.
 | **AI Decision Cohort** | Offer retired. The route it linked to is orphaned. |
 | **Signal Session** | Offer retired, and it carried a price this site must not show. |
 | **Revenue Architecture** | Offer retired, same reason. |
-| **Techonomic** (as a standalone channel) | Folded into Mindmaker Live. techonomic.co no longer resolves. |
-| **The Builder Economy** (as a standalone channel) | Folded into Mindmaker Live. thebuildereconomy.com returns 404. |
+| **Techonomic** (as a standalone channel) | Folded into the channel, now Make Your Mind Up. techonomic.co no longer resolves. |
+| **The Builder Economy** (as a standalone channel) | Folded into the channel, now Make Your Mind Up. thebuildereconomy.com returns 404. |
 | **"Operator-advisor"** (as the primary self-description) | Superseded by the spine. |
 | **"Sixteen years commercializing content, media and IP businesses. Now I build the AI systems that run them."** (as the primary headline) | Retired 29 Aug 2026. See The spine. |
 | **"The AI-native commercial strategy operator."** (as the primary headline) | Retired 29 Aug 2026. See The spine. |
 | **"Operator, not advisor"** (as a slide in the deck) | The agentic org chart deck opens with it. That slide is excluded from `deck.ts` for the same reason the phrase is retired. |
-| **"Teardown"** (as an episode format name) | Collides with The Teardown, a live paid Mindmaker engagement. One word cannot mean both a free episode and a purchase on one brand. |
+| **"Teardown"** (as an episode format name) | Collided with The Teardown, a paid Mindmake engagement when this was decided. One word cannot mean both a free episode and a purchase on one brand. |
 
 `npm test` fails if any of these appear in the content layer.
 
@@ -180,7 +180,7 @@ its posts.
 **techonomic.co and thebuildereconomy.com are being left to lapse.** Decided 12 August
 2026. Neither resolves, neither is linked, and neither gets a redirect.
 
-## How Mindmaker is described
+## How Mindmake is described
 
 A capped advisory practice. A small number of engagements a year, from taking one decision
 apart to rebuilding how a business decides.
