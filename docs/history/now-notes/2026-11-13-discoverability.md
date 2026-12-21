@@ -1,3 +1,7 @@
+> **Historical.** Archived 2026-12-21 by the documentation sweep. Not current guidance.
+> Replaced by: `NOW.md` and `README.md`.
+> Reason: closeout note already folded into `NOW.md`; kept word for word below.
+
 Status: Discoverability rebuilt on branch claude/ecstatic-goldberg-2lbi67, not yet merged. New tab title and description (60 and 156 characters, name first, "and Speaker" added for organisers); a new 1200x630 share card from the bitmoji in the site's type (the old one was a 1024 square declared as 1200x630, and said "Brooklyn, NY"); bitmoji favicon, app and maskable icons via `npm run brand`; one linked JSON-LD graph (ProfilePage, Person with photo, award, seven verified profiles and 21 cited appearances, Mindmake, WebSite); a crawler copy of the page for AI bots that do not run JavaScript; llms.txt with a speaking section and how to book; robots.txt naming current AI crawlers; en-GB throughout; phone address bar now matches the page instead of blue. X handle @therealkrisho on the share tags and in sameAs. Tests 153/153, typecheck, build, mobile:check (79 passed) green; all four new profile URLs return 200.
 Next: Krish approves the card and the merge. After it is live, re-scrape in LinkedIn Post Inspector, submit the sitemap in Google Search Console and Bing Webmaster Tools.
 Changed: Ruling (Krish, 2026-11-13): make the site more discoverable in every way; social share, tab description and favicon to the bitmoji.

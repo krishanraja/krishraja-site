@@ -1,7 +1,14 @@
 # krishraja.com
 
-The personal site of Krish Raja. A portfolio site: what he has built, what he is building,
-and what he publishes.
+**This site exists to get Krish Raja booked to speak, for a fee.** An organiser finds the talks,
+sees the rooms they changed, and asks in one place.
+
+The number is **confirmed paid speaking bookings**. Its target, deadline and weekly ladder are in
+[`docs/NORTH_STAR.md`](docs/NORTH_STAR.md); where it stands and the one next step are in
+[`NOW.md`](NOW.md). Put work that brings an organiser closer to asking, or makes a
+booking count, ahead of everything else here.
+
+It is a portfolio site: what Krish has built, is building and publishes.
 
 There is exactly one thing sold here, Mindmake, and it is sold on
 [mindmake.co](https://mindmake.co) rather than on this site. No prices appear in
@@ -18,8 +25,9 @@ pieces he already has into bookings.
 The site is one of Krish's repositories, and four links tie it to the rest:
 
 1. **Enquiries.** The enquiry form, every email link and every booking link post one row to
-   `/api/enquiry`, which forwards it to Control Center, where it lands in his Pipeline. A row he
-   marks `booked` is what the North Star counts (`docs/NORTH_STAR.md`, `docs/enquiry-trace.md`).
+   `/api/enquiry`, which forwards it to Control Center, where it is stored. A speaking enquiry
+   joins Krish's one list there once its email arrives. A row with status `booked` is what the
+   North Star counts (`docs/NORTH_STAR.md`, `docs/enquiry-trace.md`).
    The booking link is `mindmake.co/?from=mm&src=krishraja-home` since 10 Dec 2026, behind "Book a
    call with me", "Book an immersion session" and "Get in touch"; it replaced Calendly.
 2. **The approved record.** `public/proof.json` (`docs/proof-feed.md`) and
@@ -37,10 +45,11 @@ The site is one of Krish's repositories, and four links tie it to the rest:
    per-placement `utm_content` of ruling 5.12 went with the old `home.makeyourmindup.ai/subscribe`
    links.
 
-**The gap, a proposal for Krish:** nothing comes back the other way yet. A talk booked from an
-enquiry counts only when he marks the row `booked` by hand, and an organiser's questions never
-reach the site's copy. One option is for Control Center to suggest `booked` on his one list when a
-speaking enquiry's event appears in his calendar, with his tap still deciding.
+**The gap that can hide a booking:** Control Center has no press that marks an enquiry
+`booked` (checked 21 December 2026), so a talk Krish wins is missing from the count until a session
+records it. The next step, and who takes it, is in `NOW.md`. Proposed to Krish after that: Control
+Center suggests `booked` when a speaking enquiry's event appears in the calendar, and Krish's tap
+decides. An organiser's questions do not reach the site's copy yet either.
 
 ## Stack
 
@@ -49,7 +58,8 @@ static build. The homepage is one page with short section addresses (`/thinking`
 the executive profile (`/executive-profile`) and the AI keynote speaker page
 (`/ai-keynote-speaker`) have their own generated HTML. Three Vercel functions sit beside it:
 `api/contact.js` (sends the enquiry form), `api/enquiry.js` (counts enquiries,
-`docs/enquiry-trace.md`) and `api/live.js` (the live channel).
+`docs/enquiry-trace.md`) and `api/live.js` (the live channel). `middleware.ts` counts AI crawler
+visits for Control Center, and does nothing until `AEO_CRAWLER_TOKEN` is set.
 
 Desktop and mobile render as two separate component trees, swapped whole by
 `useIsMobileResolved()` in `src/pages/Index.tsx`. Both trees read the same copy.
@@ -79,7 +89,8 @@ npm test           # includes the positioning consistency suite
 npm run typecheck  # tsc -b. Plain `tsc --noEmit` checks nothing here
 npm run mobile:check   # drives a real browser at four phone sizes, needs a server on :4173
 npm run links:check    # requests every external URL in the content layer
-npm run generate   # regenerate meta, JSON-LD, llms.txt, sitemap.xml, webmanifest
+npm run generate   # regenerate meta, JSON-LD, llms.txt, Markdown copies, proof.json, sitemap.xml, webmanifest
+npm run generate:check # fails if a generated file has drifted from the content layer
 npm run media      # rebuild public/media/ from the masters in public/files/ (slow)
 npm run brand      # favicons, app icons and the share card, from the bitmoji
 npm run hero:check     # the hero at phone and desktop sizes, after a build (starts its own preview)
@@ -122,7 +133,8 @@ Edit `src/content/site.ts` and run `npm run generate`.
 
 That one file feeds the `<title>`, every meta and share tag, the structured data, the
 crawler copy of the page inside `#root`, `public/llms.txt`, `public/sitemap.xml` and
-`public/site.webmanifest`. All of them are **generated** by
+`public/site.webmanifest`. The Markdown copy of each page, `public/llms-full.txt`,
+`public/proof.json` and `vercel.json` come from the same run. All of them are **generated** by
 `scripts/generate-static.mts`, which runs automatically before every build. Do not
 hand-edit them; your changes will be overwritten.
 

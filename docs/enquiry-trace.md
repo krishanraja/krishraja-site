@@ -2,11 +2,16 @@
 
 Status: Current
 Added: 14 November 2026 (fleet integration audit). Rebuilt server-side the same day.
+Checked against this code and Control Center's route: 21 December 2026.
 
 The North Star is confirmed paid speaking bookings (`docs/NORTH_STAR.md`). An
 enquiry used to leave no trace: the form only writes an email in the reader's own
 mail app, and the email and booking links are plain links. Now each of those
 moments becomes one row in a table Control Center can read.
+
+**What still breaks the count:** nothing in Control Center sets a row to `booked`, so a paid talk
+is counted only when a session records it by hand (see "How a booking is recorded"). The next
+step and its owner are in `NOW.md`.
 
 The first version wrote to the database from the browser, which put the database
 address and a publishable key in the public script for most of an hour on
@@ -36,7 +41,8 @@ Without a configured sender, the button reads **Open in email**. It opens the vi
    enquiries, per warm instance).
 3. **It forwards** the validated row, as the same JSON, in a POST with an
    `Authorization: Bearer` header to a Control Center route. Control Center
-   stores it and puts the enquiry in Krish's Pipeline. No database address or
+   stores it, and a speaking enquiry joins Krish's one list once its email
+   is found in the inbox. No database address or
    key lives in this project.
 
    **The route** is `POST /api/site/enquiry` on Control Center (control-center
@@ -49,7 +55,12 @@ Without a configured sender, the button reads **Open in email**. It opens the vi
    test enquiry (event "TEST Control Center route check"): `204` with
    `x-enquiry-recorded: yes`, the row landed, and it is marked test and spam,
    so it never counts. Status then moves by Krish's presses: Clear sets
-   `replied`, Purge sets `declined`, and `booked` is his tap.
+   `replied` and Purge sets `declined`. No press sets `booked`; Control Center's own
+   enquiry document lists the booking question as still to come.
+
+   The list shows an enquiry only when an email with the subject "Speaking enquiry: <event>"
+   arrives within 72 hours. A leadership or longer-term enquiry has another subject, so it is
+   stored and reaches the inbox, and never becomes a list item.
 
 The endpoint reads its upstream from two server environment variables, set in
 the Vercel project for Production:
@@ -91,7 +102,8 @@ write `enquiry` rows with a name and an event when the form was sent (`ask-form`
 the conversation happens on mindmake.co, which this table does not see. So
 `call_opens` before and after that date are not like for like, homepage `enquiry`
 rows now come only from the longer-term engagement route, and a booking that
-starts on mindmake.co is counted only when Krish marks a row `booked` or adds one.
+starts on mindmake.co is counted only when a session adds or marks a `booked` row for it
+("How a booking is recorded", below).
 The plain `https://mindmake.co` link ("See the advisory practice") is not counted,
 before or since: the trace matches the booking address with its query
 (`traceKind` in `src/lib/enquiry.ts`, tested in `src/lib/__tests__/enquiry.test.ts`).
@@ -101,11 +113,12 @@ before or since: the trace matches the booking address with its query
 The rows land in `public.site_enquiries` in the fleet Supabase (Mindmaker OS),
 written by Control Center. What follows describes that table.
 
-### How Krish marks a booking, and how to count
+### How a booking is recorded, and how to count
 
-`status` starts `new`. Krish (or Control Center on his word) moves it through
-`replied`, `booked`, `declined` or `spam`, and sets `booked_at` when a booking is
-confirmed. A booking that arrived another way can be added as an `enquiry` row
+`status` starts `new` and can be `replied`, `booked`, `declined` or `spam`. Krish's
+presses set `replied` and `declined`. For a booking, Krish tells a Control Center
+session which talk was confirmed, and that session sets `booked` and `booked_at` with
+the service role. A booking that arrived another way can be added as an `enquiry` row
 with the service role.
 
 Read with the service role:
@@ -153,9 +166,10 @@ create table public.site_enquiries (
   constraint intents_are_anonymous check (kind = 'enquiry' or (name is null and event is null and event_when is null and message is null))
 );
 alter table public.site_enquiries enable row level security;
-create policy site_enquiries_public_insert on public.site_enquiries
-  for insert to anon, authenticated
-  with check (status = 'new' and booked_at is null and note is null);
 revoke all on public.site_enquiries from anon, authenticated;
-grant insert on public.site_enquiries to anon, authenticated;
 ```
+
+The browser insert policy the table was made with was dropped on 14 November 2026
+(Control Center migration `20261114140500_close_anon_site_enquiries_insert.sql`): only
+Control Center's server route writes here now, and it keeps its own side of each row in
+`site_enquiry_state`.

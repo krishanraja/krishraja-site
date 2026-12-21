@@ -1,3 +1,7 @@
+> **Historical.** Archived 2026-12-21 by the documentation sweep. Not current guidance.
+> Replaced by: `NOW.md` and `README.md`.
+> Reason: closeout note already folded into `NOW.md`; kept word for word below.
+
 # 2026-11-06: short section addresses
 
 ## Status

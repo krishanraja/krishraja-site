@@ -80,8 +80,9 @@ place it appears, not because anyone else vouched for it.
   in 2007 to 2008. The strip is Krish's call and the site does not claim anything about
   BBC beyond the logo, but the evidence behind the strip is weaker than it was. There is a
   `TODO(krish)` on `hero.trustLogos` recording this.
-- **Fractionl, Plinth and Full Time have no verified public pages.** They stay in the
-  portfolio as Krish's own Beta build work, which claims nothing about traction. Do not
+- **Fractionl, Plinth and Full Time have no verified public pages.** Fractionl
+  and Full Time stay in `portfolio.ts` as Krish's own build work, which claims nothing about
+  traction; Plinth is retired (below). Do not
   add a customer, a user count or an outcome for any of them.
 - **The Built podcast: no verified Krish Raja result.** A different person appears in
   search. Do not create content from it.
