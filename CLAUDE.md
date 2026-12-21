@@ -31,7 +31,7 @@ else, on mindmake.co.
 
 ## Stack
 
-- Vite 5 + React 18 + TypeScript
+- Vite 6 + React 18 + TypeScript
 - Tailwind CSS 3 with shadcn/ui primitives in `src/components/ui/`
 - The homepage has short section addresses (`/thinking` and the rest, below). The
   executive profile and AI keynote speaker page have their own indexable HTML and enquiry flows.

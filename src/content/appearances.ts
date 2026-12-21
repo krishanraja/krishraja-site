@@ -214,7 +214,8 @@ export const appearances: AppearancesContent = {
       outlet: 'Balance the Grind',
       kind: 'press',
       year: '2021',
-      href: 'https://balancethegrind.co/interviews/krish-raja-general-manager-at-captify-australia/',
+      // No href: the outlet took its interviews down and the page answers 404 (checked 21 December
+      // 2026). Its old address stays in the content index; a link here needs a page that opens.
       media: '/media/appearances/balancing-the-grind-interview.webp',
       // The portrait, without the article column beside it.
       crop: { top: 170, bottom: 280, left: 30, right: 770 },

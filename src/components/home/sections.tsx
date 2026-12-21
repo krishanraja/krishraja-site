@@ -236,14 +236,17 @@ export const InPublic = ({ mobile }: Tree) => {
         <ul ref={setWall} className={`h-wall${mobile ? ' h-rail narrow mobile-snap-track' : ''}`}>
           {items.slice(0, limit).map((a) => {
             const on = match(a);
+            // An appearance whose page is gone stays on the wall as a plain card, never as a dead link.
+            const link = a.href ? { href: a.href, target: '_blank', rel: 'noopener noreferrer', tabIndex: on ? 0 : -1 } : null;
+            const Piece = link ? 'a' : 'div';
             const src = a.thumb ? `/media/thumbs/${a.thumb}.webp` : a.media;
             return (
               <li key={a.appearanceId ?? a.title} className={on ? '' : 'dim'}>
-                <a className="h-piece" href={a.href} target="_blank" rel="noopener noreferrer" tabIndex={on ? 0 : -1}>
+                <Piece className="h-piece" {...link}>
                   <div className="shot"><img src={src} alt="" loading="lazy" /></div>
                   <h3>{a.title}</h3>
                   <p>{a.outlet}{a.year ? ` · ${a.year}` : ''}</p>
-                </a>
+                </Piece>
               </li>
             );
           })}
