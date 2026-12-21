@@ -146,6 +146,11 @@ for (const [name, profile] of phones) {
     desktopVariants.slice(0, 3).join('; '),
   );
 
+  // An entry with no page to open must be a plain card, never a link that does nothing.
+  const deadLinks = await page.evaluate(() =>
+    [...document.querySelectorAll('a:not([href])')].map((el) => (el.textContent ?? '').trim().slice(0, 40)));
+  check(deadLinks.length === 0, `${name}: every link has an address`, deadLinks.slice(0, 3).join('; '));
+
   // A tap target under 40px is a miss on a phone.
   const small = await page.evaluate(() => {
     const bad = [];

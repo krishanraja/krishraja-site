@@ -53,7 +53,7 @@ decides. An organiser's questions do not reach the site's copy yet either.
 
 ## Stack
 
-Vite 5, React 18, TypeScript, Tailwind CSS 3, shadcn/ui. Deployed by Vercel from `main` as a
+Vite 6, React 18, TypeScript, Tailwind CSS 3, shadcn/ui. Deployed by Vercel from `main` as a
 static build. The homepage is one page with short section addresses (`/thinking` and the rest);
 the executive profile (`/executive-profile`) and the AI keynote speaker page
 (`/ai-keynote-speaker`) have their own generated HTML. Three Vercel functions sit beside it:
