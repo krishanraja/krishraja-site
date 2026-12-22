@@ -1,4 +1,4 @@
-<!-- krish-repo-context:start brain=8c2dabed3d9e sha=b2ab162f3740 -->
+<!-- krish-repo-context:start brain=0946b0ad59b3 sha=097ae0921a78 -->
 # krishraja-site: operating context
 
 Generated from the central ai-harness brain. This is a route inventory, not a certification of current architecture. Read the section for the work at hand; repository-owned sources establish current facts. The nightly publisher rechecks source paths and named commands. This file grants no product action or spending authority.
@@ -23,6 +23,7 @@ Run only within existing authority. Check inputs, the owning stage, and the down
 - Locate the authoritative sources, stage owner and verification route for the work. Verify the downstream result actually consumed, and diagnose the owning layer when a failure repeats. [administration.verify-owning-system@1; family]
 - Preserve an experiment's conditions, observed outcome and uncertainty. An unsuccessful trial is evidence for that setting; it does not automatically prohibit a tactic, audience or another repository's work. [administration.experimental-learning@1; family]
 - Record verified outcomes and corrections with source identity and scope. Keep observations, assistant claims and inferred preferences separate from accepted requirements. An observation cannot approve itself or expand operating authority. [administration.evidence-and-acceptance@1; family]
+- In workflow `site` only: The machine-readable homepage copy offered to AI crawlers must carry the same words as the visible homepage rather than a separately written summary. A change to visible homepage text is incomplete until the crawler copy matches it. Applies when: Applies to the homepage of this site and its crawler-facing copy only; other pages and other repositories are not covered by this record.; Applies when a session edits visible homepage text or the crawler-facing copy.. Uncertainty: The evidence does not say whether parity means byte-identical text or the same words with formatting differences allowed.; The evidence does not say whether a deterministic parity check already exists in the repository.; Whether this extends to other pages later is not established.. [accepted.review.535f8bfdc06c4bb85b08@1; workflow:site]
 
 ## Learning and decisions
 
