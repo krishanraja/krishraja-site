@@ -2,10 +2,12 @@
 
 Status: Current
 Added: 14 November 2026 (fleet integration audit). Rebuilt server-side the same day.
-Checked against this code and Control Center's route: 21 December 2026.
+Checked against this code and Control Center's route: 21 December 2026. Checked against this code
+again: 24 December 2026, when `npm run ask:check` began sending both profile pages' forms through
+the real functions before every merge.
 
 The North Star is confirmed paid speaking bookings (`docs/NORTH_STAR.md`). An
-enquiry used to leave no trace: the form only writes an email in the reader's own
+enquiry used to leave no trace: the form only wrote an email in the reader's own
 mail app, and the email and booking links are plain links. Now each of those
 moments becomes one row in a table Control Center can read.
 
@@ -82,17 +84,17 @@ The row it forwards:
 
 | kind | when | personal fields |
 |---|---|---|
-| `enquiry` | the speaking form is completed and the email written | `name`, `event`, `event_when`, `message`, exactly as typed |
-| `email` | a `mailto:` link to the published address is opened, or the address is copied | none |
+| `enquiry` | a form is sent: after the mail provider accepts it, or as the visitor's own draft opens | `name` (the email address if no name was given), `event` and `event_when` as typed, and `message`, which is the whole email body, reply address included. On the other forms `event` is the subject line |
+| `email` | a `mailto:` link to the published address is opened | none |
 | `call` | a link to the booking address is opened: `https://mindmake.co/?from=mm&src=krishraja-home`, behind "Book a call with me", "Book an immersion session" and both "Get in touch" buttons (Calendly until 10 December 2026) | none |
 
-Every row also carries `placement` (the section id the link sat in, `ask-form`,
-or `copy`), `landing` (the path the visitor arrived on, e.g. `/lessons`) and
+Every row also carries `placement` (the section id the link sat in, or for a form `ask-form`,
+`ongoing` or `leadership`), `landing` (the path the visitor arrived on, e.g. `/lessons`) and
 `referrer_host` (the external host only, never a full URL).
 
 `email` and `call` are intents. Someone can open the mail app and never send, so
 they are a ceiling, not a count of enquiries. An `enquiry` row is the stronger
-signal: the reader wrote the email, though they may still not press send.
+signal: the email went, or the reader's own draft opened and they may still not press Send.
 
 **Since 10 December 2026 the homepage's main asks are `call` rows, not `enquiry`
 rows.** "Book an immersion session" (placement `build`), the sessions section's

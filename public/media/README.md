@@ -1,7 +1,11 @@
 # Generated media
 
-Everything here is produced by `npm run media` from the masters in
+`deck/`, `brands/` and `appearances/` are produced by `npm run media` from the masters in
 `public/files/`. Do not edit these by hand; the next run overwrites them.
+
+`thumbs/` is rendered from `public/files/thumbs/` by `scripts/render-thumbs.cjs`; its header says
+how. `home/` holds images and a video placed by hand for the homepage and the profile pages, and
+no script makes them.
 
 The work list comes from `src/content/deck.ts`, `src/content/lessons.ts`
 (attendee logos) and `src/content/appearances.ts`, so adding an entry there
