@@ -4,6 +4,8 @@ If your session starts here, follow the [operating contract](CLAUDE.md) before w
 
 **Outcome:** confirmed paid speaking bookings. Read the gap and the one next step in `NOW.md`, and put it to Krish first when the task you were given does not move the number.
 
+**Before you improve any part of the site,** read its entry in the [quality manual](docs/QUALITY_MANUAL.md): what good means, how it is checked, the last result and the next move.
+
 <!-- north-star:start -->
 ## North Star: read it first, every session
 

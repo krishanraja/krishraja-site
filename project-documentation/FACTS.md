@@ -6,9 +6,11 @@ Krish's LinkedIn and must not drift.
 **If a figure is not on this page, it does not go on the site.** Leave a `TODO(krish):`
 instead. Never invent a number, client name, date or outcome.
 
-All of these are defined once in `src/content/receipts.ts` and referenced everywhere else,
-including the meta description, the JSON-LD and `llms.txt`. `npm test` fails if any of
-them disagrees across surfaces.
+The career figures live in `src/content/receipts.ts`, the agent and workflow counts in
+`src/content/site.ts`, and the student count in `src/content/deck.ts` and
+`src/content/discovery.ts`. The JSON-LD, `llms.txt` and `proof.json` are generated from them.
+`npm test` fails if a headline figure disagrees across surfaces, or if a page carries a dollar
+figure that is not in the table below.
 
 ## The canonical numbers
 
@@ -37,7 +39,7 @@ them disagrees across surfaces.
 
 ## What the content index establishes, and what it does not
 
-`public/files/content index/krish-raja-content-index.md` is a manifest of 33 appearances
+`public/files/content index/krish-raja-content-index.md` is a manifest of 36 records
 with capture status, verification level and source URLs. Its "completed search-gap status"
 section is the strongest external evidence this repo has, and it cuts both ways.
 
@@ -91,8 +93,9 @@ place it appears, not because anyone else vouched for it.
   `kroll-cyber-resilience` with a caveat because that one says "Krishna Raja". Krish
   confirmed on 19 August 2026 that the threat-modeling episode is not him, which means both
   are the same other person, a security speaker. The record and its capture are deleted;
-  the Cyber Resilience record stays marked do-not-publish so a future search does not
-  rediscover it as a new find. **This is the one place the index got identity wrong, and it
+  the Cyber Resilience record stays, marked do-not-publish, so a future search does not
+  rediscover it as a new find. (The mark was described here from 19 August 2026 and only put in
+  the index on 24 December 2026.) **This is the one place the index got identity wrong, and it
   got it wrong by matching a name.** Verification of a name is not verification of a person.
 
 ## Lightning Lessons attendee employers
@@ -154,20 +157,11 @@ the secondary shelf rather than beside the Mindmake pillars.
 
 **Plinth is dead.** Retired forever, on the banned list, do not reintroduce.
 
-**The brand assets are complete.** The Mindmake wordmark, the mark the three arms share,
-and the two Content format wordmarks all arrived 19 August 2026. The old Mindmaker icon and
-the Mindmaker Live logo are deleted, so no retired brand asset ships any more.
-
-Two things about the format wordmarks, because both are easy to get wrong again:
-
-- **They arrived as 1200x630 canvases with about 567x136 of ink**, roughly 90% padding.
-  Sized by a CSS height, that padding is what gets sized and the letters come out a third
-  of the intended size. Both are cropped to their content box in `src/assets/`, which is
-  the same rule every other supplied mark in this repo follows.
-- **Each runs dark navy at one end and mint at the other**, so on the dark card the first
-  two or three words are not there. Both sit on a light plate rather than being inverted:
-  inverting would change the brand colors. The plate is 90% white rather than white, which
-  is the difference between a chip and a spotlight on a dark card.
+**The brand assets.** The site ships two wordmarks, Mindmake and Make Your Mind Up, both in
+`public/media/home/`. The shared mark, the two Content format wordmarks and every retired logo
+were deleted on 13 November 2026 with the shelf that showed them (commit a35a2a3). Crop a supplied
+wordmark to its ink before you size it: they arrive with wide padding, and a CSS height sizes the
+padding.
 
 Every secondary URL is resolved, verified 200 on 19 August 2026:
 

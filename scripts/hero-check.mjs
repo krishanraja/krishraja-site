@@ -1,10 +1,8 @@
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
-import { preview } from 'vite';
+import { launch, serveBuild } from './built-site.mjs';
 
 // Use the built site's real CSS, fonts and both React trees. No external services are needed.
-const server = await preview({ configFile: false, preview: { host: '127.0.0.1', port: 0 } });
-const origin = 'http://127.0.0.1:' + server.httpServer.address().port;
+const { origin, close } = await serveBuild();
 let browser;
 
 /** Read the physical line that each word occupies, including copy that spans DOM nodes. */
@@ -66,6 +64,33 @@ async function checkChannelArtwork(page, label) {
   assert(faceInFrame, label + ' cropped the robot’s head out of the Make Your Mind Up card');
 }
 
+/**
+ * The five badges once their rows have stopped moving. In desktop-site mode the root zoom
+ * lands a frame before the badges take their final width, so one early reading can show
+ * three rows on a page that settles on two.
+ */
+async function settledChips(fit) {
+  const read = () => fit.locator('li').evaluateAll(items => items.map(item => {
+    const box = item.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(item);
+    const text = range.getBoundingClientRect();
+    return {
+      label: item.textContent,
+      row: Math.round(box.top),
+      fits: range.getClientRects().length === 1 && text.left > box.left && text.right < box.right,
+    };
+  }));
+  let chips = await read();
+  for (let tries = 0; tries < 20; tries += 1) {
+    await fit.page().waitForTimeout(100);
+    const next = await read();
+    if (JSON.stringify(next) === JSON.stringify(chips)) break;
+    chips = next;
+  }
+  return chips;
+}
+
 // Sample the actual animated mask halfway through each turn. Checking the end states
 // alone would also pass a return button that jumped straight back to the portrait.
 const sampleFold = stage => stage.evaluate(async element => {
@@ -84,7 +109,7 @@ const sampleFold = stage => stage.evaluate(async element => {
 });
 
 try {
-  browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+  browser = await launch();
   for (const [width, height, mobile] of [[320,568,true],[360,640,true],[375,667,true],[390,844,true],
     [412,915,true],[430,932,true],[540,800,true],[767,1024,true],[980,1750,true],[1024,768,false],[1440,880,false]]) {
     const context = await browser.newContext({ viewport:{width,height}, hasTouch:mobile, isMobile:mobile, reducedMotion:'reduce' });
@@ -120,17 +145,7 @@ try {
       assert.match(await fit.locator('p').innerText(), /creative, media & entertainment technologies\./);
       if (mobile) {
         assert.notEqual((await renderedLines(fit.locator('#engagement-fit-label'))).at(-1), 'with');
-        const chips = await fit.locator('li').evaluateAll(items => items.map(item => {
-          const box = item.getBoundingClientRect();
-          const range = document.createRange();
-          range.selectNodeContents(item);
-          const text = range.getBoundingClientRect();
-          return {
-            label: item.textContent,
-            row: Math.round(box.top),
-            fits: range.getClientRects().length === 1 && text.left > box.left && text.right < box.right,
-          };
-        }));
+        const chips = await settledChips(fit);
         assert.equal(new Set(chips.map(chip => chip.row)).size, 2, width + 'px must fit the five badges in two rows');
         for (const chip of chips) assert(chip.fits, width + 'px clips or wraps ' + chip.label);
       }
@@ -219,5 +234,5 @@ try {
   }
 } finally {
   await browser?.close();
-  await server.close();
+  await close();
 }

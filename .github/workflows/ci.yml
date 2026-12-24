@@ -1,8 +1,8 @@
 # The consistency suite (generated-file drift, banned words, British spelling,
 # the spine and every headline number) only protected main when someone ran it.
-# This runs it on every pull request and every push to main. It does not run
-# mobile:check or links:check: one needs a browser and a server, the other the
-# open network, and both stay by hand (see CLAUDE.md).
+# This runs it on every pull request and every push to main, with the browser
+# checks. Only links:check stays by hand: it needs the open network, so another
+# site's bad day would turn a pull request red (see CLAUDE.md).
 name: CI
 
 on:
@@ -27,13 +27,16 @@ jobs:
 
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+      # docs/QUALITY_MANUAL.md may not name a file, script or check that is not there.
+      - run: node scripts/check-quality-manual.mjs --self-test
+      - run: node scripts/check-quality-manual.mjs
       - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: npm run typecheck
@@ -42,3 +45,8 @@ jobs:
       - run: npm run profiles:check
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run hero:check
+      # The whole homepage on four phones, after proving each check still notices a broken page.
+      - run: npm run mobile:check:self-test
+      - run: npm run mobile:check
+      # The speaker page's form, from the button to the email and the counted row.
+      - run: npm run ask:check

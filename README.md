@@ -87,7 +87,9 @@ npm run preview    # serve the production build
 npm run lint
 npm test           # includes the positioning consistency suite
 npm run typecheck  # tsc -b. Plain `tsc --noEmit` checks nothing here
-npm run mobile:check   # drives a real browser at four phone sizes, needs a server on :4173
+npm run mobile:check   # the whole homepage at four phone settings, after a build
+npm run mobile:check:self-test # breaks the page on purpose; each check above must notice
+npm run ask:check      # sends the two profile pages' forms through the real functions, after a build
 npm run links:check    # requests every external URL in the content layer
 npm run generate   # regenerate meta, JSON-LD, llms.txt, Markdown copies, proof.json, sitemap.xml, webmanifest
 npm run generate:check # fails if a generated file has drifted from the content layer
@@ -184,3 +186,21 @@ are in [`CLAUDE.md`](./CLAUDE.md). The two that catch people out:
 Positioning detail is in
 [`project-documentation/POSITIONING.md`](./project-documentation/POSITIONING.md), including
 the names that are retired and must never return.
+
+## Documents
+
+| Read | For |
+|---|---|
+| [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md) | The one number and its weekly ladder. Only Krish changes it |
+| [`NOW.md`](NOW.md) | Where it stands, the next step and what waits on Krish |
+| [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md) | How to work here, before any change |
+| [`docs/QUALITY_MANUAL.md`](docs/QUALITY_MANUAL.md) | Before you improve any part of the site: what good means, how it is checked, the last result |
+| [`project-documentation/FACTS.md`](project-documentation/FACTS.md) | Before you write a number, a name or a claim |
+| [`project-documentation/POSITIONING.md`](project-documentation/POSITIONING.md) | Before you change how Krish or Mindmake is described |
+| [`docs/enquiry-trace.md`](docs/enquiry-trace.md) | How an enquiry is sent, counted and becomes a booking |
+| [`docs/proof-feed.md`](docs/proof-feed.md) | What `public/proof.json` holds and who reads it |
+| [Content index](<public/files/content index/krish-raja-content-index.md>) | Which appearances are proven, and their sources |
+| [`public/media/README.md`](public/media/README.md) | Where each published image comes from |
+| [`docs/HARNESS_CONTEXT.md`](docs/HARNESS_CONTEXT.md) | Shared rules ai-harness writes here. Never edited by hand |
+
+`docs/history/` is a record of its dates and is not current guidance.

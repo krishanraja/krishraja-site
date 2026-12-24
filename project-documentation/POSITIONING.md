@@ -17,8 +17,9 @@ title case and no trailing period:
 > AI-Native Commercial Strategy Leader
 
 **LinkedIn is the source of truth for this string.** When the headline moves, this moves,
-and not the other way round. Defined once, in `src/content/site.ts` as `spine`. The hero
-H1 is this line.
+and not the other way round. Defined once, in `src/content/site.ts` as `spine`. It is the
+headline in `llms.txt`, `proof.json` and the structured data, and the page title is built on it.
+The hero H1 is a different line, `Your AI Chief of Staff.` (`src/content/hero.ts`).
 
 **Spelling is British throughout** (Ruling, Krish, 2026-11-07: British everywhere,
 including krishraja.com; it supersedes the US spelling decided on 12 August 2026). The rule
@@ -59,7 +60,7 @@ Everything else varies by surface:
 
 | Surface | What it runs |
 |---|---|
-| krishraja.com | The spine as the H1, identical to the LinkedIn headline |
+| krishraja.com | The spine in the page title, identical to the LinkedIn headline. The H1 is `Your AI Chief of Staff.` |
 | LinkedIn | The headline, which is the source of the spine |
 | mindmake.co | Barely describes Krish at all. It sells the practice, not the person. |
 
@@ -116,13 +117,14 @@ AI-Native Commercial Strategy Leader, founder of Mindmake
 **`ogImageAlt`**
 
 ```
-Krish Raja, AI-native commercial strategy leader
+Krish Raja, AI-native commercial strategy leader and keynote speaker, as his bitmoji
 ```
 
 **`websiteDescription`**
 
 ```
-Personal website of Krish Raja, AI-native commercial strategy leader and founder of Mindmake
+Personal website of Krish Raja, AI-native commercial strategy leader, keynote speaker and
+founder of Mindmake
 ```
 
 **`bio`**, which opens `public/llms.txt`
@@ -149,7 +151,10 @@ businesses.
 | **"Operator, not advisor"** (as a slide in the deck) | The agentic org chart deck opens with it. That slide is excluded from `deck.ts` for the same reason the phrase is retired. |
 | **"Teardown"** (as an episode format name) | Collided with The Teardown, a paid Mindmake engagement when this was decided. One word cannot mean both a free episode and a purchase on one brand. |
 
-`npm test` fails if any of these appear in the content layer.
+`npm test` fails if **AI Decision Cohort**, **Signal Session** or **Revenue Architecture**
+appears in the content layer, if anything links to techonomic.co or thebuildereconomy.com, or if
+the H1 changes. The list it reads is `retired-names.json`. Nothing checks the other rows: read for
+them.
 
 ## The editorial channel
 

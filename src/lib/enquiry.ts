@@ -7,8 +7,8 @@
  * nothing about where rows go, and must not: the build fails if the public
  * script mentions a database (vite.config.ts).
  *
- *   enquiry  the form was completed and the email written (name, event, date
- *            and message, exactly as typed; nothing else about the reader)
+ *   enquiry  the form was sent, or the reader's own draft opened (name, event,
+ *            date, and the whole email body, reply address included)
  *   email    the published address was opened or copied
  *   call     the booking link was opened: site.links.booking, the tagged
  *            mindmake.co address behind "Book a call with me", "Book an

@@ -1,5 +1,5 @@
 /**
- * Live mobile checks. `npm run mobile:check` against a running preview.
+ * The whole homepage on a phone. `npm run mobile:check` after `npm run build`.
  *
  * These exist because of what the static checks missed on 12 August 2026. The
  * build was green, the unit suite was green, and the phone was still serving
@@ -10,17 +10,24 @@
  *
  * So: drive a real browser at real device sizes and assert on what rendered.
  *
- *   node scripts/mobile-check.mjs [url]
+ *   node scripts/mobile-check.mjs              the build in dist/, with nothing outside it reached
+ *   node scripts/mobile-check.mjs <url>        a page that is already being served
+ *   node scripts/mobile-check.mjs --self-test  breaks the page on purpose; each check must notice
+ *
+ * The browser is Chromium on every profile, so nothing here speaks for Safari.
  */
-import { chromium, devices } from 'playwright';
+import { launch, phones, serveBuild } from './built-site.mjs';
 
-const URL = process.argv[2] ?? 'http://127.0.0.1:4173/';
+const args = process.argv.slice(2);
+const SELF_TEST = args.includes('--self-test');
+const given = args.find((a) => !a.startsWith('--'));
+const site = given ? null : await serveBuild();
+const URL = given ?? `${site.origin}/`;
 // site.links.booking in src/content/site.ts. This script runs under plain Node,
 // which cannot import the TypeScript content layer.
 const BOOKING = 'https://mindmake.co/?from=mm&src=krishraja-home';
-const EXECUTABLE = process.env.CHROMIUM_PATH ?? '/opt/pw-browsers/chromium';
 
-const failures = [];
+let failures = [];
 const passes = [];
 const warnings = [];
 const check = (ok, label, detail = '') => {
@@ -59,39 +66,35 @@ const clippedText = (page) =>
     return bad;
   });
 
-const browser = await chromium.launch({ executablePath: EXECUTABLE });
+const browser = await launch();
+const LAPTOP = { viewport: { width: 1440, height: 900 } };
 
-/** Every profile that must land on the mobile tree. */
-const phones = [
-  ['Pixel 7', devices['Pixel 7']],
-  ['iPhone 13', devices['iPhone 13']],
-  ['iPhone SE', devices['iPhone SE']],
-  [
-    // Chrome for Android with "Request desktop site" on: a ~980px virtual
-    // viewport, a desktop UA, and a finger for a pointer.
-    'Android, desktop-site mode',
-    {
-      viewport: { width: 980, height: 1750 },
-      isMobile: true,
-      hasTouch: true,
-      userAgent:
-        'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36',
-    },
-  ],
-];
-
-for (const [name, profile] of phones) {
+/** A page on one device. Checking the build, it reaches nothing outside dist/, so no feed can turn it red. */
+async function open(profile, path = '') {
   const ctx = await browser.newContext(profile);
+  if (site) {
+    await ctx.route('**/*', (route) => {
+      const { origin, pathname } = new globalThis.URL(route.request().url());
+      if (origin !== site.origin) return route.fulfill({ status: 204 });
+      return pathname.startsWith('/api/') ? route.fulfill({ status: 404 }) : route.continue();
+    });
+  }
   const page = await ctx.newPage();
-  await page.goto(URL, { waitUntil: 'networkidle' });
-  await page.waitForTimeout(900);
+  await page.goto(new globalThis.URL(path, URL).href, { waitUntil: 'networkidle' });
+  return page;
+}
 
+/** Every rule for the phone homepage, on a page that is already open. */
+async function inspect(name, page) {
   const onMobileTree = await page.evaluate(() => document.body.dataset.mobileSnap === 'true');
   check(onMobileTree, `${name}: renders the mobile tree`);
 
-  const overflows = await page.evaluate(
-    () => document.documentElement.scrollWidth > window.innerWidth + 1,
-  );
+  // clientWidth, never innerWidth: a phone browser widens innerWidth to fit whatever
+  // overflows, so the two always matched and this could not fail until 24 Dec 2026.
+  const overflows = await page.evaluate(() => {
+    const { scrollWidth, clientWidth } = document.documentElement;
+    return scrollWidth > clientWidth + 1;
+  });
   check(!overflows, `${name}: no horizontal overflow`);
 
   /**
@@ -305,28 +308,22 @@ for (const [name, profile] of phones) {
     return banned.filter((b) => text.includes(b));
   });
   check(invented.length === 0, `${name}: no invented mobile-only copy`, invented.join('; '));
-
-  await ctx.close();
 }
 
 /** A touchscreen laptop keeps the desktop tree: coarse pointer, but not primary. */
-const laptop = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-const laptopPage = await laptop.newPage();
-await laptopPage.goto(URL, { waitUntil: 'networkidle' });
-await laptopPage.waitForTimeout(600);
-check(
-  await laptopPage.evaluate(() => document.body.dataset.mobileSnap !== 'true'),
-  'Desktop 1440: keeps the desktop tree',
-);
-await laptopPage.evaluate(() => document.querySelector('section#build')?.scrollIntoView());
-await laptopPage.waitForTimeout(400);
-const laptopClipped = await clippedText(laptopPage);
-check(
-  laptopClipped.length === 0,
-  'Desktop 1440: no clipped text in the three ways in',
-  laptopClipped.slice(0, 3).join('; '),
-);
-await laptop.close();
+async function inspectLaptop() {
+  const page = await open(LAPTOP);
+  await page.waitForTimeout(600);
+  check(
+    await page.evaluate(() => document.body.dataset.mobileSnap !== 'true'),
+    'Desktop 1440: keeps the desktop tree',
+  );
+  await page.evaluate(() => document.querySelector('section#build')?.scrollIntoView());
+  await page.waitForTimeout(400);
+  const clipped = await clippedText(page);
+  check(clipped.length === 0, 'Desktop 1440: no clipped text in the three ways in', clipped.slice(0, 3).join('; '));
+  await page.context().close();
+}
 
 /**
  * Short section addresses land on their section, on both trees.
@@ -336,11 +333,8 @@ await laptop.close();
  * the target), so use-land-on-section does it, and this is what proves it ran
  * at real phone scale. Measured in layout pixels: the rect divided by the zoom.
  */
-const landingProfiles = [['Desktop 1440', { viewport: { width: 1440, height: 900 } }], ...phones];
-for (const [name, profile] of landingProfiles) {
-  const ctx = await browser.newContext(profile);
-  const page = await ctx.newPage();
-  await page.goto(new globalThis.URL('thinking', URL).href, { waitUntil: 'networkidle' });
+async function inspectLanding(name, profile, path = 'thinking') {
+  const page = await open(profile, path);
   await page.waitForTimeout(2300);
   const top = await page.evaluate(() => {
     const el = document.getElementById('the-thinking');
@@ -349,10 +343,91 @@ for (const [name, profile] of landingProfiles) {
     return Math.round(el.getBoundingClientRect().top / zoom);
   });
   check(top !== null && top >= 0 && top <= 140, `${name}: /thinking lands on the slides`, `top ${top}px`);
-  await ctx.close();
+  await page.context().close();
 }
 
-await browser.close();
+/**
+ * Ways to break the page, and the check that must notice each one. The first run,
+ * on 24 Dec 2026, found that the overflow check above could not fail.
+ */
+const FAULTS = [
+  ['the desktop tree on a phone', 'renders the mobile tree', () => { delete document.body.dataset.mobileSnap; }],
+  ['a block wider than the screen', 'no horizontal overflow', () => {
+    document.querySelector('main').insertAdjacentHTML('beforeend', '<div style="width:900px;height:4px"></div>');
+  }],
+  ['a breakpoint class in the mobile tree', 'keys off a breakpoint', () => document.querySelector('main section').classList.add('md:flex')],
+  ['a link with no address', 'every link has an address', () => document.querySelector('main a[href]').removeAttribute('href')],
+  ['a 30px button', 'every tap target clears 40px', () => {
+    document.querySelector('main').insertAdjacentHTML('beforeend', '<button style="height:30px;min-height:0">Ask</button>');
+  }],
+  ['logos floating above the dock', 'seated at the foot', () => {
+    document.querySelector('#hero [data-trust-strip]').style.transform = 'translateY(-120px)';
+  }],
+  ['a section of 1,000px', 'height budget', () => { document.querySelector('section#build').style.minHeight = '1000px'; }],
+  ['a heading cut short', 'no clipped text', () => {
+    Object.assign(document.querySelector('section#build h3').style, { height: '8px', overflow: 'hidden', display: 'block' });
+  }],
+  ['a dock two rows deep', 'the dock stays under 110px', () => { document.querySelector('[role="navigation"][aria-label]').style.height = '130px'; }],
+  ['a sixth slot in the dock', 'five slots or fewer', () => {
+    const slots = document.querySelector('[role="navigation"][aria-label] a').parentElement;
+    slots.prepend(slots.firstElementChild.cloneNode(true));
+  }],
+  ['a rail with nothing to swipe to', 'every rail has something to swipe to', () => {
+    [...document.querySelector('.mobile-snap-track').children].slice(1).forEach((el) => el.remove());
+  }],
+  ['Get in touch going somewhere else', 'goes to the booking address', () => {
+    [...document.querySelectorAll('[role="navigation"][aria-label] a')].at(-1).href = 'https://example.invalid/';
+  }],
+  ['a heading Krish never wrote', 'no invented mobile-only copy', () => document.querySelector('main').append('The operating stack')],
+];
+
+async function selfTest() {
+  const [pixel, , , desktopSite] = phones.map(([, profile]) => profile);
+  const missed = [];
+  const expectFailure = (fault, label) => {
+    const caught = failures.some((f) => f.includes(label));
+    console.log(`  ${caught ? 'ok    caught' : 'FAIL  missed'} ${fault}`);
+    if (!caught) missed.push(fault);
+    failures = [];
+  };
+  for (const [fault, label, plant] of FAULTS) {
+    const page = await open(pixel);
+    await page.waitForTimeout(900);
+    await page.evaluate(plant);
+    await inspect(fault, page);
+    await page.context().close();
+    expectFailure(fault, label);
+  }
+  // Desktop-site mode without the zoom that brings it back to phone scale: 980px of page on a 410px screen.
+  const shrunk = await open(desktopSite);
+  await shrunk.waitForTimeout(900);
+  await shrunk.evaluate(() => document.documentElement.style.removeProperty('zoom'));
+  await inspect('shrunk', shrunk);
+  await shrunk.context().close();
+  expectFailure('a page shrunk to 42% on a phone', 'lays out at phone width');
+  // The homepage opened at its top is what /thinking would show if it stopped landing on its section.
+  await inspectLanding('top of page', pixel, '');
+  expectFailure('/thinking left at the top of the page', 'lands on the slides');
+  console.log(`\nmobile self-test: ${FAULTS.length + 2 - missed.length} of ${FAULTS.length + 2} planted faults caught`);
+  return missed.length;
+}
+
+async function finish(code) {
+  await browser.close();
+  await site?.close();
+  process.exit(code);
+}
+
+if (SELF_TEST) await finish((await selfTest()) ? 1 : 0);
+
+for (const [name, profile] of phones) {
+  const page = await open(profile);
+  await page.waitForTimeout(900);
+  await inspect(name, page);
+  await page.context().close();
+}
+await inspectLaptop();
+for (const [name, profile] of [['Desktop 1440', LAPTOP], ...phones]) await inspectLanding(name, profile);
 
 for (const p of passes) console.log(`  ok    ${p}`);
 for (const w of warnings) console.warn(`  near  ${w}`);
@@ -361,4 +436,4 @@ console.log(
   `\nmobile: ${passes.length} passed, ${failures.length} failed` +
     (warnings.length ? `, ${warnings.length} near the budget` : ''),
 );
-process.exit(failures.length ? 1 : 0);
+await finish(failures.length ? 1 : 0);
