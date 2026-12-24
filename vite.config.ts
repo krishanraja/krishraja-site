@@ -27,9 +27,9 @@ const serveProfileHtml: Connect.NextHandleFunction = (req, _res, next) => {
  * Two reasons this matters, and the second is the important one:
  *
  * 1. Size. It is the difference between an 18MB deploy and a 180MB one.
- * 2. The content index marks two captures do-not-publish: the LinkedIn one is
- *    an authentication challenge, and the Techonomic record has no trustworthy
- *    capture at all. Copying them to a CDN publishes them, whether or not a
+ * 2. The content index marks three records do-not-publish: the LinkedIn one is
+ *    an authentication challenge, the Techonomic one has no trustworthy capture
+ *    at all, and the Kroll one is another person. Copying them to a CDN publishes them, whether or not a
  *    page links to them. They stay in the repo as audit artifacts, which is
  *    what the manifest asks for, and they do not ship.
  */

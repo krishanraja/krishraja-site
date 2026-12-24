@@ -563,15 +563,15 @@ quality_note: Course title, Krish portrait, instructor name, and commercial-exec
 ```yaml
 appearance_id: kroll-cyber-resilience
 content_type: video_page
-verification: likely_title_mismatch
-screenshot_status: approved
+verification: different_person
+screenshot_status: reject
 quality_score: 4
 screenshot_filename: content-index-kroll-cyber-resilience.jpg
 screenshot_public_path: /files/content%20index/content-index-kroll-cyber-resilience.jpg
 capture_source: https://securitysenses.com/videos/lets-talk-cyber-resilience-e4-krishna-raja
 source_urls:
   - https://securitysenses.com/videos/lets-talk-cyber-resilience-e4-krishna-raja
-quality_note: The video and Kroll context are visible. Preserve the caveat that the page title says “Krishna Raja” while the description identifies Krish Raja.
+quality_note: Do not publish. This is another person, the security speaker Krishna Raja. Krish confirmed on 19 August 2026 that the threat-modeling episode with the same speaker is not him; see FACTS.md.
 ```
 
 ### 34. Signal & Noise: Alanna Laforet
@@ -668,15 +668,15 @@ quality_note: >-
 6. **McCann — no verified employment, byline, or case-study result.** Do not infer a McCann role from unrelated shortlist results.
 7. **BBC or Singtel — partial.** Singtel/Amobee is independently supported; BBC appears only on Krish-controlled Maven material. Use `balancing-the-grind-interview` or `make-ai-your-cofounder` with the BBC caveat retained.
 8. **Fractionl, Plinth, or Full Time — no verified public pages.** Do not publish a product association without new evidence.
-9. **Kroll — verified appearances with one naming caveat.** The threat-modeling episode is verified; the Cyber Resilience mirror says “Krishna Raja” in its title. Use `kroll-threat-modeling-podcast` or `kroll-cyber-resilience` and retain the relevant caveat.
+9. **Kroll: no Krish Raja result.** Both episodes are another person, the security speaker Krishna Raja (Krish, 19 August 2026). The threat-modeling record is deleted and the Cyber Resilience record is marked reject.
 
 ## Coverage summary
 
 ```yaml
 appearance_records: 36
 source_link_instances_tagged_in_google_doc: 59
-approved_images: 34
-rejected_images: 1
+approved_images: 33
+rejected_images: 2
 unavailable_images: 1
 stored_jpegs: 35
 known_failures:
@@ -684,4 +684,6 @@ known_failures:
     reason: authentication challenge
   - appearance_id: techonomic-author-page
     reason: TLS negotiation failure; no screenshot stored
+  - appearance_id: kroll-cyber-resilience
+    reason: a different person
 ```

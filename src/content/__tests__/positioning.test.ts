@@ -29,6 +29,8 @@ import { lessons } from '../lessons';
 import { contact } from '../contact';
 import { nav } from '../nav';
 import { home } from '../home';
+import { routeCopy } from '../hero-routes';
+import { executiveProfile, speakerProfile } from '../discovery';
 
 const root = resolve(__dirname, '../../..');
 const read = (p: string) => readFileSync(resolve(root, p), 'utf8');
@@ -38,7 +40,11 @@ const llmsTxt = read('public/llms.txt');
 const proofJson = read('public/proof.json');
 const sitemapXml = read('public/sitemap.xml');
 
-const modules = { site, hero, operate, deck, portfolio, receipts, appearances, lessons, contact, nav };
+// Every export of every module, read from the folder. The list was kept by hand until
+// 24 Dec 2026, and home, hero-routes and discovery (the speaker page) were never on it,
+// so their words were not checked at all. links.ts only points at the other modules.
+const files = import.meta.glob<Record<string, unknown>>(['../*.ts', '!../{types,index,links}.ts'], { eager: true });
+const modules = Object.assign({}, ...Object.values(files)) as Record<string, unknown>;
 
 /** Every string value anywhere in the content layer, with its path. */
 const contentStrings: { path: string; value: string }[] = [];
@@ -60,6 +66,13 @@ const isProse = (s: { path: string; value: string }) =>
   !/(sameAs|alumniOf)\[/.test(s.path);
 
 const prose = contentStrings.filter(isProse);
+
+it('the rules below read the words of every page, the speaker page included', () => {
+  const words = prose.map((s) => s.value);
+  for (const line of [speakerProfile.intro, executiveProfile.intro, routeCopy.send, home.channel.sub, operate.title]) {
+    expect(words).toContain(line);
+  }
+});
 
 describe('the spine holds across every surface', () => {
   it('the hero H1 is the approved hero line, while the spine itself is unchanged', () => {
@@ -138,6 +151,17 @@ describe('the canonical numbers do not drift', () => {
   it('Nine P&L is $55M at 22% EBITDA wherever it appears', () => {
     expect(metrics).toContain('$55M P&L');
     expect(llmsTxt).toContain('$55M P&L at 22% EBITDA');
+  });
+
+  it('every dollar figure on a page is in the table in FACTS.md', () => {
+    // "If a figure is not on this page, it does not go on the site." The profile pages
+    // type their figures by hand, so nothing else would notice one that drifted.
+    const table = read('project-documentation/FACTS.md').split('\n## Named engagements')[0];
+    const approved = new Set(table.match(/\$\d+(?:\.\d+)?[MK]?/g));
+    const strays = prose.flatMap((s) =>
+      (s.value.match(/\$\d+(?:\.\d+)?[MK]?/g) ?? []).filter((f) => !approved.has(f)).map((f) => `${s.path}: ${f}`),
+    );
+    expect(strays).toEqual([]);
   });
 
   it('the agent and workflow counts agree everywhere they appear', () => {
@@ -390,7 +414,7 @@ describe('the copy rules hold', () => {
 
 describe('the content index is the authority on what may be published', () => {
   // public/files/content index/krish-raja-content-index.md carries a capture,
-  // a verification status and the source URLs for every appearance. Two of its
+  // a verification status and the source URLs for every appearance. Three of its
   // records are marked do-not-publish. These tests make that a build failure
   // rather than a instruction someone has to remember.
   const manifest = read('public/files/content index/krish-raja-content-index.md');
