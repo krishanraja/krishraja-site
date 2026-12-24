@@ -44,7 +44,6 @@ const sitemapXml = read('public/sitemap.xml');
 // 24 Dec 2026, and home, hero-routes and discovery (the speaker page) were never on it,
 // so their words were not checked at all. links.ts only points at the other modules.
 const files = import.meta.glob<Record<string, unknown>>(['../*.ts', '!../{types,index,links}.ts'], { eager: true });
-const modules = Object.assign({}, ...Object.values(files)) as Record<string, unknown>;
 
 /** Every string value anywhere in the content layer, with its path. */
 const contentStrings: { path: string; value: string }[] = [];
@@ -57,7 +56,7 @@ const walk = (node: unknown, path: string) => {
     for (const [key, child] of Object.entries(node)) walk(child, `${path}.${key}`);
   }
 };
-for (const [name, mod] of Object.entries(modules)) walk(mod, name);
+for (const file of Object.values(files)) for (const [name, value] of Object.entries(file)) walk(value, name);
 
 /** Content strings that are URLs or asset/icon keys rather than prose. */
 const isProse = (s: { path: string; value: string }) =>
@@ -157,9 +156,10 @@ describe('the canonical numbers do not drift', () => {
     // "If a figure is not on this page, it does not go on the site." The profile pages
     // type their figures by hand, so nothing else would notice one that drifted.
     const table = read('project-documentation/FACTS.md').split('\n## Named engagements')[0];
-    const approved = new Set(table.match(/\$\d+(?:\.\d+)?[MK]?/g));
+    const figures = (text: string) => text.match(/\$\d+(?:,\d{3})*(?:\.\d+)?[BMK]?/gi) ?? [];
+    const approved = new Set(figures(table));
     const strays = prose.flatMap((s) =>
-      (s.value.match(/\$\d+(?:\.\d+)?[MK]?/g) ?? []).filter((f) => !approved.has(f)).map((f) => `${s.path}: ${f}`),
+      figures(s.value).filter((f) => !approved.has(f)).map((f) => `${s.path}: ${f}`),
     );
     expect(strays).toEqual([]);
   });
@@ -443,6 +443,12 @@ describe('the content index is the authority on what may be published', () => {
   it('the manifest parsed', () => {
     expect(records.size).toBeGreaterThan(30);
     expect(withRecord.length).toBeGreaterThan(10);
+  });
+
+  it('every entry with a picture, so every one on the wall, names its record', () => {
+    // The checks below only read entries that have an id, so one without would skip them all.
+    const unproven = appearances.items.filter((i) => (i.media || i.thumb) && !i.appearanceId);
+    expect(unproven.map((i) => i.title)).toEqual([]);
   });
 
   it.each(withRecord.map((i) => [i.appearanceId!, i] as const))(
