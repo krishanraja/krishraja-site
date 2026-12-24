@@ -18,7 +18,9 @@
     "test:watch": "vitest",
     "preview": "vite preview",
     "mobile:check": "node scripts/mobile-check.mjs",
+    "mobile:check:self-test": "node scripts/mobile-check.mjs --self-test",
     "hero:check": "node scripts/hero-check.mjs",
+    "ask:check": "tsx scripts/ask-check.mts",
     "profiles:check": "tsx scripts/check-profile-addresses.mts",
     "typecheck": "tsc -b --noEmit",
     "links:check": "tsx scripts/links-check.mjs"
