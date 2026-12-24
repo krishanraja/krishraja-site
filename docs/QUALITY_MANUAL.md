@@ -1,0 +1,233 @@
+# Quality manual
+
+**What this repository makes.** krishraja.com, the site that exists to get Krish booked to speak, for a fee.
+
+**What 11 out of 10 means.** Ten event organisers who do not know Krish open the speaker page on their own phone for 60 seconds. At least eight can then say what he speaks about, name one proof point and show where to ask. The phone checks fail on a page broken on purpose. Each month, enquiries and confirmed bookings match Krish's own list with no gaps. The ten, the eight and the 60 seconds are this manual's proposal; Krish has not ruled on them.
+
+**Where it stands, 24 December 2026.** The site opens, asks and counts an enquiry correctly in every check here. Nobody has ever tested whether it persuades. [NOW.md](../NOW.md) reads U5, 0% of the week's target, against 12 confirmed paid bookings by 22 February 2027 ([North Star](NORTH_STAR.md)). That reading can miss a real booking, because no button records one.
+
+## How to use this
+
+1. Pick one part below and read its entry, then the document it links to. That document holds the rule.
+2. Follow [The loop](#the-loop). Change one thing.
+3. Prove it with the named check, and with the named judge where a check cannot decide.
+4. Write the reading back into **Last result** with its date. If something got through, add a row to the misses table.
+
+"Blocks the merge" means the command runs in `.github/workflows/ci.yml` on every pull request. A pull request merges itself only when no check has failed (`AGENTS.md`, Authority). Whether GitHub also stops a merge by hand is a setting on GitHub that this file does not know. A merge to `main` puts the site live.
+
+## The parts
+
+Krish's own words set the copy; the pixel limits are the repository's.
+
+### Speaker page
+
+`/ai-keynote-speaker`. The only page that carries the speaking form. Reached from the speaking card on the homepage and the footer, and listed in the sitemap.
+
+- **Bar.** The 60-second test above. Before that test is run: what he speaks about, one proof point and the button to ask are all on the first screen of an iPhone SE.
+- **Good.** The opening in `src/content/discovery.ts`: "When an AI agent does the work, who makes the call?" The Opera House, the students and "Ask about a keynote" follow within 488 of the first 568 pixels.
+- **Bad.** Until 20 November 2026 there was no such page (commit 147474e). From then until 24 December no wording check read its words, so a banned word or an American spelling would have passed.
+- **Check.** Blocks the merge: `npm run ask:check` opens it on four phones and a laptop, holds it to phone width and sends the form. `npm test` checks its facts, spelling and banned words, and `npm run profiles:check` checks that the address serves its own page. None of them can say whether an organiser would book.
+- **Judge.** Organisers who have never met Krish. He and the maker already know what the page means to say.
+- **Last result.** Persuasion: never measured. Form and layout: passed at all five sizes, 24 December 2026.
+- **Raise it.** Run the 60-second test with three organisers, fix the question most of them fail, then run the other seven. Next, replace the photograph: it shows him seated and looking down, under a line about the Sydney Opera House. That needs a stage photograph from Krish.
+- **Stop when.** Eight of ten pass. Then leave the words alone and work on how many organisers reach the page.
+
+### Asking, and counting who asked
+
+The form, the email links and the booking links, and the row each one leaves. [enquiry-trace.md](enquiry-trace.md) is the owner.
+
+- **Bar.** One request makes one email to the published address and one counted row. Every confirmed paid booking appears in the count.
+- **Good.** The speaking form: subject "Speaking enquiry: " and the event name, which is what Control Center looks for, and a reply that goes straight to the organiser (`api/contact.js`).
+- **Bad.** 14 November 2026: the first version wrote to the database from the browser and put its address and a key in the public page for most of an hour. Removed in 5be34ba.
+- **Check.** Blocks the merge: `npm run ask:check` sends the form through the two real server functions with stand-ins behind them, and `npm test` runs `src/lib/__tests__/enquiry-endpoint.test.ts`, `src/lib/__tests__/contact-endpoint.test.ts` and `src/content/__tests__/one-enquiry-address.test.ts`. `npm run build` fails if the page mentions a database or a key. None yet: the match between recorded bookings and Krish's list. It should be a monthly comparison in Control Center, where the rows are.
+- **Judge.** Krish, for which talks were confirmed and paid.
+- **Last result.** 24 December 2026: both profile forms sent and counted once in the check. The live count reads 0% of the week's target, and is not trusted (`NOW.md`, 21 December).
+- **Raise it.** Get the true count first: Krish names every paid talk confirmed since 14 November, and a Control Center session records them. Then add the button that sets `booked`. That button belongs in the Control Center repository.
+- **Stop when.** The count equals Krish's list two months running.
+
+### The first screen of the homepage
+
+The portrait, the line under it, six routes, four logos and the dock.
+
+- **Bar.** The line says who it is for, all six routes are reachable, and the logos sit at the foot of the first screen with 40 pixels of slack at most. On an iPhone SE the content is taller than the screen, so the logos fall below it.
+- **Good.** Krish's line of 10 December 2026, "For commercial and operating leaders in media, entertainment, sport and creative businesses who owe their board an AI position." (commit bfc1ac6).
+- **Bad.** 9 November 2026: on a tall phone the spare height sat in one hole between the buttons and the logos (127692e).
+- **Check.** Blocks the merge: `npm run hero:check` at eleven sizes from 320 to 1440 pixels wide, and `npm run mobile:check` for where the logos sit.
+- **Judge.** Krish, on his own phone. He has ruled on this screen many times since 9 November.
+- **Last result.** 24 December 2026: all eleven sizes pass. No visitor has been asked what it says.
+- **Raise it.** Nothing on this screen says that he speaks. On a phone the first route shown is "Subscribe to Make Your Mind Up", and the nearest route to a talk is "Immersion". Ask Krish whether one route should open the speaker page. The cost is one of six places, and it changes what visitors see.
+- **Stop when.** Now, until bookings are counted. Six commits changed the hero or portrait between 20 November and 10 December, and none can be tied to a booking.
+
+### The homepage on a phone
+
+Every section, on the phone layout. `CLAUDE.md` explains why there are two layouts and what breaks them.
+
+- **Bar.** Laid out between 320 and 460 pixels wide at any browser setting, no sideways scroll, every button at least 40 pixels tall, no section over 950 pixels, five slots in the dock.
+- **Good.** Android with "Request desktop site" on now lays out at 400 pixels and fills the screen (25b5efb).
+- **Bad.** 12 August 2026: every check was green while phones showed the desktop page at 40% of its size. Three rounds of phone fixes looked as if nothing had shipped (c5e1be0, e9737db, 25b5efb).
+- **Check.** Blocks the merge: `npm run mobile:check` on four phone settings, after `npm run mobile:check:self-test` has broken the page fifteen ways and seen each one noticed. All four run in Chromium. Safari on a real iPhone is not covered.
+- **Judge.** Someone looking at a real phone. The defects of 12 August were all visible and none was measured.
+- **Last result.** 24 December 2026: 83 passed, 0 failed. Three sections are close to the limit; the sessions are 947 of 950 pixels on an iPhone SE, so one more line there will fail.
+- **Raise it.** Look at it in Safari on a real iPhone and write down what differs. Then shorten the introduction to the sessions, with Krish's wording.
+- **Stop when.** The check passes and a person has looked. Do not polish a section that passes both.
+
+### Three ways in
+
+`#build`: speaking and immersion, the Mindmake practice, the channel.
+
+- **Bar.** Each card has one label, one title, at most one line and one button, and nothing is cut short.
+- **Good.** Krish's titles of 9 November 2026, such as "Educate and inspire your team on what's next." (`src/content/home.ts`).
+- **Bad.** Krish rejected the first version for three or four blocks of text on a card and headers that sat differently on each (`src/content/home.ts`, 9 November 2026).
+- **Check.** Blocks the merge: `npm run mobile:check` finds clipped text here on phones and on a laptop, and `npm run hero:check` keeps the robot's face in its frame. `npm test` also runs `src/content/__tests__/speaking-card.test.ts`, but the line of venues it reads is no longer shown: a link to the speaker page replaced it on 20 November.
+- **Judge.** Krish.
+- **Last result.** 24 December 2026: checks pass. How many people press each card is not known here; the presses on the booking button are counted in Control Center.
+- **Raise it.** Ask Krish whether to show "Sydney Opera House · Maven" again above the speaker link. It is the proof an organiser looks for, it is already written, and it makes the card a line taller. The section is 908 of 950 pixels on a Pixel 7.
+- **Stop when.** A card says one thing and its button does it.
+
+### Receipts and figures
+
+`#proof-points`, and every number on the site.
+
+- **Bar.** Every figure is in [FACTS.md](../project-documentation/FACTS.md) with its source, and reads the same everywhere it appears.
+- **Good.** The Nine revenue growth, which FACTS.md marks as first-party only, so nobody calls it independently confirmed.
+- **Bad.** Until 11 August 2026 the sessions said "20 years of business building" beside a spine that said sixteen (9721c6d).
+- **Check.** Blocks the merge: `npm test` runs `src/content/__tests__/positioning.test.ts`, which compares the headline figures across the cards, the structured data and `public/llms.txt`. It fails on a dollar figure that is not in FACTS.md, a price beside the ask, a venture count, a retired name or a client's name. It does not know whether a figure is true.
+- **Judge.** The source named beside the figure in FACTS.md. Krish settles a conflict.
+- **Last result.** 24 December 2026: passes. FACTS.md lists no open conflict.
+- **Raise it.** Find one outside source for the Nine figure, for example a trade article, and put it in FACTS.md. Next, ask Krish about the heading "Success across UK, AU and USA.", which sits beside a house rule that the site makes no geographic claim.
+- **Stop when.** Every figure on the page has a source. Four cards are enough.
+
+### In public
+
+`#selected-work`: the talks, podcasts and articles.
+
+- **Bar.** Every entry is Krish, is proven by a record in the [content index](<../public/files/content index/krish-raja-content-index.md>), links to one of that record's own sources, and runs newest first (Krish, 11 November 2026).
+- **Good.** The Adobe Symposium talk at the Sydney Opera House, backed by a trade interview and Adobe's own release in the index.
+- **Bad.** A threat-modelling podcast ran here because the guest shares his name. Krish said on 19 August 2026 that it is not him (8f3b247).
+- **Check.** Blocks the merge: `npm test` refuses an entry the index does not mark approved, or a link that is not among its sources, and `npm run mobile:check` fails on a link with no address. Run by hand: `npm run links:check` asks every outside page whether it still opens.
+- **Judge.** Krish, for whether it is him. A matching name proves nothing.
+- **Last result.** 21 December 2026: every link opens except two sites that refuse automated checks (`NOW.md`). 21 entries show; 20 have a link.
+- **Raise it.** Run `npm run links:check` once a month and read the failures by hand. Then get the missing dates from Krish: months for three 2026 entries and a year for the Captify article.
+- **Stop when.** Every entry is dated and opens. Add a new one only when it is stronger than the last on the wall.
+
+### Sessions and attendee logos
+
+`#lightning-lessons`: five sessions on Maven and 28 employer logos.
+
+- **Bar.** The next session is listed before it happens. The logos claim attendance and nothing more.
+- **Good.** "Attendees from household name businesses learn with me", which is exactly what the record supports.
+- **Bad.** The session of 3 December 2026 was never listed. Its link and title were not pasted, so the slot stayed empty (`NOW.md`).
+- **Check.** Blocks the merge: `npm test` refuses "clients", "customers" or "trusted by" beside the logos, finds a missing or repeated logo, and hides a session once it starts. None yet: a warning when the slot is empty or its date has passed. It should be a line in Krish's list, because an empty slot is not a fault in the code.
+- **Judge.** Krish, for whether the logos should stay: FACTS.md says some of those companies restrict the use of their marks.
+- **Last result.** The slot is empty and its date is 21 days past, 24 December 2026.
+- **Raise it.** Fill `lessons.upcoming` in `src/content/lessons.ts` with the next session, two weeks ahead. If there is none, clear the old date.
+- **Stop when.** The next session shows, or there is honestly none to show.
+
+### The thinking
+
+`#the-thinking`: 30 slides from four talks.
+
+- **Bar.** A slide is his own analysis, can be read at full size, and links to the session it came from where there is one.
+- **Good.** `ab-17` in `src/content/deck.ts`: "you're not adding a tool to your company, you're hiring a second species of worker".
+- **Bad.** The slide that opens with "Operator, not advisor", a retired description of him, is left out (`src/content/deck.ts`).
+- **Check.** Blocks the merge: `npm test` finds a slide with a missing image or no talk, and `npm run mobile:check` checks that the row can be swiped and that `/thinking` lands on it. Neither reads the words inside a slide image.
+- **Judge.** A person who opens each slide on a phone and can say its point.
+- **Last result.** 24 December 2026: checks pass. Which slides people open is not measured.
+- **Raise it.** Order the slides so that each of the three talks on the speaker page is among the first six. Then cut any slide a reader cannot explain.
+- **Stop when.** The first six carry the three talks. More slides do not help.
+
+### Live channel
+
+`#live`: four recent pieces from Make Your Mind Up.
+
+- **Bar.** The newest piece appears within about half an hour, with a picture. If the feed fails, the page still shows four pieces.
+- **Good.** `api/live.js` falls back to the article's own picture when it finds no video.
+- **Bad.** 11 November 2026: the video feed answered 404 and no piece had a picture (19f5448).
+- **Check.** None yet: nothing tests `api/live.js`. It should be a test that feeds its parser a saved copy of both feeds, one of them empty, and expects four pieces with pictures.
+- **Judge.** Nobody is needed: the right answer is on the channel itself.
+- **Last result.** Not read today, because this session called no live service. The fallback list in `src/content/home.ts` stops at 6 November 2026.
+- **Raise it.** Write that test. Then refresh the fallback list.
+- **Stop when.** The test runs on every pull request. This section sends people away from booking, so do not make it bigger.
+
+### Executive profile
+
+`/executive-profile`, for a leadership or advisory brief. Reached from the footer and the receipts.
+
+- **Bar.** Each role has a figure and, where one exists, an outside source. The form says what a brief needs.
+- **Good.** The Captify role links to Captify's own announcement (`src/content/discovery.ts`).
+- **Bad.** An enquiry from this page reaches the inbox and never becomes an item on Krish's list, because Control Center looks only for "Speaking enquiry:" (`NOW.md`, 21 December 2026).
+- **Check.** Blocks the merge: `npm run ask:check` sends its form from a Pixel 7, `npm run profiles:check` checks its address, and `npm test` checks its dollar figures against FACTS.md.
+- **Judge.** An executive recruiter who does not know him. None has been asked.
+- **Last result.** Form and layout pass on one phone, 24 December 2026. Persuasion: never measured.
+- **Raise it.** Have Control Center list these enquiries too. That change belongs in the Control Center repository.
+- **Stop when.** An enquiry from here reaches Krish's list. It does not move the North Star, so do nothing more.
+
+### What machines read
+
+The share card, the structured data, the Markdown copies, `public/llms.txt` and `public/proof.json` ([proof-feed.md](proof-feed.md)).
+
+- **Bar.** The same words as the page, in the same order (Krish, 15 December 2026). The share card can be read at the 550 pixels LinkedIn gives it.
+- **Good.** The hidden copy of the homepage is made from the page itself by `scripts/markdown-mirror.ts` (31f0cf7).
+- **Bad.** 13 November 2026: nothing on the share card could be read in LinkedIn's preview (713272d).
+- **Check.** Blocks the merge: `npm test` runs `src/content/__tests__/markdown-mirror.test.ts` and `src/content/__tests__/proof-feed.test.ts`, which compare each copy with its page and fail when a generated file is out of date. Nothing checks that the share card is readable.
+- **Judge.** The copies need none. For the card, a person looking at it at 550 pixels.
+- **Last result.** 24 December 2026: every copy matches. Whether the search engines have read the sitemap is waiting on Krish (`NOW.md`).
+- **Raise it.** Submit the sitemap in the two search consoles, which only Krish can do. Then see whether anything reads `public/proof.json`; nothing did on 29 November.
+- **Stop when.** The copies match and the sitemap is read. Add no new format until something uses the ones here.
+
+## The loop
+
+1. Say which part, and which of its lines you mean to move. If it cannot bring an organiser closer to asking, put the "Next" line in `NOW.md` to Krish first.
+2. Take the reading before you change anything: `npm run build`, then the part's own check. Note the number.
+3. Change one thing. Words live only in `src/content/`; `README.md` says which file. A number must be in FACTS.md first.
+4. `npm run generate`, then `npm test`, `npm run typecheck`, `npm run lint` and `npm run build`.
+5. `npm run hero:check`, `npm run mobile:check` and `npm run ask:check`. Allow about three minutes.
+6. Look at it on a phone, and at 980 pixels wide with touch turned on. A passing check is not a look.
+7. Compare with step 2. If it is no better, take it out. If two tries at the same line change nothing, stop and pick another part.
+8. If something got through, write the check that would have stopped it, break the page on purpose to see it fail, then add the row below.
+9. Write **Last result** here and a closeout note in `now-notes/`.
+
+## Focus on
+
+- The true count of bookings. No change here can be judged without it (874e399, and the "Next" line in `NOW.md`).
+- The 60-second test of the speaker page. It has carried the speaking form alone since 10 December (bfc1ac6).
+- The way from the homepage to the speaker page: one link in the second section and one in the footer, and nothing on the first screen.
+- The next live session in its slot before the day. The last one was missed (`src/content/lessons.ts`).
+
+## Avoid
+
+- Trusting height checks or a 390-pixel view for phone work. Three rounds shipped and looked unchanged (c5e1be0, e9737db, 25b5efb).
+- Filling a gap in the layout with words Krish never wrote. All eight labels above the phone headings had been invented (e9737db).
+- More work on the hero while bookings are not counted (six commits from eba0f6e to bfc1ac6).
+- Any database address or key in the page (5be34ba).
+- Treating a matching name as proof that it is Krish (8f3b247).
+- Believing a check that has never been seen to fail. Two here could not: the sideways-scroll check, and the wording checks on three files (24 December, below).
+
+## Misses that became checks
+
+| Date | What got through | What stops it now |
+|---|---|---|
+| 12 August 2026 | Phones showed the desktop page at 40% of its size | `npm run mobile:check` (25b5efb); blocks the merge since 24 December |
+| 19 August 2026 | Another person's podcast on the wall | `npm test`: only records the index approves |
+| 14 November 2026 | A database address and key in the public page | `npm run build` fails (`scripts/public-script-guard.ts`, 1b55617) |
+| 14 November 2026 | The channel described as free, though it has paid tiers | `src/content/__tests__/subscribe-label.test.ts` (60a4a3c) |
+| 20 November 2026 | The robot's head cut off in its card | `npm run hero:check` (390fd7e) |
+| 19 December 2026 | A lost setting would have stopped the count with no sign of it | The function answers with an error and logs it (2fca4f6) |
+| 21 December 2026 | A link to a page that had gone | `npm run links:check`, by hand; an entry with no address fails `npm run mobile:check` (a3d2b7c) |
+| 24 December 2026 | The index still approved a second recording of that other person, though commit 8f3b247 said it was marked | The record is marked reject, so `npm test` refuses it |
+| 24 December 2026 | The wording checks never read the homepage, hero-route or speaker-page words | `npm test` now reads every file in `src/content/` |
+| 24 December 2026 | "No sideways scroll" could not fail on a phone: the browser widens the number it was compared with | `npm run mobile:check:self-test` |
+| 24 December 2026 | A dollar figure typed by hand on a profile page was compared with nothing | `npm test` checks each one against FACTS.md |
+| 24 December 2026 | Nothing sent the speaking form from button to count | `npm run ask:check` |
+| 3 December 2026 | A live session was never listed | no check yet |
+| 21 December 2026 | A confirmed booking cannot be recorded with a button | no check yet |
+
+## Open
+
+- **Krish:** which paid talks were confirmed since 14 November. His answer makes the count true.
+- **Krish:** whether to run the 60-second test, and with whom. It costs ten organisers a minute each and the favour of asking them.
+- **Krish:** whether a route or line on the first screen should lead to the speaker page. It changes the page.
+- **Krish:** two places where the page and a written rule disagree: the heading "Success across UK, AU and USA.", and the hero route marked "Free · 6 questions" against the rule that free is a price.
+- **Control Center:** the button that sets `booked`, and a place on Krish's list for enquiries that are not about speaking.
+- **Any session here:** a test for `api/live.js`, and a look at the site in Safari on a real iPhone.
+- **Built and not shown:** the portfolio section (`src/content/portfolio.ts`) feeds only the machine-read files and one line in the three ways in, and the enquiry form's general, immersion and copy-address options can no longer be opened from any button.

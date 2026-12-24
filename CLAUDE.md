@@ -101,18 +101,20 @@ screen from it. **Anything else that wants "one screen" wants that hook, not a C
 ## Look at the phone. `npm test` cannot.
 
 ```bash
-npm run build && (cd dist && python3 -m http.server 4173 --bind 127.0.0.1 &)
-npm run mobile:check
+npm run build && npm run mobile:check
 ```
 
 `scripts/mobile-check.mjs` drives Chromium at Pixel 7, iPhone 13, iPhone SE and an Android
-in forced-desktop mode, and asserts on what actually rendered: the mobile tree is the one
+in forced-desktop mode, against `dist/` with no network, and asserts on what actually rendered: the mobile tree is the one
 serving, **the document lays out between 320 and 460px whatever the viewport claims**,
 nothing overflows sideways, no breakpoint class is reachable from the mobile tree, every
 tap target clears 40px, no section outruns a 950px budget, the hero's trust logos are
 seated at the foot of the first screen rather than floating above dead background, the
 dock is one row of five with no sideways scroll, every rail has something to swipe to,
-the contact sheet opens, and no retired mobile-only string is on the page.
+the dock's "Get in touch" goes to the booking address, and no retired mobile-only string is on
+the page. `npm run mobile:check:self-test` breaks the page fifteen ways and fails unless each
+break is noticed. Give `mobile:check` a URL and it checks that page instead. Every profile is
+Chromium, so nothing here speaks for Safari on a real iPhone.
 
 Measure **sizes** in `offsetWidth`/`offsetHeight`, never `getBoundingClientRect()`. The
 rect returns painted pixels, which the root zoom inflates by 2.45; the offsets are layout
@@ -149,7 +151,9 @@ npm run build      # runs `generate` first, then vite build
 npm run lint
 npm test           # vitest, includes the positioning consistency suite
 npm run typecheck  # tsc -b. Plain `tsc --noEmit` checks NOTHING here, see below
-npm run mobile:check   # drives a real browser at four phone sizes, needs a server on :4173
+npm run mobile:check   # the whole homepage at four phone settings; after a build
+npm run mobile:check:self-test # breaks the page on purpose; each check above must notice
+npm run ask:check      # sends the two profile pages' forms through the real functions; after a build
 npm run links:check    # requests every external URL in the content layer
 npm run generate   # regenerate index.html meta, llms.txt, Markdown copies, proof.json, sitemap.xml, webmanifest
 npm run generate:check # fails if a generated file has drifted from the content layer
@@ -160,7 +164,9 @@ npm run profiles:check # /executive-profile and /ai-keynote-speaker serve their 
 ```
 
 CI (`.github/workflows/ci.yml`) runs `npm test`, `npm run typecheck`, `npm run lint`,
-`npm run build`, `npm run profiles:check` and `npm run hero:check` on every pull request and every push to main.
+`npm run build`, `npm run profiles:check`, `npm run hero:check`, `npm run mobile:check` with its
+self-test, `npm run ask:check` and the check on `docs/QUALITY_MANUAL.md` on every pull request and
+every push to main. `npm run links:check` stays by hand, because it needs the open network.
 
 ## `npx tsc --noEmit` checks nothing. Use `npm run typecheck`.
 
@@ -193,7 +199,7 @@ one still redirects to it so older links keep working. It moved on its own decis
 Mindmake branches into Advisory, CTRL and Content; Content has two formats, **The Money of
 AI** and **Building with AI**. Signal & Noise, Fractionl Pulse and Full Time are one tier
 down. The portfolio shelf that showed all of this came off the homepage on 9 November 2026;
-`portfolio.ts` stays because `llms.txt` and the hero's Mindmake card read from it.
+`portfolio.ts` stays because `llms.txt`, `proof.json` and the Mindmake card in `#build` read from it.
 
 ## THE RULE: all copy lives in `src/content/`
 
@@ -336,12 +342,12 @@ Rebuilt 9 Nov 2026 from the mock Krish approved round by round. The new sections
 are shared by both trees through a `mobile` prop; their copy is in `src/content/home.ts`.
 
 1. Hero, with six routes and a portrait that reveals `BrainBloom` in place on both trees. `/operate` and `#how-i-operate` open the brain directly.
-2. Your AI Chief of Staff: the three ways in (`#build`)
+2. Your choice of engagement: the three ways in (`#build`)
 3. The thinking (`SlideDeck.tsx`, shared by both trees)
 4. Make Your Mind Up, the live channel (`#live`, fed by `api/live.js`)
 5. In public (`#selected-work`, one designed thumbnail per appearance)
 6. See me in action: the sessions and the attendee logos (`#lightning-lessons`)
-7. Sixteen years of receipts (`ProofPoints.tsx` / `MobileReceipts.tsx`)
+7. The receipts (`#proof-points`, `ProofPoints.tsx` / `MobileReceipts.tsx`)
 8. Contact (`Contact.tsx` / `MobileContact.tsx`)
 
 The operating system recordings and the portfolio shelf came off on 9 Nov 2026 (Krish).
@@ -404,7 +410,7 @@ DNS record and Vercel domain, and it would land on the same anchor anyway.
 
 `public/files/` holds the masters Krish supplies: talk slides, attendee logos, the
 content-index captures and its manifest. They are large (about 75MB of slides) and are
-never referenced by the site directly. All 177 slide masters stay as a library, though the
+never referenced by the site directly. All 176 slide masters stay as a library, though the
 deck shows 30 (Krish, 2026-11-13).
 
 `npm run media` renders the shippable versions into `public/media/`, which is committed:
@@ -454,8 +460,8 @@ Four things about masters, each learned the hard way:
    browser, so the subject is a fraction of the frame and the rest is navigation, a
    scrollbar and YouTube's recommendation rail. Scaled whole into a thumbnail, a face that
    fills a third of the frame lands about twenty pixels across. `object-position` does
-   nothing here, because the captures are already 16:9. All six YouTube watch pages share
-   one player rectangle, `(16, 67, 874, 493)`, which is exactly 16:9.
+   nothing here, because the captures are already 16:9. A YouTube watch page captured whole has
+   its player at `(16, 67, 874, 493)`, which is exactly 16:9; three crops use it.
 
    Aim each crop at a face, and say in a comment what it is aimed at. Where there is no
    face, aim at the masthead, the headline or the illustration, and the comment says so.
@@ -472,8 +478,8 @@ Four things about masters, each learned the hard way:
 `public/files/content index/krish-raja-content-index.md` is a manifest of every verified
 appearance: the capture, its `screenshot_status`, and the `source_urls` that back it.
 
-Two of its records are marked do-not-publish (`krish-raja-linkedin` is an auth wall,
-`techonomic-author-page` failed TLS). **Never publish a capture the manifest does not mark
+Three of its records are marked do-not-publish: `krish-raja-linkedin` is an auth wall,
+`techonomic-author-page` failed TLS, and `kroll-cyber-resilience` is another person. **Never publish a capture the manifest does not mark
 `approved`.** The test suite enforces this, and also checks that every appearance link is
 one of that record's own `source_urls`, so a link cannot drift from its evidence.
 
@@ -556,7 +562,10 @@ These are not oversights. Each was removed on purpose and must not come back.
 
 ## Further reading
 
+- `docs/QUALITY_MANUAL.md`: read it before you improve any part of the site. What good means for
+  each part, how it is checked, the last result and the next move
 - `project-documentation/POSITIONING.md`: the spine, approved meta, retired names and spines
 - `project-documentation/FACTS.md`: every number with its source, and the unresolved conflicts
 - `docs/enquiry-trace.md`: how the form sends and how enquiries are counted
 - `docs/proof-feed.md`: `public/proof.json`, the approved proof feed, and who reads it
+- `README.md`, "Documents": every other current document
