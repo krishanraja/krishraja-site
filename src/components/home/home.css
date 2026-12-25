@@ -83,6 +83,12 @@
 }
 .home--d .h-btn { min-height: 60px; padding: 20px 24px; font-size: 20px; }
 .h-btn--white { background: #fff; color: var(--ink, #10151C); }
+/* Focus on an ink ground. The page's ring is ink with a white gap: on ink the ring cannot be
+   seen, and round a white button the gap cannot either. Sky is the mark on ink, so the ring
+   there is sky, held off the edge. A colour tile has neighbours on every side, so its ring
+   is ink and sits inside it. */
+.home .h-dark :focus-visible, .h-dock :focus-visible { outline: 2px solid var(--sky, #9FD0EC); outline-offset: 3px; box-shadow: none; }
+.home .h-live .h-feed a:focus-visible { outline: 3px solid var(--ink, #10151C); outline-offset: -7px; }
 .h-btn:disabled { opacity: .6; cursor: default; }
 @media (hover: hover) and (pointer: fine) {
   .h-btn:hover { background: #2C3541; }
