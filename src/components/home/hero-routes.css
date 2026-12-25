@@ -7,7 +7,10 @@
 .mr-feature { touch-action: pan-y; }
 .mr-mainlink { max-width: 100%; text-align: left; }
 .mr-stack { display: grid; min-width: 0; }
-.mr-title { grid-area: 1 / 1; visibility: hidden; }
+/* No transition: under reduced motion the page gives every property a 0.01ms one, and a title
+   that is still at the start of it reads as hidden, so for a frame the button showed the last
+   route's title or none at all. */
+.mr-title { grid-area: 1 / 1; visibility: hidden; transition: none; }
 .mr-title[data-on] { visibility: visible; animation: mr-arrive .36s cubic-bezier(.2,.75,.2,1) both; }
 @keyframes mr-arrive { from { opacity: .1; } to { opacity: 1; } }
 .mr-links { margin-top: 16px; }

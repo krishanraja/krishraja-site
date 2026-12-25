@@ -173,9 +173,12 @@ async function checkRoutes(page, label) {
     const shown = await button.evaluate(element => ({
       width: element.offsetWidth, height: element.offsetHeight,
       visible: [...element.querySelectorAll('.mr-title')].filter(item => getComputedStyle(item).visibility === 'visible').length,
+      // Read in the same instant as the choice, with no frame in between: the title that can be seen is the chosen one.
+      currentIsVisible: getComputedStyle(element.querySelector('.mr-title[data-on]')).visibility === 'visible',
       clipped: element.scrollWidth > element.clientWidth + 1 || element.scrollHeight > element.clientHeight + 1,
     }));
-    assert.equal(shown.visible, 1, label + ' shows more than one route title at once');
+    assert.equal(shown.visible, 1, label + ' does not show exactly one route title: ' + shown.visible);
+    assert(shown.currentIsVisible, label + ' is still showing another route\'s title after ' + id + ' was chosen');
     assert(!shown.clipped, label + ' clips the title of ' + id);
     sizes.push(shown.width + 'x' + shown.height);
   }
