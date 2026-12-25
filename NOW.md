@@ -28,6 +28,7 @@ Event organisers deciding who to book, and leaders checking who Krish is. A book
 
 The site is live at https://www.krishraja.com, deployed by Vercel from `main`. How it runs is in `README.md`; older state is in `docs/history/LOG.md`. A session's closeout note folds into this file from `now-notes/` on main (`.github/workflows/closeout-fold.yml`).
 
+- The two lines in the North Star file that say which of Krish's goals this project helps, and what the project is for, are now plain sentences that make sense to someone who has never seen it. The North Star, its number, target and date are unchanged. (2026-12-25)
 - The North Star file now names the goal of Krish's that this repository serves, and says in one line what the repository is there to do. Its North Star, number, target and date are unchanged. (2026-12-25)
 - The site has a quality manual (`docs/QUALITY_MANUAL.md`): twelve parts, what good means for each, how it is checked, the last result and the next move. The whole homepage on four phone settings, and the two profile forms from button to counted row, are now checked before every merge. Whether the speaker page persuades an organiser has never been measured. Nothing visible on the site changed. (2026-12-24)
 - `npm audit` reads zero, down from 23 with 2 critical, after updates that include the page router every visitor loads. Every appearance linked on the site opens, except two hosts that refuse automated checks; the Balancing the Grind interview stays on the wall as a plain card because its page is gone. (2026-12-21)
