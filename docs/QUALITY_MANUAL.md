@@ -28,7 +28,7 @@ Krish's own words set the copy; the pixel limits are the repository's.
 - **Bad.** Until 20 November 2026 there was no such page (commit 147474e). From then until 24 December no wording check read its words, so a banned word or an American spelling would have passed.
 - **Check.** Blocks the merge: `npm run ask:check` opens it on four phones and a laptop, holds it to phone width and sends the form. `npm test` checks its facts, spelling and banned words, and `npm run profiles:check` checks that the address serves its own page. None of them checks what fits on the first screen, or can say whether an organiser would book.
 - **Judge.** Organisers who have never met Krish. He and the maker already know what the page means to say.
-- **Last result.** 24 December 2026. Persuasion: never measured. Form and layout: passed at all five sizes. First screen, measured by hand on an iPhone SE: the button ends at pixel 488 of 568.
+- **Last result.** 25 December 2026, in the new look. Persuasion: never measured. Form and layout: passed at all five sizes. First screen, measured by hand on an iPhone SE: the button ends at pixel 477 of 568, with scripts on and with scripts off. On a phone the words come before the photograph so that this holds.
 - **Raise it.** Run the 60-second test with three organisers, fix the question most of them fail, then run the other seven. Next, replace the photograph: it shows him seated and looking down, under a line about the Sydney Opera House. That needs a stage photograph from Krish.
 - **Stop when.** Eight of ten pass. Then leave the words alone and work on how many organisers reach the page.
 
@@ -158,7 +158,7 @@ Every section, on the phone layout. `CLAUDE.md` explains why there are two layou
 - **Bad.** An enquiry from this page reaches the inbox and never becomes an item on Krish's list, because Control Center looks only for "Speaking enquiry:" (`NOW.md`, 21 December 2026).
 - **Check.** Blocks the merge: `npm run ask:check` sends its form from a Pixel 7, `npm run profiles:check` checks its address, and `npm test` checks its dollar figures against FACTS.md.
 - **Judge.** An executive recruiter who does not know him. None has been asked.
-- **Last result.** Form and layout pass on one phone, 24 December 2026. Persuasion: never measured.
+- **Last result.** Form and layout pass on one phone, 25 December 2026, in the new look. Persuasion: never measured.
 - **Raise it.** Have Control Center list these enquiries too. That change belongs in the Control Center repository.
 - **Stop when.** An enquiry from here reaches Krish's list. It does not move the North Star, so do nothing more.
 

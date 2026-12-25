@@ -1,57 +1,85 @@
+/*
+ * The two profile pages (/executive-profile and /ai-keynote-speaker) in the One
+ * Slash look: a sky header with the photograph behind the same 10.3 degree cut
+ * as the homepage portrait, ruled entries, a mist aside and an ink band to ask.
+ *
+ * These pages are plain HTML before any script runs, so the cut cannot be
+ * measured. It is a sky block beside the photograph, sheared by 10.3 degrees
+ * about the photograph's bottom-left corner: whatever height the header takes,
+ * the edge it leaves is the same diagonal.
+ *
+ * Width rules are container queries, which are safe under the phone's root zoom.
+ */
 .profile-page {
-  --paper: #fbfaf8;
-  --ink: #161512;
-  --quiet: #55534e;
-  --copper: #844622;
-  --rule: #dedbd4;
+  --ink: #10151C; --sky: #9FD0EC; --mist: #EDF1F4; --quiet: #4A535E; --behind: #222222; --rule: #10151C66;
+  --gutter: 16px;
   color: var(--ink);
-  background: var(--paper);
+  background: #fff;
   font-family: var(--font-body);
+  font-size: 18px; font-weight: 500; line-height: 1.44;
   container-type: inline-size;
 }
-.profile-shell { width: min(100%, 75rem); margin-inline: auto; padding-inline: 1.25rem; }
-.profile-page h1, .profile-page h2, .profile-page h3 { margin: 0; font-weight: 600; color: inherit; text-wrap: balance; }
+.profile-shell { padding-inline: var(--gutter); }
+.profile-page h1, .profile-page h2, .profile-page h3 { margin: 0; color: inherit; text-wrap: balance; }
 .profile-page p { margin: 0; text-wrap: pretty; }
-.profile-page a:focus-visible, .profile-page button:focus-visible { outline: 3px solid #915331; outline-offset: 4px; }
-.profile-intro { display: grid; align-items: center; gap: 1.5rem; padding-block: 2rem; border-bottom: 1px solid var(--rule); }
-.profile-intro-copy { min-width: 0; }
-.profile-intro .profile-byline { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: 1.15rem; font-size: .875rem; color: var(--quiet); }
-.profile-byline a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -.6rem; color: var(--ink); font-weight: 650; }
-.profile-byline span { color: #b5afa5; }
-.profile-intro h1 { font-size: clamp(2.6rem, 6cqi, 4.65rem); letter-spacing: -.053em; line-height: 1.02; max-width: 17ch; }
-.profile-intro .profile-lead { max-width: 52ch; margin-top: 1.15rem; color: #3e3c36; font-size: clamp(1.02rem, 2cqi, 1.23rem); line-height: 1.55; }
-.profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.3rem; margin-top: 1.2rem; }
-.profile-action { display: inline-flex; align-items: center; justify-content: center; gap: .85rem; min-height: 46px; border-radius: 99rem; padding: .7rem 1.15rem; background: var(--ink); color: #fff; font: inherit; font-weight: 600; font-size: .93rem; text-align: center; line-height: 1.25; }
-.profile-action:hover { background: #35332f; }
-.profile-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; width: fit-content; color: var(--copper); font-size: .93rem; font-weight: 600; text-decoration: underline; text-decoration-color: #c4a48e; text-underline-offset: .25em; }
-.profile-link:hover, .profile-footer a:hover, .profile-byline a:hover { text-decoration: underline; text-underline-offset: .25em; }
-.profile-page svg { flex: none; }
-.profile-photo { margin: 0; overflow: hidden; border-radius: 1.5rem; background: #e6e3dc; aspect-ratio: 1.95; }
-.profile-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.profile-page a:focus-visible, .profile-page button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: none; }
+.profile-intro { display: grid; background: var(--sky); }
+.profile-intro-copy { min-width: 0; padding: 14px var(--gutter) 28px; }
+.profile-intro .profile-byline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 17px; font-weight: 600; }
+.profile-byline a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; color: inherit; font-weight: 800; text-decoration: none; }
+.profile-intro h1 { font-size: clamp(44px, 11.5cqi, 60px); line-height: .92; letter-spacing: -.02em; word-spacing: .08em; max-width: 12em; }
+.profile-intro .profile-lead { max-width: 34em; margin-top: 18px; font-size: 19px; font-weight: 600; line-height: 1.36; }
+.profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; margin-top: 22px; }
+/* The one button: a square ink label. It may wrap here, because these labels are sentences on a narrow page. */
+.profile-action { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 14px 20px; border: 0; border-radius: 0; background: var(--ink); color: #fff; font: 700 18px/1.15 var(--font-body); text-align: center; text-decoration: none; cursor: pointer; transition: background-color .2s ease; }
+.profile-action:hover { background: #2C3541; }
+.profile-link { display: inline-flex; align-items: center; min-height: 44px; width: fit-content; color: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+/* On a phone the words come first: the headline, the proof and the button to ask must all be on the first
+   screen of an iPhone SE (docs/QUALITY_MANUAL.md, Speaker page), so the photograph follows them. */
+.profile-photo { position: relative; margin: 0; height: 300px; overflow: hidden; background: var(--behind); }
+.profile-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+/* The cut. See the note at the top of this file. */
+.profile-photo::before { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; right: 100%; width: 60%; background: var(--sky); transform-origin: 100% 100%; transform: skewX(-10.3deg); }
 [data-profile="leadership"] .profile-photo img { object-position: 50% 14%; }
-.profile-body { display: grid; align-items: start; gap: 1.5rem; padding-block: 2rem; }
-.profile-page h2 { font-size: clamp(1.65rem, 3.2cqi, 2.45rem); line-height: 1.14; letter-spacing: -.04em; }
-.profile-record { min-width: 0; scroll-margin-top: 1.25rem; }
-.profile-entry { padding-top: 1.25rem; margin-top: 1.25rem; border-top: 1px solid var(--rule); }
-.profile-label { font-size: .78rem; text-transform: uppercase; letter-spacing: .065em; font-weight: 650; color: var(--copper); }
-.profile-entry h3 { margin-block: .3rem .5rem; font-size: 1.35rem; line-height: 1.2; letter-spacing: -.03em; }
-.profile-entry p:not(.profile-label), .profile-aside p, .profile-contact p { line-height: 1.6; color: var(--quiet); max-width: 64ch; }
-.profile-aside { border-radius: 1.25rem; padding: 1.4rem; background: #eeece5; }
-.profile-aside h2 { font-size: 1.5rem; }
-.profile-aside p, .profile-contact p { margin-top: .65rem; }
-.profile-aside .profile-link { margin-top: .45rem; }
-.profile-contact { padding: 1.5rem; background: #22231f; color: #fbfaf8; border-radius: 1.5rem; display: grid; align-items: center; justify-items: start; gap: 1rem; }
-.profile-contact p { color: #deddd6; }
-.profile-contact .profile-action { color: var(--ink); background: var(--paper); }
-.profile-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; padding-block: 1rem 1.5rem; }
-.profile-footer a { display: inline-flex; gap: .45rem; align-items: center; min-height: 44px; font-size: .9rem; }
+[data-profile="speaking"] .profile-photo img { object-position: 62% 30%; }
+.profile-body { display: grid; align-items: start; gap: 36px; padding-block: 44px; }
+.profile-page h2 { font-size: 36px; line-height: 1; }
+.profile-record { min-width: 0; scroll-margin-top: 20px; }
+.profile-record > h2 { margin-bottom: 20px; }
+.profile-entry { padding: 16px 0 20px; border-top: 2px solid var(--ink); }
+.profile-entry h3 { font-size: 27px; line-height: 1.1; }
+.profile-label { margin-top: 2px; font-weight: 700; }
+.profile-entry p:not(.profile-label) { margin-top: 8px; max-width: 64ch; }
+.profile-entry .profile-link { margin-top: 4px; }
+.profile-aside { padding: 24px 20px; background: var(--mist); }
+.profile-aside h2 { font-size: 27px; line-height: 1.1; }
+.profile-aside p { margin-top: 10px; }
+.profile-aside .profile-link { margin-top: 6px; }
+.profile-contact { background: var(--ink); color: #fff; padding-block: 40px; }
+.profile-contact > .profile-shell { display: grid; align-items: center; justify-items: start; gap: 22px; }
+.profile-contact p { margin-top: 10px; }
+.profile-contact .profile-action { background: #fff; color: var(--ink); }
+.profile-contact .profile-action:hover { background: var(--sky); }
+.profile-contact .profile-action:focus-visible { outline-color: var(--sky); }
+.profile-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 24px; padding-block: 18px 26px; font-weight: 600; }
+.profile-footer a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }
+.profile-footer a:hover, .profile-byline a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 @container (min-width: 48rem) {
-  .profile-shell { padding-inline: 2.5rem; }
-  .profile-intro { grid-template-columns: 1.22fr 1fr; gap: 3rem; padding-block: 3.75rem; }
-  .profile-photo { aspect-ratio: 1.13; border-radius: 2rem; }
-  [data-profile="speaking"] .profile-photo img { object-position: 60% center; }
-  .profile-body { grid-template-columns: minmax(0, 1.65fr) minmax(15rem, 1fr); gap: clamp(2.5rem, 6cqi, 6rem); padding-block: 3.5rem; }
-  .profile-aside { padding: 2rem; }
-  .profile-contact { grid-template-columns: 1fr auto; padding: 2.5rem; gap: 2rem; }
-  .profile-footer { padding-block: 1.5rem 2.5rem; }
+  /* A container cannot be styled by its own query, so the wider gutter and type are set on its two children. */
+  .profile-page > main, .profile-page > footer { --gutter: max(48px, calc((100cqi - 1536px) / 2)); font-size: 20px; }
+  .profile-intro { grid-template-columns: minmax(0, 1fr) 46%; min-height: 560px; }
+  .profile-intro-copy { padding: 56px 40px 56px var(--gutter); align-self: center; }
+  .profile-intro h1 { font-size: clamp(52px, 6.4cqi, 92px); }
+  .profile-intro .profile-lead { margin-top: 24px; font-size: clamp(19px, 1.6cqi, 23px); }
+  .profile-actions { margin-top: 30px; }
+  .profile-action { min-height: 60px; padding: 16px 24px; font-size: 20px; }
+  .profile-photo { height: auto; }
+  .profile-body { grid-template-columns: minmax(0, 1.65fr) minmax(15rem, 1fr); gap: clamp(40px, 6cqi, 88px); padding-block: 84px; }
+  .profile-page h2 { font-size: 44px; }
+  .profile-entry { padding: 18px 0 24px; }
+  .profile-entry h3 { font-size: 34px; line-height: 1.05; }
+  .profile-aside { padding: 32px; }
+  .profile-contact { padding-block: 64px; }
+  .profile-contact > .profile-shell { grid-template-columns: 1fr auto; gap: 40px; }
+  .profile-footer { padding-block: 26px 40px; }
 }
