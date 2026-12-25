@@ -13,7 +13,10 @@
 
 /* desktop tree */
 .home--d .mp-hero {
-  --stage-w: 59.72%;
+  /* 860 of 1440, as approved. Past about 2000px the stage stops widening: the portrait
+     is square, and a stage much wider than it is tall crops the top of his head. It
+     also keeps the words' column from narrowing as the side gutters grow. */
+  --stage-w: min(59.72%, 1200px);
   /* Until the stage has been measured: the cut for a panel at its minimum height. */
   --slash: calc(clamp(640px, 100svh, 900px) * .1817);
   min-height: clamp(640px, 100svh, 900px); overflow: hidden;
@@ -25,6 +28,8 @@
   margin-left: var(--gutter); width: calc(100% - var(--stage-w) - var(--gutter) - 24px);
   padding-block: clamp(40px, 9.3svh, 84px) 44px;
 }
+/* Three lines at every width: on a very wide screen the column could otherwise hold two words a line. */
+.home--d .mp-copy .h-h1 { max-width: 5em; }
 .home--d .mp-decision { margin-top: clamp(22px, 3.8svh, 34px); }
 .home--d .mp-context { font-size: clamp(19px, 1.6vw, 23px); max-width: 470px; }
 .home--d .mp-copy .mr-route { margin-top: clamp(20px, 3.3svh, 30px); }
@@ -39,6 +44,11 @@
 @media (max-width: 1279px) {
   .home--d .h-exp { gap: 10px 22px; }
   .home--d .h-exp img { height: 20px; }
+}
+/* From 960 to 1099px the column is 315 to 370px: the longest route title needs 355 at
+   full size, so the button's words step down and it stays one line and one height. */
+@media (min-width: 960px) and (max-width: 1099px) {
+  .home--d .mp-copy .mr-mainlink { font-size: 17px; padding: 20px; line-height: 1; white-space: nowrap; }
 }
 /* Between 768 and 959px there is no room beside the portrait: stack as on a phone. */
 @media (max-width: 959px) {
