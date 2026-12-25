@@ -39,56 +39,147 @@ async function checkLead(page, label) {
       line: parseFloat(getComputedStyle(line).fontSize),
       fits: element.scrollWidth <= element.clientWidth + 1,
       routeIsGrouped: element.closest('.mp-decision')?.querySelector('.mr-route') !== null,
-      bridgeWidth: element.closest('.mp-decision')?.querySelector('.mp-bridge')?.getBoundingClientRect().width ?? 0,
     };
   });
   assert(hierarchy.h1 >= hierarchy.line * 1.45, label + ' lost the type hierarchy under the H1');
   assert(hierarchy.fits, label + ' pushed the line under the H1 sideways');
   assert(hierarchy.routeIsGrouped, label + ' separated the line under the H1 from the route selector');
-  assert(hierarchy.bridgeWidth >= 40, label + ' lost the copper bridge into the selector');
-}
-
-async function checkChannelArtwork(page, label) {
-  const photo = page.locator('#build [data-id="channel"] .head .bg');
-  await photo.scrollIntoViewIfNeeded();
-  const faceInFrame = await photo.evaluate(async image => {
-    await image.decode();
-    const { width, height } = image.getBoundingClientRect();
-    const style = getComputedStyle(image);
-    const scale = style.objectFit === 'contain' ? Math.min : Math.max;
-    const paintedWidth = image.naturalWidth * scale(width / image.naturalWidth, height / image.naturalHeight);
-    const left = (width - paintedWidth) * parseFloat(style.objectPosition) / 100;
-    // The entire head spans 74.7% to 87.1% of the original panoramic photograph.
-    return left + paintedWidth * .747 >= 0 && left + paintedWidth * .871 <= width;
-  });
-  assert(faceInFrame, label + ' cropped the robot’s head out of the Make Your Mind Up card');
 }
 
 /**
- * The five badges once their rows have stopped moving. In desktop-site mode the root zoom
- * lands a frame before the badges take their final width, so one early reading can show
- * three rows on a page that settles on two.
+ * The one cut. Until 25 Dec 2026 this place checked a copper bridge between the line under the H1
+ * and the routes; the look Krish approved that day has no bridge, and its one mark is a diagonal
+ * down the portrait's left edge, 10.3 degrees off vertical. So that is what is held here: the angle,
+ * read from the clip the browser computed against the height it laid out; a full rectangle while the
+ * brain is open, because the way back sits in the corner the cut removes; and the words of the hero
+ * clear of the portrait's whole rectangle in both states.
  */
-async function settledChips(fit) {
-  const read = () => fit.locator('li').evaluateAll(items => items.map(item => {
-    const box = item.getBoundingClientRect();
-    const range = document.createRange();
-    range.selectNodeContents(item);
-    const text = range.getBoundingClientRect();
+async function checkSlash(page, label, open) {
+  const cut = await page.locator('#how-i-operate').evaluate(stage => {
+    const box = stage.matches('[data-slash]') ? stage : stage.querySelector('[data-slash]');
+    if (!box) return null;
+    const clip = getComputedStyle(box).clipPath;
+    const points = [...clip.matchAll(/(-?[\d.]+)(px|%)\s+(-?[\d.]+)(px|%)/g)].map(point => point[1] + point[2] + ' ' + point[3] + point[4]);
+    // Layout pixels, the unit the clip is written in: a phone in desktop-site mode paints both larger.
+    const frame = box.getBoundingClientRect();
+    const words = [...document.querySelectorAll('#hero h1, #hero .mp-sub, #hero .mr-route, #hero [data-trust-strip]')];
     return {
-      label: item.textContent,
-      row: Math.round(box.top),
-      fits: range.getClientRects().length === 1 && text.left > box.left && text.right < box.right,
+      clip, points, height: box.offsetHeight,
+      overlapping: words.filter(element => {
+        const rect = element.getBoundingClientRect();
+        return rect.right > frame.left + 1 && rect.left < frame.right - 1 && rect.bottom > frame.top + 1 && rect.top < frame.bottom - 1;
+      }).map(element => element.className || element.tagName),
     };
-  }));
-  let chips = await read();
+  });
+  assert(cut, label + ' has no cut on the portrait');
+  assert.equal(cut.points.length, 4, label + ' cut is not one four-cornered shape: ' + cut.clip);
+  assert.deepEqual(cut.points.slice(1), ['100% 0px', '100% 100%', '0px 100%'], label + ' cut more than the one corner: ' + cut.clip);
+  const inset = parseFloat(cut.points[0]);
+  assert(/^-?[\d.]+px 0px$/.test(cut.points[0]), label + ' cut does not start on the top edge: ' + cut.clip);
+  if (open) assert.equal(inset, 0, label + ' kept the cut while the brain is open, which hides the way back');
+  else {
+    const angle = Math.atan(inset / cut.height) * 180 / Math.PI;
+    assert(Math.abs(angle - 10.3) <= .3, label + ' cut is ' + angle.toFixed(2) + ' degrees, not 10.3');
+  }
+  assert.deepEqual(cut.overlapping, [], label + ' put hero words over the portrait');
+}
+
+/**
+ * The face, and the two wordmarks. Until 25 Dec 2026 this place checked that the robot's head was in
+ * frame on the Make Your Mind Up card; that photograph left the page with the look, and the wordmarks
+ * took its place. What the cut could now take is Krish's own face, so that is held: forehead to chin
+ * and ear to ear stay inside the portrait's box and clear of the diagonal, at every size.
+ */
+async function checkPortraitAndWordmarks(page, label) {
+  const face = await page.locator('#how-i-operate').evaluate(async stage => {
+    const image = stage.querySelector('img.mp-portrait');
+    await image.decode();
+    const box = stage.matches('[data-slash]') ? stage : stage.querySelector('[data-slash]');
+    const width = image.offsetWidth, height = image.offsetHeight;
+    const style = getComputedStyle(image);
+    const [px, py] = style.objectPosition.split(' ').map(value => parseFloat(value) / 100);
+    const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+    const paintedWidth = image.naturalWidth * scale, paintedHeight = image.naturalHeight * scale;
+    const left = (width - paintedWidth) * px, top = (height - paintedHeight) * py;
+    // The hairline to the chin and one ear to the other, as fractions of the 1024px square master.
+    const x0 = left + paintedWidth * .31, x1 = left + paintedWidth * .67, y0 = top + paintedHeight * .12, y1 = top + paintedHeight * .58;
+    const slash = parseFloat(getComputedStyle(box).clipPath.match(/polygon\((-?[\d.]+)px/)?.[1] ?? 'NaN');
+    // The diagonal runs from (slash, 0) to (0, height): at the face's top edge it has come in this far.
+    const edgeAtTop = slash * (1 - Math.max(0, y0) / box.offsetHeight);
+    return { fit: style.objectFit, inFrame: x0 >= 0 && x1 <= width && y0 >= 0 && y1 <= height, clearOfCut: x0 >= edgeAtTop, x0, y0, edgeAtTop };
+  });
+  assert.equal(face.fit, 'cover', label + ' portrait no longer fills its frame');
+  assert(face.inFrame, label + ' cropped the face out of the portrait');
+  assert(face.clearOfCut, label + ' ran the cut through the face');
+  for (const selector of ['#build [data-id="mindmake"] .mk img', '#build [data-id="channel"] .mk img', '#live .mast img']) {
+    const mark = page.locator(selector);
+    await mark.scrollIntoViewIfNeeded();
+    const drawn = await mark.evaluate(async image => { await image.decode(); return image.naturalWidth > 0 && image.offsetWidth > 40 && image.offsetHeight >= 20; });
+    assert(drawn, label + ' did not draw the wordmark at ' + selector);
+  }
+}
+
+/**
+ * The five traits read as one sentence. They were five badges on two rows until 25 Dec 2026; the
+ * look has no badges, so the two-row rule went with them. What stays true is held instead: the
+ * label and the five traits are read in order, none of them is clipped, and nothing runs out of
+ * the box or past the screen. In desktop-site mode the root zoom lands a frame before the text
+ * takes its final width, so the reading is taken once it has stopped moving.
+ */
+async function settledFit(fit) {
+  const read = () => fit.evaluate(box => {
+    const frame = box.getBoundingClientRect();
+    return {
+      overflows: box.scrollWidth > box.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1,
+      pageOverflows: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+      outside: [...box.querySelectorAll('span, li, p')].filter(element =>
+        [...element.getClientRects()].some(rect => rect.width && (rect.left < frame.left - 1 || rect.right > frame.right + 1 || rect.bottom > frame.bottom + 1)),
+      ).map(element => element.textContent),
+    };
+  });
+  let state = await read();
   for (let tries = 0; tries < 20; tries += 1) {
     await fit.page().waitForTimeout(100);
     const next = await read();
-    if (JSON.stringify(next) === JSON.stringify(chips)) break;
-    chips = next;
+    if (JSON.stringify(next) === JSON.stringify(state)) break;
+    state = next;
   }
-  return chips;
+  return state;
+}
+
+// heroRoutes in src/content/hero-routes.ts, in order. This script runs under plain Node,
+// which cannot import the TypeScript content layer.
+const routes = [
+  ['media', 'Subscribe to Make Your Mind Up'],
+  ['immersion', 'See an AI Immersion Session'],
+  ['sprint', 'Explore the AI Brain Sprint'],
+  ['ongoing', 'Discuss a longer-term engagement'],
+  ['audit', 'Take the AI Judgement Audit'],
+  ['modules', 'Choose an AI Brain module'],
+];
+
+/**
+ * Each route shows its own title on the one button, and the button never changes size. Until
+ * 25 Dec 2026 this place checked the small pictures beside each route; the look has none. All six
+ * titles sit in one cell, so the size is the longest one's whichever is showing.
+ */
+async function checkRoutes(page, label) {
+  const sizes = [];
+  for (const [id, title] of routes) {
+    await page.locator(`#hero .mr-index[data-route="${id}"]`).focus();
+    const button = page.locator('#hero .mr-mainlink');
+    assert.equal(await button.getAttribute('data-route'), id, label);
+    assert.deepEqual(await button.locator('.mr-title[data-on]').allTextContents(), [title], label + ' shows the wrong title for ' + id);
+    const shown = await button.evaluate(element => ({
+      width: element.offsetWidth, height: element.offsetHeight,
+      visible: [...element.querySelectorAll('.mr-title')].filter(item => getComputedStyle(item).visibility === 'visible').length,
+      clipped: element.scrollWidth > element.clientWidth + 1 || element.scrollHeight > element.clientHeight + 1,
+    }));
+    assert.equal(shown.visible, 1, label + ' shows more than one route title at once');
+    assert(!shown.clipped, label + ' clips the title of ' + id);
+    sizes.push(shown.width + 'x' + shown.height);
+  }
+  assert.equal(new Set(sizes).size, 1, label + ' changes the button size between routes: ' + sizes.join(', '));
 }
 
 // Sample the actual animated mask halfway through each turn. Checking the end states
@@ -131,6 +222,7 @@ try {
       await open.waitFor();
       await page.evaluate(() => document.fonts.ready);
       await checkLead(page, width + (mobile ? 'px portrait' : 'px desktop'));
+      await checkSlash(page, width + 'px', false);
       assert.equal(await page.locator('#hero .mr-index').count(), 6);
       assert.equal(await page.locator('#hero .mr-index[type="button"]').count(), 6);
       assert.deepEqual(await page.locator('#hero .mr-index').allTextContents(),
@@ -143,17 +235,19 @@ try {
       assert.deepEqual(await fit.getByRole('list', { name:'Leaders I work best with' }).getByRole('listitem').allTextContents(),
         ['curious','determined to evolve','strong standards','imaginative','could 10x if they had the fuel to']);
       assert.match(await fit.locator('p').innerText(), /creative, media & entertainment technologies\./);
-      if (mobile) {
-        assert.notEqual((await renderedLines(fit.locator('#engagement-fit-label'))).at(-1), 'with');
-        const chips = await settledChips(fit);
-        assert.equal(new Set(chips.map(chip => chip.row)).size, 2, width + 'px must fit the five badges in two rows');
-        for (const chip of chips) assert(chip.fits, width + 'px clips or wraps ' + chip.label);
-      }
+      if (mobile) assert.notEqual((await renderedLines(fit.locator('#engagement-fit-label'))).at(-1), 'with');
+      const sentence = await settledFit(fit);
+      assert(!sentence.overflows, width + 'px clips the sentence about the leaders I work best with');
+      assert(!sentence.pageOverflows, width + 'px runs past the screen');
+      assert.deepEqual(sentence.outside, [], width + 'px lets part of the sentence out of its box');
+      assert.equal((await renderedLines(fit.locator('.engagement-qualities'))).join(' '),
+        'Leaders I work best with curious determined to evolve strong standards imaginative could 10x if they had the fuel to');
       assert.equal(await page.locator('#hero').getByText(/creative, media & entertainment technologies/).count(), 0);
       await open.click();
       const back = stage.getByRole('button',{name:'Back to portrait'});
       assert.equal(await back.getAttribute('aria-expanded'), 'true');
       assert.equal(await stage.locator('.pv-portrait-peek').evaluate(el => getComputedStyle(el).opacity), '1');
+      await checkSlash(page, width + 'px open', true);
       await back.click();
       assert.equal(await open.getAttribute('aria-expanded'), 'false');
       await open.click();
@@ -171,14 +265,9 @@ try {
         assert(reverse.start > reverse.middle && reverse.middle > reverse.end, 'Return must follow the same diagonal back');
         assert.equal(forward.duration, reverse.duration);
         await page.emulateMedia({ reducedMotion:'reduce' });
-        const artwork = {};
-        for (const id of ['modules','media','sprint']) {
-          await page.locator(`#hero .mr-index[data-route="${id}"]`).focus();
-          artwork[id] = await page.locator(`#hero .mr-${id} img`).evaluate(async img => { await img.decode(); return img.currentSrc; });
-        }
-        assert.equal(artwork.modules, artwork.sprint);
-        assert.notEqual(artwork.media, artwork.sprint);
       }
+      await checkSlash(page, width + 'px closed again', false);
+      await checkRoutes(page, width + 'px');
       if (width === 390) {
         await page.emulateMedia({ reducedMotion:'no-preference' });
         await page.locator('#hero .mr-route').scrollIntoViewIfNeeded();
@@ -218,7 +307,7 @@ try {
       await page.waitForFunction(() => document.querySelector('dialog button[type=submit]')?.disabled === false);
       assert.equal(await submit.innerText(), direct ? 'Send enquiry' : 'Open in email');
       await page.keyboard.press('Escape');
-      await checkChannelArtwork(page, width + 'px');
+      await checkPortraitAndWordmarks(page, width + 'px');
       if (mobile) {
         // Root zoom and container queries can reflow a frame apart. Measure the
         // enlarged layout last so its font override cannot affect the other checks.

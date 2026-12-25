@@ -112,7 +112,7 @@ tap target clears 40px, no section outruns a 950px budget, the hero's trust logo
 seated at the foot of the first screen rather than floating above dead background, the
 dock is one row of five with no sideways scroll, every rail has something to swipe to,
 the dock's "Get in touch" goes to the booking address, and no retired mobile-only string is on
-the page. `npm run mobile:check:self-test` breaks the page fifteen ways and fails unless each
+the page. `npm run mobile:check:self-test` breaks the page eighteen ways and fails unless each
 break is noticed. Give `mobile:check` a URL and it checks that page instead. Every profile is
 Chromium, so nothing here speaks for Safari on a real iPhone.
 
@@ -340,24 +340,36 @@ Both trees render the same order. Desktop lives in `src/pages/Index.tsx`, mobile
 Rebuilt 9 Nov 2026 from the mock Krish approved round by round. The new sections live in
 `src/components/home/` (`sections.tsx`, `shared.tsx`, `BrainBloom.tsx`, `home.css`) and
 are shared by both trees through a `mobile` prop; their copy is in `src/content/home.ts`.
+Redrawn 25 Dec 2026 in the One Slash look (Ruling, Krish, 2026-12-25: this venture takes
+the look he approved from pictures, "The rest you can upgrade"). The words did not change.
 
-1. Hero, with six routes and a portrait that reveals `BrainBloom` in place on both trees. `/operate` and `#how-i-operate` open the brain directly.
+1. Hero, with six routes and a portrait behind the one diagonal cut, which reveals `BrainBloom` in place on both trees. `/operate` and `#how-i-operate` open the brain directly.
 2. Your choice of engagement: the three ways in (`#build`)
-3. The thinking (`SlideDeck.tsx`, shared by both trees)
+3. The thinking (`SlideDeck.tsx`, shared by both trees): four lines from `deck.lines`, each opening the reader that holds all 30 slides
 4. Make Your Mind Up, the live channel (`#live`, fed by `api/live.js`)
-5. In public (`#selected-work`, one designed thumbnail per appearance)
-6. See me in action: the sessions and the attendee logos (`#lightning-lessons`)
+5. In public (`#selected-work`, one photograph beside a ruled list; ten rows on a desktop, four on a phone, then the button that opens the rest)
+6. See me in action: the sessions (`#lightning-lessons`), then the attendee logos as a still wall in a band of their own (`#attendees`)
 7. The receipts (`#proof-points`, `ProofPoints.tsx` / `MobileReceipts.tsx`)
 8. Contact (`Contact.tsx` / `MobileContact.tsx`)
 
 The operating system recordings and the portfolio shelf came off on 9 Nov 2026 (Krish).
 
 **The homepage's own system, in `home.css`. Break one and Krish will see it before any test does:**
-one typeface (Onest); one button anatomy (label then a round badge, fixed height, never
-wraps); a small set of choices always shows every option; anything that swaps content
-reserves the space of its longest option, so clicking never moves the page; hovers
-change transform, opacity, colour or shadow only. Nothing under `.home--m` may sit in a
-media query.
+two typefaces, Piazzolla 800 for headlines and figures and Sofia Sans for everything else,
+both served from `src/assets/fonts/` with their licences, never an italic; sky, ink and
+white, where sky is a ground or a mark on ink and never text, a border or a focus ring on
+white; one cut, the 10.3 degree diagonal down the portrait, and everything else square
+with no radius, shadow, gradient, card or pill; one button (a square ink label, white on
+an ink ground, fixed height, never wraps) and an underlined text link as its quiet form;
+a small set of choices always shows every option; anything that swaps content reserves
+the space of its longest option, so clicking never moves the page; hovers change colour
+or opacity only. No capital labels above a heading. Nothing under `.home--m` may sit in a
+media query; where the phone layout needs a width rule it is a container query. The cut
+belongs to this site alone: do not copy it into shared code or another repository.
+
+On a phone the ways in, the channel and the receipts are swiped sideways, where the
+approved picture stacks them, because stacked each passes the 950px a section may take.
+Whether to stack them and lift the limit is Krish's call (`docs/QUALITY_MANUAL.md`, "Open").
 
 "Work with me" was section 9 until 12 August 2026. It was a whole section explaining one
 card whose button linked to themindmaker.ai, which is what Contact does in a single row,
@@ -437,9 +449,10 @@ and the JSON-LD as an `EducationEvent`. Until both a link and a title are filled
 nothing, and the page hides it once its start time passes. Clear it after the session. The
 3 December 2026 slot was never filled; `NOW.md` holds the way out.
 
-The designed In public thumbnails (`public/media/thumbs/`, the `thumb` field) are rendered
-separately from `public/files/thumbs/render.html` by `scripts/render-thumbs.cjs`; its header
-says how.
+The designed In public thumbnails (`public/media/thumbs/`, the `thumb` field, rendered from
+`public/files/thumbs/render.html` by `scripts/render-thumbs.cjs`) left the page on 25 Dec 2026:
+the section shows one photograph, `appearances.featureId`, beside a ruled list. Their files
+and generator are still in the repository and are due to be removed; do not build on them.
 
 The operating system recordings (`os.ts`, `public/files/os screenshots/`, the video step
 of the media script and its poster fingerprints) were deleted on 13 November 2026, four
@@ -545,8 +558,9 @@ These are not oversights. Each was removed on purpose and must not come back.
 - **The trust-strip marquee on mobile.** An infinite scroll needs more content than the
   viewport. Four logos fit across a phone with room to spare, so the animation was
   duplicating them and sliding them past a reader who could already see all four.
-  The attendee strip under the Lightning Lessons holds twenty-eight and does rotate,
-  which is the same rule pointing the other way.
+  The attendee logos under the sessions hold twenty-eight and rotated until 25 Dec 2026,
+  which was the same rule pointing the other way; they are a still wall of all
+  twenty-eight now, so nothing there moves either.
 - **"Mindmaker", "Mindmaker Live", "Mindmaker OS", "Plinth".** Retired 12 Aug 2026 and on
   the banned list. The test checks prose rather than raw substrings, so an old
   `themindmaker.ai` URL in a comment or a historical note does not trip it.

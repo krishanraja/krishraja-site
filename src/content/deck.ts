@@ -1,7 +1,7 @@
 import type { DeckContent } from './types';
 
 /**
- * The thinking: a flickable deck of slides from four talks.
+ * The thinking: four lines from four talks, and a reader that holds every slide.
  *
  * Sources are the masters in public/files/slides/, 3600x2025 each.
  * `npm run media` renders two WebP widths per slide:
@@ -47,6 +47,14 @@ export const deck: DeckContent = {
     { id: 'ai_economics', title: 'The Economics of AI' },
   ],
 
+  // One line from each talk, in the slide's own words. Checked against the
+  // slides themselves on 25 Dec 2026 (ab-17, aoc-25, vc-26, ae-10).
+  lines: [
+    { slide: 'ab-17', text: "You're not adding a tool to your company. You're hiring a second species of worker." },
+    { slide: 'aoc-25', text: 'Never let a worker grade its own homework.' },
+    { slide: 'vc-26', text: 'You are the architect. AI is a contractor at 100x speed.' },
+    { slide: 'ae-10', text: 'It behaves like an electricity bill and arrives looking like a rent bill.' },
+  ],
   slides: [
     // The Autonomous Business
     { id: 'ab-17', deck: 'autonomous_business', source: 'autonomous_business_17.jpg', alt: "Slide: you're not adding a tool to your company, you're hiring a second species of worker" },

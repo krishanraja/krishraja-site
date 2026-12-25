@@ -1,37 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties, type FocusEvent, type ReactNode } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { heroRoutes, routeCopy, type HeroRoute } from '@/content/hero-routes';
-import mediaRobot from '@/assets/hero-media-robot.webp';
-import brainMark from '@/assets/hero-ai-brain.webp';
 
 const interval = 6500;
 const last = heroRoutes.length;
 const wrap = (index: number) => (index + last) % last;
-
-function RouteArt({ id }: { id: HeroRoute['id'] }) {
-  if (id === 'audit') return (
-    <span className="mr-art mr-audit" aria-hidden="true">
-      <svg viewBox="0 0 100 100" fill="none">
-        <g className="mr-rings">
-          <path d="M50 8 86 29v42L50 92 14 71V29Z M50 22 74 36v28L50 78 26 64V36Z M50 36l12 7v14l-12 7-12-7V43Z"/>
-          <path d="M50 8v84M14 29l72 42M14 71l72-42" opacity=".65"/>
-        </g>
-        <path className="mr-signal" d="m50 14 26 19 8 36-34 5-29-9 7-27Z"/>
-        <g fill="currentColor"><circle cx="50" cy="14" r="2.6"/><circle cx="84" cy="69" r="2.6"/><circle cx="21" cy="65" r="2.6"/></g>
-      </svg>
-    </span>
-  );
-  if (id === 'ongoing') return (
-    <span className="mr-art mr-ongoing" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none">
-      <circle className="mr-rings" strokeWidth="3" cx="39" cy="50" r="23"/><circle className="mr-signal" cx="61" cy="50" r="23"/>
-      <path d="M28 50h17m11 0h17" stroke="currentColor" strokeWidth="2"/>
-    </svg></span>
-  );
-  const pictures = {
-    media: mediaRobot, modules: brainMark, sprint: brainMark, immersion: '/media/home/stage.jpg',
-  };
-  return <span className={'mr-art mr-photo mr-' + id} aria-hidden="true"><img src={pictures[id]} alt="" /></span>;
-}
 
 function RouteTarget({ route, children, className, onOngoing, featured = false }: {
   route: HeroRoute; children: ReactNode; className: string; onOngoing: () => void; featured?: boolean;
@@ -88,7 +60,6 @@ export function HeroRoutes({ onOngoing }: { onOngoing: () => void }) {
   function openOngoing() {
     onOngoing();
   }
-  const Arrow = route.id === 'immersion' ? ArrowDown : route.id === 'ongoing' ? ArrowRight : ArrowUpRight;
   const rotating = !reduce && !hovered && !keyboardFocused && visible && foreground;
   return (
     <section ref={root} className="mr-route" aria-label={routeCopy.region} data-current={route.id}
@@ -121,23 +92,23 @@ export function HeroRoutes({ onOngoing }: { onOngoing: () => void }) {
         }}
         onTouchCancel={() => { touch.current=null; }}
         onClickCapture={e => { if(performance.now()<ignoreClickUntil.current) { e.preventDefault(); e.stopPropagation(); } }}>
-        <RouteTarget route={route} className="mr-mainlink" onOngoing={openOngoing} featured>
-          <span className="mr-window"><span key={route.id} className="mr-slide"><RouteArt id={route.id} />
-            <span className="mr-copy"><span className="mr-detail">{route.detail}</span><span className="mr-title">{route.title}</span></span>
-          </span></span>
-          <span className="mr-go"><Arrow aria-hidden="true" /></span>
+        {/* One button, a square label. Every title sits in the same cell and only the chosen one shows,
+            so the button keeps the size of the longest and choosing a route never moves the page. */}
+        <RouteTarget route={route} className="h-btn mr-mainlink" onOngoing={openOngoing} featured>
+          <span className="mr-stack">
+            {heroRoutes.map((item, index) =>
+              <span key={item.id} className="mr-title" data-on={index === current || undefined} aria-hidden={index !== current}>{item.title}</span>)}
+          </span>
         </RouteTarget>
       </div>
-      <div className="mr-lower">
-        <nav className="mr-links" aria-label={routeCopy.links}>
-          {heroRoutes.map((item, index) =>
-            <button key={item.id} type="button" data-route={item.id} aria-pressed={index === current}
-              className={'mr-index' + (index === current?' mr-current':'')}
-              onClick={() => select(index)} onFocus={() => select(index)}>
-              <span>{item.short}</span>
-            </button>)}
-        </nav>
-      </div>
+      <nav className="mr-links h-tabs" aria-label={routeCopy.links}>
+        {heroRoutes.map((item, index) =>
+          <button key={item.id} type="button" data-route={item.id} data-label={item.short} aria-pressed={index === current}
+            className={'h-tab mr-index' + (index === current?' mr-current':'')}
+            onClick={() => select(index)} onFocus={() => select(index)}>
+            <span>{item.short}</span>
+          </button>)}
+      </nav>
       <span className="sr-only" aria-live="polite" aria-atomic="true">{announcement}</span>
     </section>
   );

@@ -21,42 +21,48 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* 9 Nov 2026: ink and burnt orange, one typeface (Onest). Light only. */
+    /* 25 Dec 2026, the One Slash look: sky, ink and white. Light only.
+       Sky is a ground, or a mark on ink. On white it is 1.65:1, so it is never
+       text, a border or a focus ring there. */
     --background: 0 0% 100%;
-    --foreground: 0 0% 6.7%;
+    --foreground: 215 27% 9%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 6.7%;
+    --card-foreground: 215 27% 9%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 6.7%;
+    --popover-foreground: 215 27% 9%;
 
-    /* Ink */
-    --primary: 0 0% 4%;
+    /* Ink, #10151C */
+    --primary: 215 27% 9%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 6.7%;
+    /* Mist, #EDF1F4 */
+    --secondary: 206 24% 94%;
+    --secondary-foreground: 215 27% 9%;
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
+    --muted: 206 24% 94%;
+    /* Quiet, #4A535E: 7.8:1 on white, 4.7:1 on sky */
+    --muted-foreground: 213 12% 33%;
 
-    /* Burnt orange, #b15f2c */
-    --accent: 23 60% 43%;
-    --accent-foreground: 0 0% 100%;
+    /* Sky, #9FD0EC */
+    --accent: 202 67% 77%;
+    --accent-foreground: 215 27% 9%;
 
-    --destructive: 0 84% 60%;
+    /* #B42318, text on white only */
+    --destructive: 4 76% 40%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 23 60% 43%;
+    --border: 208 19% 82%;
+    --input: 208 19% 82%;
+    --ring: 215 27% 9%;
 
-    --radius: 0.5rem;
+    /* Square. Tailwind's md and sm radii subtract from this, guarded in tailwind.config.ts. */
+    --radius: 0px;
 
-    /* Typography tokens: Mindmaker-shared stack */
-    --font-display: 'Onest', system-ui, -apple-system, sans-serif;
-    --font-body: 'Onest', system-ui, -apple-system, sans-serif;
+    /* Piazzolla speaks, Sofia Sans works. The files are in src/assets/fonts. */
+    --font-display: 'Piazzolla Variable', Georgia, serif;
+    --font-body: 'Sofia Sans Variable', system-ui, sans-serif;
 
     /* Spacing tokens */
     --section-padding: clamp(4rem, 8vw, 8rem);
@@ -66,14 +72,12 @@ All colors MUST be HSL.
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary) / 0.8));
-    --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(var(--muted)));
-
-    /* Shadows */
-    --shadow-subtle: 0 1px 3px hsl(var(--foreground) / 0.1);
-    --shadow-medium: 0 4px 12px hsl(var(--foreground) / 0.1);
-    --shadow-large: 0 12px 40px hsl(var(--foreground) / 0.15);
+    /* No gradients and no shadows in this look. The names stay so nothing that reads them breaks. */
+    --gradient-primary: none;
+    --gradient-subtle: none;
+    --shadow-subtle: none;
+    --shadow-medium: none;
+    --shadow-large: none;
   }
 
   @media (max-width: 767px) {
@@ -137,9 +141,11 @@ All colors MUST be HSL.
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    line-height: 1.2;
-    font-weight: 600;
-    letter-spacing: -0.025em;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.008em;
+    word-spacing: 0.06em;
+    text-wrap: balance;
   }
 
   /* Focus styles for accessibility */
@@ -222,10 +228,6 @@ All colors MUST be HSL.
   }
 
   /* Mobile-only typography. Used inside src/components/mobile/*, desktop is unaffected. */
-  .mobile-eyebrow {
-    @apply text-[11px] uppercase tracking-[0.14em] font-medium text-muted-foreground;
-  }
-
   .mobile-h1 {
     font-family: var(--font-display);
     font-weight: 600;

@@ -48,15 +48,23 @@ const check = (ok, label, detail = '') => {
  *
  * The portfolio came off the homepage on 9 Nov 2026 (Krish). The same guard now
  * watches the three ways in, section#build, which is where clipped text would
- * hurt most: each card carries one line and one button, and neither may be cut.
+ * hurt most: each carries one line and one button, and neither may be cut.
+ *
+ * Since 25 Dec 2026 it also watches the three other places the One Slash look
+ * sets words in a box that does not grow sideways: the live tiles (their titles
+ * come from a feed nobody here controls), the receipts (a figure never wraps, so
+ * a narrow panel could cut it) and the dock (five labels in one row of a 320px
+ * screen). A box one pixel square is hidden on purpose, for a screen reader, and
+ * is not a cut.
  */
 const clippedText = (page) =>
   page.evaluate(() => {
     const bad = [];
-    const section = document.querySelector('section#build');
-    if (!section) return ['no build section'];
-    for (const el of section.querySelectorAll('h3, h4, p, span')) {
-      if (el.children.length > 0) continue;
+    if (!document.querySelector('section#build')) return ['no build section'];
+    const places = ['section#build', 'section#live', 'section#proof-points', '[role="navigation"][aria-label]'];
+    for (const el of document.querySelectorAll(places.map((place) => `${place} :is(h3, h4, p, span, .h-fig)`).join(', '))) {
+      if (el.children.length > 0 && !el.matches('.h-fig')) continue;
+      if (el.clientWidth <= 1 && el.clientHeight <= 1) continue;
       const text = (el.textContent ?? '').trim();
       if (!text) continue;
       if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) {
@@ -243,7 +251,7 @@ async function inspect(name, page) {
   const clipped = await clippedText(page);
   check(
     clipped.length === 0,
-    `${name}: no clipped text in the three ways in`,
+    `${name}: no clipped text in the three ways in, the live tiles, the receipts or the dock`,
     clipped.slice(0, 3).join('; '),
   );
 
@@ -321,7 +329,7 @@ async function inspectLaptop() {
   await page.evaluate(() => document.querySelector('section#build')?.scrollIntoView());
   await page.waitForTimeout(400);
   const clipped = await clippedText(page);
-  check(clipped.length === 0, 'Desktop 1440: no clipped text in the three ways in', clipped.slice(0, 3).join('; '));
+  check(clipped.length === 0, 'Desktop 1440: no clipped text in the three ways in, the live tiles or the receipts', clipped.slice(0, 3).join('; '));
   await page.context().close();
 }
 
@@ -366,6 +374,15 @@ const FAULTS = [
   ['a section of 1,000px', 'height budget', () => { document.querySelector('section#build').style.minHeight = '1000px'; }],
   ['a heading cut short', 'no clipped text', () => {
     Object.assign(document.querySelector('section#build h3').style, { height: '8px', overflow: 'hidden', display: 'block' });
+  }],
+  ['a live tile title cut short', 'no clipped text', () => {
+    Object.assign(document.querySelector('section#live .h-ep h3').style, { height: '8px', overflow: 'hidden' });
+  }],
+  ['a receipt figure wider than its panel', 'no clipped text', () => {
+    document.querySelector('section#proof-points .h-fig').style.fontSize = '120px';
+  }],
+  ['a dock label cut short', 'no clipped text', () => {
+    Object.assign(document.querySelector('[role="navigation"][aria-label] a span').style, { width: '12px', overflow: 'hidden' });
   }],
   ['a dock two rows deep', 'the dock stays under 110px', () => { document.querySelector('[role="navigation"][aria-label]').style.height = '130px'; }],
   ['a sixth slot in the dock', 'five slots or fewer', () => {

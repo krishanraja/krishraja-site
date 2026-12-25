@@ -47,7 +47,7 @@ const MobileIndex = () => {
       <div className="home home--m min-h-screen">
         <PageLoader onDone={() => setReady(true)} />
         <a href="#main" className="skip-link">{nav.skipLink}</a>
-        <main id="main" className="pb-32" tabIndex={-1}>
+        <main id="main" tabIndex={-1}>
           <HomeHero mobile />
           <WaysIn mobile />
           <SlideDeck compact />

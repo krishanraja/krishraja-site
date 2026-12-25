@@ -1,30 +1,29 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { home, site } from '@/content';
 
 /* buttons */
 
-type Tone = 'dark' | 'white' | 'mint' | 'accent' | 'outline';
+type Tone = 'dark' | 'white';
 
-/** The one button anatomy: label, then a round badge with an arrow. */
+/** The one button: a square label. Ink with white words, or white with ink words on an ink ground. */
 export const Btn = ({
   label, tone = 'dark', href, onClick, external, className = '',
 }: { label: string; tone?: Tone; href?: string; onClick?: () => void; external?: boolean; className?: string }) => {
-  const Arrow = external ? ArrowUpRight : ArrowRight;
-  const inner = (
-    <>
-      {label}
-      <span className="h-badge"><Arrow className={external ? 'h-ur-arrow' : 'h-r-arrow'} aria-hidden /></span>
-    </>
-  );
-  const cls = `h-btn h-btn--${tone} ${className}`;
+  const cls = `h-btn h-btn--${tone} ${className}`.trim();
   if (href) {
     return (
-      <a className={cls} href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{inner}</a>
+      <a className={cls} href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{label}</a>
     );
   }
-  return <button type="button" className={cls} onClick={onClick}>{inner}</button>;
+  return <button type="button" className={cls} onClick={onClick}>{label}</button>;
 };
+
+/** The quiet form of a button: an underlined text link with a full tap height. */
+export const TextLink = ({
+  label, href, external, className = '',
+}: { label: string; href: string; external?: boolean; className?: string }) => (
+  <a className={`h-link ${className}`.trim()} href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{label}</a>
+);
 
 /* reveals */
 

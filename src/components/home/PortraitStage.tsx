@@ -3,7 +3,9 @@ import BrainBloom from './BrainBloom';
 import portrait from '@/assets/krish-portrait.webp';
 import brainDetail from '@/assets/brain-peek.webp';
 import { routeCopy } from '@/content/hero-routes';
-import { hero } from '@/content';
+
+/** tan 10.3 degrees. The cut down the portrait's left edge, and the only slanted edge on the site. */
+const SLASH = .1817;
 
 type Props = { mobile: boolean; open: boolean; onChange: (open: boolean) => void };
 
@@ -27,6 +29,8 @@ export function PortraitStage({ mobile, open, onChange }: Props) {
       shell.style.setProperty('--rest', (fold / Math.SQRT2).toFixed(2) + 'px');
       shell.style.setProperty('--lift', (fold * 1.17 / Math.SQRT2).toFixed(2) + 'px');
       shell.style.setProperty('--travel', ((width + height) / Math.SQRT2).toFixed(2) + 'px');
+      // The one cut: 10.3 degrees off vertical, so its top sits the height times tan 10.3 in from the corner.
+      shell.style.setProperty('--slash', (height * SLASH).toFixed(2) + 'px');
     };
     measure();
     const resize = new ResizeObserver(measure);
@@ -41,8 +45,9 @@ export function PortraitStage({ mobile, open, onChange }: Props) {
     wasOpen.current = open;
   }, [open, visited]);
 
+  // `data-slash` marks the box that carries the cut: the whole stage on a desktop, the photograph on a phone.
   return <div ref={stage} id="how-i-operate" className={'pv-stage ' + (mobile ? 'pv-mobile' : 'pv-desktop mp-stage')}
-    data-open={open || undefined} data-used={visited || undefined}
+    data-open={open || undefined} data-used={visited || undefined} data-slash={mobile ? undefined : ''}
     onKeyDown={e => { if (open && e.key === 'Escape') {e.preventDefault();onChange(false);} }}>
     <button type="button" className="pv-trigger" ref={trigger} aria-controls="brain-inside" aria-expanded={open}
       aria-label={open ? routeCopy.backPortrait : routeCopy.openBrain} onClick={() => onChange(!open)}>
@@ -52,13 +57,10 @@ export function PortraitStage({ mobile, open, onChange }: Props) {
     <div className="pv-under" id="brain-inside" ref={underneath} aria-hidden={!open}>
       {(visited || open) && <BrainBloom narrow={mobile} enabled={open}/>}
     </div>
-    <div className="pv-sheet-area" ref={face}>
+    <div className="pv-sheet-area" ref={face} data-slash={mobile ? '' : undefined}>
       <div className="pv-peek" aria-hidden="true"><img src={brainDetail} alt=""/></div>
       <div className="pv-photo-mask">
-        {mobile ? <div className="mp-cover pv-mobile-photo">
-          <img src={portrait} alt={routeCopy.portraitAlt} fetchPriority="high"/>
-          <h1>{hero.h1}</h1>
-        </div> : <img className="mp-portrait" src={portrait} alt={routeCopy.portraitAlt} fetchPriority="high"/>}
+        <img className="mp-portrait" src={portrait} alt={routeCopy.portraitAlt} fetchPriority="high"/>
         <div className="pv-portrait-peek" aria-hidden="true"><img src={portrait} alt=""/></div>
       </div>
       <div className="pv-edge-light" aria-hidden="true"/>

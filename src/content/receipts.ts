@@ -28,12 +28,14 @@ export const receipts: ReceiptsContent = {
   credentialsHeading: 'Recognition & Credentials',
   journeyHeading: 'Global Journey',
   engagementsHeading: 'Advisory work',
+  rangeWord: 'to',
 
   achievements: [
     {
       icon: 'trending-up',
       category: 'Revenue Growth',
       metric: '$9M → $61M',
+      units: [9, 61],
       context: 'Broadcaster Digital Transformation',
       description:
         "Took digital revenue up 7x in three years, triple-digit growth in two of them. 70+ commercial products out the door, including APAC's first authenticated CTV product.",
@@ -42,6 +44,7 @@ export const receipts: ReceiptsContent = {
       icon: 'rocket',
       category: 'Market Launches',
       metric: '$0 → $12M ARR',
+      units: [12],
       context: 'Built one region, scaled another',
       description:
         'Launched an APAC data business from scratch as first hire: team, product, pipeline. Then took a platform business from $4M to $38M across twelve markets through 2 technology M&As.',
@@ -50,6 +53,7 @@ export const receipts: ReceiptsContent = {
       icon: 'users',
       category: 'Team → Agent Fleet',
       metric: '18 People → 14 Agents',
+      units: [18, 14],
       context: 'From human team to autonomous OS',
       description:
         'Led an 18-person org across three continents. Now I run a 14-agent fleet across the ventures, and help leaders envisage the path to theirs. ',
@@ -58,6 +62,7 @@ export const receipts: ReceiptsContent = {
       icon: 'target',
       category: 'P&L Leadership',
       metric: '$55M P&L',
+      units: [55],
       context: 'Data & Automation',
       description:
         'Ran the full P&L for a data and automation division at 22% EBITDA. Guided M&A and portfolio transformation.',

@@ -118,9 +118,22 @@ export interface DeckSource {
   readonly href?: string;
 }
 
+/**
+ * One line the section shows in full: a slide's own sentence, word for word,
+ * beside the title of the talk it comes from. `slide` names an entry in
+ * `slides`, and the row opens the reader at that slide. A test fails if it
+ * names a slide that is not there.
+ */
+export interface DeckLine {
+  readonly slide: string;
+  readonly text: string;
+}
+
 export interface DeckContent extends SectionHeader {
   readonly decks: readonly DeckSource[];
   readonly slides: readonly DeckSlide[];
+  /** The four lines the section shows. Every other slide is in the reader. */
+  readonly lines: readonly DeckLine[];
   readonly readerHint: string;
   readonly sessionLabel: string;
 }
@@ -181,6 +194,11 @@ export interface AppearancesContent extends SectionHeader {
    * that could disagree.
    */
   readonly previewCount: number;
+  /**
+   * The one photograph the section shows, by its record in the content index.
+   * Its caption is that appearance's own title, so the two cannot disagree.
+   */
+  readonly featureId: string;
   readonly items: readonly Appearance[];
 }
 
@@ -231,6 +249,13 @@ export interface Achievement {
   readonly icon: string;
   readonly category: string;
   readonly metric: string;
+  /**
+   * The whole numbers in `metric`, in order, drawn as one bar each beside the
+   * figure ($9M to $61M is 9 bars, then 61). A picture of the figure and
+   * nothing more: no axis, no label, no second claim. A test fails if a number
+   * here is not in the metric.
+   */
+  readonly units: readonly number[];
   readonly context: string;
   readonly description: string;
 }
@@ -257,6 +282,8 @@ export interface ReceiptsContent extends SectionHeader {
   readonly credentialsHeading: string;
   readonly journeyHeading: string;
   readonly engagementsHeading: string;
+  /** The word shown where a metric or a category carries an arrow. The arrow stays in the text. */
+  readonly rangeWord: string;
   readonly achievements: readonly Achievement[];
   readonly engagements: readonly Engagement[];
   readonly credentials: readonly string[];
@@ -451,10 +478,10 @@ export interface SectionLink {
  * channel and the enquiry form. Section framing stays SectionHeader.
  */
 
-/** One of the three ways in. The card anatomy is fixed: label, title, one line, one button. */
+/** One of the three ways in: a wordmark or a photograph, the title, one line, one button. */
 export interface HomeOption {
   readonly id: 'speaking' | 'mindmake' | 'channel';
-  /** Small line above the card title. A card label, not a section eyebrow. */
+  /** A short description of the way in. Shown as the line under the speaking title; kept for the others. */
   readonly label: string;
   readonly title: string;
   /** One line of plain text, optional. */
@@ -462,11 +489,9 @@ export interface HomeOption {
   readonly cta: string;
   /** Opens the enquiry form when absent. */
   readonly href?: string;
-  /** Header image or poster under /media/home/. */
-  readonly image: string;
-  /** Optional looping video under /media/home/, played only while on screen. */
-  readonly video?: string;
-  /** Wordmark under /media/home/, sat in the faded top of the header. */
+  /** Photograph under /media/home/. Only the speaking way in shows one. */
+  readonly image?: string;
+  /** Wordmark under /media/home/, set above the title. */
   readonly wordmark?: string;
   readonly wordmarkAlt?: string;
   readonly tone: 'light' | 'dark';
@@ -494,6 +519,7 @@ export interface ChannelItem {
 }
 
 export interface ChannelContent extends SectionHeader {
+  /** The light wordmark, for the ink ground the channel sits on. */
   readonly wordmark: string;
   readonly series: readonly ChannelSeries[];
   readonly subscribe: ExternalLink;

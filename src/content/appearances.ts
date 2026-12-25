@@ -34,6 +34,7 @@ export const appearances: AppearancesContent = {
   moreLabel: 'See the rest of my content',
   previewCount: 6,
   lessLabel: 'Show fewer',
+  featureId: 'cannes-lions-2026-day-4',
 
   items: [
     {

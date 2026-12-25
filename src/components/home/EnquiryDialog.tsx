@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { ArrowRight, Check, X } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import { home, site } from '@/content';
 import { routeCopy as copy } from '@/content/hero-routes';
 import { recordEnquiry } from '@/lib/enquiry';
@@ -123,7 +123,7 @@ function EnquiryDialog({ intent, initial, remember, clear, close, otherWays }: {
         <span className="mr-check"><Check aria-hidden /></span>
         <h2 id="enquiry-heading" ref={result} tabIndex={-1}>{status === 'accepted' ? copy.accepted : copy.emailReady}</h2>
         {status === 'mail' && <p className="mr-emailto">{copy.mailHint} <a href={mailto}>{copy.retryMail}</a>.</p>}
-        <button type="button" className="h-btn h-btn--dark" onClick={() => dialog.current?.close()}>{copy.close}<span className="h-badge"><ArrowRight aria-hidden /></span></button>
+        <button type="button" className="h-btn h-btn--dark" onClick={() => dialog.current?.close()}>{copy.close}</button>
       </> : <>
         {intent !== 'general' && !speaking && <p className="mr-context">{copy[intent]}</p>}
         <h2 id="enquiry-heading">{speaking ? ask.title : copy.contact}</h2>
@@ -138,7 +138,7 @@ function EnquiryDialog({ intent, initial, remember, clear, close, otherWays }: {
             </>}
             <label>{copy.message}<textarea name="message" rows={3} required={!speaking} maxLength={4000} value={draft.message} onChange={e => edit('message', e.target.value)} /></label>
             <div className="mr-formfoot">
-              <button type="submit" className="h-btn h-btn--dark" disabled={direct === null} aria-busy={direct === null || status === 'sending'}>{status === 'sending' ? copy.sending : direct === false ? copy.mailAction : copy.send}<span className="h-badge"><ArrowRight aria-hidden /></span></button>
+              <button type="submit" className="h-btn h-btn--dark" disabled={direct === null} aria-busy={direct === null || status === 'sending'}>{status === 'sending' ? copy.sending : direct === false ? copy.mailAction : copy.send}</button>
               {direct === false && <span className="mr-note">{copy.mailHint}</span>}
             </div>
           </fieldset>

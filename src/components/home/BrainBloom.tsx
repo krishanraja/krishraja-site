@@ -136,12 +136,12 @@ const BrainBloom = ({ narrow, id, enabled = true }: { narrow: boolean; id?: stri
       n.setTransform(dpr * s, 0, 0, dpr * s, dpr * ox, dpr * oy); n.clearRect(-ox / s, -oy / s, W / s, H / s);
       const [ax, ay] = ANCHORS[activeRef.current], pulse = .55 + Math.sin(t / 420) * .2;
       const grd = n.createRadialGradient(ax, ay, 0, ax, ay, 170);
-      grd.addColorStop(0, `rgba(207,128,71,${.55 * pulse})`); grd.addColorStop(1, 'rgba(207,128,71,0)');
+      grd.addColorStop(0, `rgba(159,208,236,${.9 * pulse})`); grd.addColorStop(1, 'rgba(159,208,236,0)');
       n.fillStyle = grd; n.beginPath(); n.arc(ax, ay, 170, 0, 6.283); n.fill();
       const glow = touch ? Math.max(0, 1 - (t - touch.t0) / TOUCH_MS) : 0;
       if (glow > 0) {
         const tg = n.createRadialGradient(touch!.x, touch!.y, 0, touch!.x, touch!.y, 150);
-        tg.addColorStop(0, `rgba(207,128,71,${.5 * glow})`); tg.addColorStop(1, 'rgba(207,128,71,0)');
+        tg.addColorStop(0, `rgba(159,208,236,${.8 * glow})`); tg.addColorStop(1, 'rgba(159,208,236,0)');
         n.fillStyle = tg; n.beginPath(); n.arc(touch!.x, touch!.y, 150, 0, 6.283); n.fill();
       }
       n.lineWidth = 1 / s;
@@ -150,12 +150,12 @@ const BrainBloom = ({ narrow, id, enabled = true }: { narrow: boolean; id?: stri
         if (dx * dx + dy * dy > 2600) continue;
         const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
         const hot = Math.hypot(mx - ax, my - ay) < 150 || (glow > .15 && Math.hypot(mx - touch!.x, my - touch!.y) < 150);
-        n.strokeStyle = hot ? 'rgba(151,80,31,.75)' : 'rgba(10,10,10,.22)';
+        n.strokeStyle = hot ? 'rgba(16,21,28,.8)' : 'rgba(16,21,28,.22)';
         n.beginPath(); n.moveTo(a.x, a.y); n.lineTo(b.x, b.y); n.stroke();
       }
-      n.strokeStyle = 'rgba(10,10,10,.38)'; n.lineWidth = 2.6; n.lineCap = 'round';
+      n.strokeStyle = 'rgba(16,21,28,.38)'; n.lineWidth = 2.6; n.lineCap = 'round';
       for (const f of FOLDS) { n.beginPath(); n.moveTo(f[0], f[1]); n.bezierCurveTo(f[2], f[3], f[4], f[5], f[6], f[7]); n.stroke(); }
-      n.fillStyle = 'rgba(10,10,10,.35)';
+      n.fillStyle = 'rgba(16,21,28,.35)';
       for (const p of ps) { n.beginPath(); n.arc(p.x, p.y, 1.6, 0, 6.283); n.fill(); }
     };
 
@@ -190,7 +190,7 @@ const BrainBloom = ({ narrow, id, enabled = true }: { narrow: boolean; id?: stri
       <canvas className="net" ref={netRef} aria-hidden />
       {!narrow && pillars.map((p, i) => (
         <button key={p.title} type="button" className={`h-lobe${active === i ? ' on' : ''}`} aria-label={p.title} aria-pressed={active === i} ref={(el) => { labels.current[i] = el; }} onClick={() => setActive(i)}>
-          <i />{p.short}
+          {p.short}
         </button>
       ))}
       </div>
