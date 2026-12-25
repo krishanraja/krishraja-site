@@ -171,7 +171,7 @@ The share card, the structured data, the Markdown copies, `public/llms.txt` and 
 - **Bad.** 13 November 2026: nothing on the share card could be read in LinkedIn's preview (713272d).
 - **Check.** Blocks the merge: `npm test` runs `src/content/__tests__/markdown-mirror.test.ts` and `src/content/__tests__/proof-feed.test.ts`, which compare each copy with its page and fail when a generated file is out of date. Nothing checks that the share card is readable.
 - **Judge.** The copies need none. For the card, a person looking at it at 550 pixels.
-- **Last result.** 24 December 2026: every copy matches. Whether the search engines have read the sitemap is waiting on Krish (`NOW.md`).
+- **Last result.** 24 December 2026: every copy matches. 25 December 2026: the share card was redrawn in the One Slash look (sky ground, the name in Piazzolla, the bitmoji on an ink panel behind the cut) and its three lines read at 550 pixels, looked at by the session that drew it. Whether the search engines have read the sitemap is waiting on Krish (`NOW.md`).
 - **Raise it.** Submit the sitemap in the two search consoles, which only Krish can do. Then see whether anything reads `public/proof.json`; nothing did on 29 November.
 - **Stop when.** The copies match and the sitemap is read. Add no new format until something uses the ones here.
 

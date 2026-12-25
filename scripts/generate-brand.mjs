@@ -16,7 +16,9 @@
  * bump the ?v= on site.ogImage so the social networks refetch it.
  *
  * The card is HTML rendered by the same Chromium the phone check uses, in the
- * site's own typeface, so it looks like the site rather than like a template.
+ * site's own two typefaces (the files in src/assets/fonts), so it looks like
+ * the site rather than like a template: a sky ground, the name in Piazzolla,
+ * and the bitmoji on an ink panel behind the site's one 10.3 degree cut.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -27,8 +29,10 @@ import { chromium } from 'playwright';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = (p) => resolve(root, 'public', p);
 const MASTER = resolve(root, 'src/assets/krish_bitmoji.jpg');
-const MINT = '#7ff0c6';
-const INK = '#0a0a0a';
+const SKY = '#9FD0EC';
+const INK = '#10151C';
+// tan(10.3 degrees): how far the cut leans over the height of the panel it cuts.
+const SLASH = 0.1817;
 
 /* the cutout */
 
@@ -62,7 +66,7 @@ const cutout = async () => {
 
 /* the icons */
 
-// A mint disc with the bitmoji rising out of the bottom of it: the face fills
+// A sky disc with the bitmoji rising out of the bottom of it: the face fills
 // the disc, so it still reads as a face at 16 pixels.
 const icon = async (figure, size, { bleed = false, scale = 1.18, lift = 0.02 } = {}) => {
   const fig = Math.round(size * scale);
@@ -70,8 +74,8 @@ const icon = async (figure, size, { bleed = false, scale = 1.18, lift = 0.02 } =
   const top = Math.round(size * (1 - scale) + size * lift + size * 0.12);
   const left = Math.round((size - fig) / 2);
   const shape = bleed
-    ? `<svg width="${size}" height="${size}"><rect width="100%" height="100%" fill="${MINT}"/></svg>`
-    : `<svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}" fill="${MINT}"/></svg>`;
+    ? `<svg width="${size}" height="${size}"><rect width="100%" height="100%" fill="${SKY}"/></svg>`
+    : `<svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}" fill="${SKY}"/></svg>`;
   const mask = bleed
     ? shape
     : `<svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}" fill="#fff"/></svg>`;
@@ -114,28 +118,29 @@ const ico = (pngs) => {
 
 const card = async (figurePng) => {
   // Inlined: a page set from a string has no origin, so it may not load file:// fonts.
-  const font = (w) =>
-    `data:font/woff2;base64,${readFileSync(resolve(root, `node_modules/@fontsource/onest/files/onest-latin-${w}-normal.woff2`)).toString('base64')}`;
+  const font = (file) =>
+    `data:font/woff2;base64,${readFileSync(resolve(root, 'src/assets/fonts', file)).toString('base64')}`;
   const figure = `data:image/png;base64,${figurePng.toString('base64')}`;
+  const W = 1200;
+  const H = 630;
+  const PANEL = 500;
   const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-    @font-face { font-family: Onest; font-weight: 500; src: url(${font(500)}); }
-    @font-face { font-family: Onest; font-weight: 600; src: url(${font(600)}); }
-    @font-face { font-family: Onest; font-weight: 700; src: url(${font(700)}); }
+    @font-face { font-family: Piazzolla; font-weight: 100 900; src: url(${font('piazzolla/piazzolla-latin-wght-normal.woff2')}); }
+    @font-face { font-family: 'Sofia Sans'; font-weight: 1 1000; src: url(${font('sofia-sans/sofia-sans-latin-wght-normal.woff2')}); }
     * { margin: 0; box-sizing: border-box; }
-    body { width: 1200px; height: 630px; font-family: Onest; background: ${INK}; color: #fff; overflow: hidden; position: relative; }
-    .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.11) 1.2px, transparent 1.6px); background-size: 26px 26px; }
-    .glow { position: absolute; width: 900px; height: 900px; left: -260px; top: -120px; background: radial-gradient(closest-side, rgba(127,240,198,.22), transparent); }
+    body { width: ${W}px; height: ${H}px; font-family: 'Sofia Sans'; background: ${SKY}; color: ${INK}; overflow: hidden; position: relative; }
     /* Built for the thumbnail, not the full size: LinkedIn shows this about 550px wide and
        compresses it, so anything under ~40px here turns to mush. Three lines, all big. */
-    .disc { position: absolute; left: 56px; top: 135px; width: 360px; height: 360px; border-radius: 50%; background: ${MINT}; overflow: hidden; }
+    .panel { position: absolute; right: 0; top: 0; width: ${PANEL}px; height: ${H}px; background: ${INK};
+      clip-path: polygon(${(H * SLASH).toFixed(1)}px 0, 100% 0, 100% 100%, 0 100%); }
+    .disc { position: absolute; left: 96px; top: 150px; width: 360px; height: 360px; border-radius: 50%; background: ${SKY}; overflow: hidden; }
     .disc img { position: absolute; width: 386px; left: -13px; top: 22px; }
-    .copy { position: absolute; left: 470px; right: 40px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
-    h1 { font-size: 118px; font-weight: 700; letter-spacing: -.04em; line-height: .9; white-space: nowrap; }
-    .spine { font-size: 50px; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; color: #fff; }
-    .role { font-size: 42px; font-weight: 600; letter-spacing: -.015em; color: ${MINT}; }
+    .copy { position: absolute; left: 56px; width: 660px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+    h1 { font-family: Piazzolla; font-size: 132px; font-weight: 800; letter-spacing: -.02em; word-spacing: .08em; line-height: .9; white-space: nowrap; }
+    .spine { font-size: 54px; font-weight: 700; line-height: 1.06; }
+    .role { font-size: 44px; font-weight: 600; }
   </style></head><body>
-    <div class="glow"></div>
-    <div class="disc"><img src="${figure}" alt=""></div>
+    <div class="panel"><div class="disc"><img src="${figure}" alt=""></div></div>
     <div class="copy">
       <h1>Krish Raja</h1>
       <div class="spine">AI-Native Commercial<br>Strategy Leader</div>
