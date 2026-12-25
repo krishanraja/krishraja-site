@@ -39,6 +39,8 @@
 .mr-dialog form { display: grid; gap: 14px; margin-top: 22px; }
 .mr-dialog fieldset { display: grid; gap: 14px; min-width: 0; border: 0; margin: 0; padding: 0; }
 .mr-dialog fieldset:disabled { opacity: .7; }
+/* The one place the error colour is used: a delivery that could not be confirmed. Text on white only. */
+.mr-dialog [role="alert"] { color: #B42318; font-weight: 600; }
 .mr-emailto a { color: #10151C; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .mr-options { margin-top: 12px; }
 .mr-options summary { padding: 11px 0; font-weight: 700; cursor: pointer; }
