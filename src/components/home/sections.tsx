@@ -250,9 +250,9 @@ export const InPublic = ({ mobile }: Tree) => {
           </div>
         </div>
         <div className="h-pub">
-          {feature?.media && (
+          {feature && (
             <figure>
-              <img src={feature.media} alt="" loading="lazy" />
+              <img src={appearances.featureMedia} alt="" loading="lazy" />
               <figcaption>{feature.title}</figcaption>
             </figure>
           )}

@@ -199,6 +199,13 @@ export interface AppearancesContent extends SectionHeader {
    * Its caption is that appearance's own title, so the two cannot disagree.
    */
   readonly featureId: string;
+  /**
+   * That photograph's own file. Same master and same crop as the appearance's
+   * `media`, kept at the master's full size: the section shows it 640px tall on
+   * a desktop, and the 800px list derivative had to be enlarged to fill that.
+   * Built by `npm run media`.
+   */
+  readonly featureMedia: string;
   readonly items: readonly Appearance[];
 }
 

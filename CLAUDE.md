@@ -427,7 +427,8 @@ deck shows 30 (Krish, 2026-11-13).
 
 `npm run media` renders the shippable versions into `public/media/`, which is committed:
 slides to two WebP widths, attendee logos into a common box, appearance captures to 800px
-WebP. The whole of `public/media/` is about 4MB.
+WebP, and the one photograph In public shows large (`appearances.featureMedia`) at its
+master's own size. The whole of `public/media/` is about 4MB.
 
 It is deliberately **not** part of `npm run build`. Run it by hand after adding a master.
 `npm run media -- --check` fails if a referenced derivative is missing, and the test suite
