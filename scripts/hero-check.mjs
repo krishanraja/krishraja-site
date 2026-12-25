@@ -47,6 +47,22 @@ async function checkLead(page, label) {
 }
 
 /**
+ * A wide desktop. From 1366px up the six tabs sit on one row, as in the approved picture, and the
+ * panel is never taller than its 900px limit. Added 25 Dec 2026 with the 2560px size: past about
+ * 2400px the words' column had narrowed until the tabs wrapped and the panel grew, and nothing here
+ * looked wider than 1440.
+ */
+async function checkWide(page, label) {
+  const wide = await page.locator('#hero').evaluate(hero => ({
+    rows: new Set([...hero.querySelectorAll('.mr-index')].map(tab => Math.round(tab.getBoundingClientRect().top))).size,
+    height: hero.offsetHeight,
+  }));
+  assert.equal(wide.rows, 1, label + ' breaks the six tabs on to ' + wide.rows + ' rows');
+  assert(wide.height <= 900, label + ' grows the first screen to ' + wide.height + 'px, past its 900px limit');
+  assert.equal((await renderedLines(page.locator('#hero h1'))).length, 3, label + ' no longer sets the headline on three lines');
+}
+
+/**
  * The one cut. Until 25 Dec 2026 this place checked a copper bridge between the line under the H1
  * and the routes; the look Krish approved that day has no bridge, and its one mark is a diagonal
  * down the portrait's left edge, 10.3 degrees off vertical. So that is what is held here: the angle,
@@ -205,7 +221,7 @@ const sampleFold = stage => stage.evaluate(async element => {
 try {
   browser = await launch();
   for (const [width, height, mobile] of [[320,568,true],[360,640,true],[375,667,true],[390,844,true],
-    [412,915,true],[430,932,true],[540,800,true],[767,1024,true],[980,1750,true],[1024,768,false],[1440,880,false]]) {
+    [412,915,true],[430,932,true],[540,800,true],[767,1024,true],[980,1750,true],[1024,768,false],[1440,880,false],[2560,1440,false],[3840,1600,false]]) {
     const context = await browser.newContext({ viewport:{width,height}, hasTouch:mobile, isMobile:mobile, reducedMotion:'reduce' });
     await context.addInitScript(() => sessionStorage.setItem('kr-loaded', '1'));
     let holdContactRequest;
@@ -226,6 +242,7 @@ try {
       await page.evaluate(() => document.fonts.ready);
       await checkLead(page, width + (mobile ? 'px portrait' : 'px desktop'));
       await checkSlash(page, width + 'px', false);
+      if (!mobile && width >= 1366) await checkWide(page, width + 'px desktop');
       assert.equal(await page.locator('#hero .mr-index').count(), 6);
       assert.equal(await page.locator('#hero .mr-index[type="button"]').count(), 6);
       assert.deepEqual(await page.locator('#hero .mr-index').allTextContents(),

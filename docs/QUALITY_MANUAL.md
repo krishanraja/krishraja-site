@@ -52,9 +52,9 @@ The portrait behind its one diagonal cut, the brain that opens behind it ("Open 
 - **Bar.** The line says who it is for, all six routes are reachable, the cut is 10.3 degrees and straightens while the brain is open, no word sits over the portrait, and the logos have 40 pixels of slack at most above the dock. In the look Krish approved on 25 December 2026 the photograph comes first on a phone, so on every phone checked the logos now start just under the first screen: the check prints how far, and does not fail.
 - **Good.** Krish's line of 10 December 2026, "For commercial and operating leaders in media, entertainment, sport and creative businesses who owe their board an AI position." (commit bfc1ac6).
 - **Bad.** 9 November 2026: on a tall phone the spare height sat in one hole between the buttons and the logos (127692e).
-- **Check.** Blocks the merge: `npm run hero:check` opens the brain, measures the cut and his face inside it, and checks the six routes and the rest at eleven sizes from 320 to 1440 pixels wide, and `npm run mobile:check` for where the logos sit.
+- **Check.** Blocks the merge: `npm run hero:check` opens the brain, measures the cut and his face inside it, and checks the six routes and the rest at thirteen sizes from 320 to 3840 pixels wide, and `npm run mobile:check` for where the logos sit.
 - **Judge.** Krish, on his own phone. He has ruled on this screen many times since 9 November.
-- **Last result.** 25 December 2026, in the new look: all eleven sizes pass. The logos end 64 pixels under the fold on a Pixel 7, 89 on an iPhone 13 and 218 on an iPhone SE. No visitor has been asked what it says.
+- **Last result.** 25 December 2026, in the new look: all thirteen sizes pass. The logos end 64 pixels under the fold on a Pixel 7, 89 on an iPhone 13 and 218 on an iPhone SE. Looked at by eye the same day from 320 to 3840 pixels wide, where the check then stopped at 1440: at 2560 the tabs broke on to two rows and the portrait lost the top of his head, and between 960 and 1000 the button's words wrapped; both are fixed in `src/components/home/hero.css`, and the check now runs at 2560 and 3840 as well. No visitor has been asked what it says.
 - **Raise it.** Nothing on this screen says that he speaks. On a phone the first route shown is "Subscribe to Make Your Mind Up", and the nearest route to a talk is "Immersion". Ask Krish whether one route should open the speaker page. The cost is one of six places, and it changes what visitors see.
 - **Stop when.** Now, until bookings are counted. Six commits changed the hero or portrait between 20 November and 10 December, and none can be tied to a booking. Krish's approval of the whole new look on 25 December 2026 overrode this once; bookings before and after that day cannot be compared cleanly.
 
@@ -106,7 +106,7 @@ Every section, on the phone layout. `CLAUDE.md` explains why there are two layou
 - **Bad.** A threat-modelling podcast ran here because the guest shares his name. Krish said on 19 August 2026 that it is not him (8f3b247).
 - **Check.** Blocks the merge: `npm test` refuses an entry with no record in the index, a record that is not marked approved, or a link that is not among its sources, and `npm run mobile:check` fails on a link with no address. Run by hand: `npm run links:check` asks every outside page whether it still opens.
 - **Judge.** Krish, for whether it is him. A matching name proves nothing.
-- **Last result.** 21 December 2026: every link opens except two sites that refuse automated checks (`NOW.md`). 21 entries, 20 with a link; since 25 December 2026 the page shows ten of them on a laptop and four on a phone before the button that opens the rest.
+- **Last result.** 21 December 2026: every link opens except two sites that refuse automated checks (`NOW.md`). 21 entries, 20 with a link; since 25 December 2026 the page shows ten of them on a laptop and four on a phone before the button that opens the rest. The photograph is now cut from its master at full size (1316 by 740), where it had been an 800 pixel copy enlarged by nearly half.
 - **Raise it.** Run `npm run links:check` once a month and read the failures by hand. Then get the missing dates from Krish: months for three 2026 entries and a year for the Captify article.
 - **Stop when.** Every entry is dated and opens. Add a new one only when it is stronger than the last on the wall.
 
@@ -214,6 +214,8 @@ The share card, the structured data, the Markdown copies, `public/llms.txt` and 
 | 14 November 2026 | The channel described as free, though it has paid tiers | `src/content/__tests__/subscribe-label.test.ts` (60a4a3c) |
 | 20 November 2026 | The robot's head cut off in its card | `npm run hero:check` (390fd7e), until the robot left the page on 25 December 2026; the same place now keeps Krish's face inside the cut |
 | 25 December 2026 | A receipt figure wider than its panel pushed the phone page sideways, and a first check for it could not fail | `npm run mobile:check`, proved by `npm run mobile:check:self-test` |
+| 25 December 2026 | With reduced motion on, the route button showed the last route's title, or none, for a frame after a choice; the check counted visible titles and passed with the wrong one showing | `npm run hero:check` now requires the visible title to be the chosen one |
+| 25 December 2026 | Past 2400 pixels wide the hero's tabs wrapped, the panel grew past its limit and the portrait was cropped at the hairline; nothing looked wider than 1440 | `npm run hero:check` at 2560 and 3840 pixels: one row of tabs, three lines of headline, 900 pixels at most |
 | 19 December 2026 | A lost setting would have stopped the count with no sign of it | The function answers with an error and logs it (2fca4f6) |
 | 21 December 2026 | A link to a page that had gone | `npm run links:check`, by hand; an entry with no address fails `npm run mobile:check` (a3d2b7c) |
 | 24 December 2026 | The index still approved a second recording of that other person, though commit 8f3b247 said it was marked | The record is marked reject, so `npm test` refuses it |
@@ -231,6 +233,7 @@ The share card, the structured data, the Markdown copies, `public/llms.txt` and 
 - **Krish:** whether a route or line on the first screen should lead to the speaker page. It changes the page.
 - **Krish:** whether the ways in, the channel and the receipts should stack on a phone as in the picture he approved on 25 December 2026. Stacked, each passes the 950 pixel limit, so the page keeps them swiped until he says to lift it.
 - **Krish:** larger originals of two photographs, him on the white chair (700 pixels wide here) and the portrait (1024). The new look shows both bigger than their files.
+- **Krish:** whether the In public photograph is framed on the right person. It shows the man in the middle of the Cannes Lions panel, as the picture he approved on 25 December 2026 did. If he is one of the other two, the crop moves (`featureId` and its `crop` in `src/content/appearances.ts`, then `npm run media`).
 - **Krish:** three places where the page and a written rule disagree. The heading "Success across UK, AU and USA." makes a geographic claim. The hero route marked "Free · 6 questions" names a price. The speaker page opens with a question, "When an AI agent does the work, who makes the call?", which the voice rules in `CLAUDE.md` ban.
 - **Control Center:** the button that sets `booked`, and a place on Krish's list for enquiries that are not about speaking.
 - **Whoever has an iPhone:** a look at the site in Safari. No check here covers it.

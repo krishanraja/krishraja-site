@@ -159,7 +159,7 @@ npm run generate   # regenerate index.html meta, llms.txt, Markdown copies, proo
 npm run generate:check # fails if a generated file has drifted from the content layer
 npm run media      # transcode public/files/ masters into public/media/ (slow, run by hand)
 npm run brand      # favicons, app icons and the 1200x630 share card, from the bitmoji (run by hand)
-npm run hero:check     # the hero at eleven sizes, 320px to 1440px; after a build, starts its own preview
+npm run hero:check     # the hero at thirteen sizes, 320px to 3840px; after a build, starts its own preview
 npm run profiles:check # /executive-profile and /ai-keynote-speaker serve their own HTML; after a build
 ```
 
