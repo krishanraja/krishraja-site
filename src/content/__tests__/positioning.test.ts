@@ -447,7 +447,7 @@ describe('the content index is the authority on what may be published', () => {
 
   it('every entry with a picture, so every one on the wall, names its record', () => {
     // The checks below only read entries that have an id, so one without would skip them all.
-    const unproven = appearances.items.filter((i) => (i.media || i.thumb) && !i.appearanceId);
+    const unproven = appearances.items.filter((i) => i.media && !i.appearanceId);
     expect(unproven.map((i) => i.title)).toEqual([]);
   });
 

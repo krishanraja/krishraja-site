@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { nav } from '@/content';
 import SlideDeck from '@/components/SlideDeck';
 import ProofPoints from '@/components/ProofPoints';
@@ -38,19 +38,6 @@ export const DesktopPage = () => (
 );
 
 const DesktopIndex = () => {
-  useEffect(() => {
-    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add('animate');
-      });
-    }, observerOptions);
-
-    const elements = document.querySelectorAll('.fade-in-up');
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
   const [ready, setReady] = useState(false);
   useReveals(ready);
 

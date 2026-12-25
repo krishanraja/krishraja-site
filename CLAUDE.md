@@ -450,10 +450,11 @@ and the JSON-LD as an `EducationEvent`. Until both a link and a title are filled
 nothing, and the page hides it once its start time passes. Clear it after the session. The
 3 December 2026 slot was never filled; `NOW.md` holds the way out.
 
-The designed In public thumbnails (`public/media/thumbs/`, the `thumb` field, rendered from
-`public/files/thumbs/render.html` by `scripts/render-thumbs.cjs`) left the page on 25 Dec 2026:
-the section shows one photograph, `appearances.featureId`, beside a ruled list. Their files
-and generator are still in the repository and are due to be removed; do not build on them.
+The designed In public thumbnails (`public/media/thumbs/`, the `thumb` field, and their
+generator `scripts/render-thumbs.cjs` with `public/files/thumbs/render.html`) left the page
+on 25 Dec 2026 and were deleted the same day: the section shows one photograph,
+`appearances.featureId`, beside a ruled list. The photographs they were cut from stay in
+`public/files/thumbs/` as masters. Git history has the rest.
 
 The operating system recordings (`os.ts`, `public/files/os screenshots/`, the video step
 of the media script and its poster fingerprints) were deleted on 13 November 2026, four

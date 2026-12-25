@@ -25,21 +25,6 @@ const MobileIndex = () => {
     };
   }, []);
 
-  // Reveal-on-scroll for any .fade-in-up elements inside section content.
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('animate');
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' },
-    );
-
-    document.querySelectorAll('.fade-in-up').forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
   return (
     // No width clamp. The zoom above makes the document 400px wide whatever the
     // viewport claims, so the shell just fills it, the same on every device.

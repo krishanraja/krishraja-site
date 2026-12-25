@@ -173,12 +173,6 @@ export interface Appearance {
    */
   readonly crop?: MediaCrop;
   readonly note?: string;
-  /**
-   * A designed 16:9 card for the "In public" wall, at /media/thumbs/<thumb>.webp.
-   * Built from real photographs only (episode artwork and video frames), never
-   * generated faces. Items without one fall back to `media`.
-   */
-  readonly thumb?: string;
 }
 
 export interface AppearancesContent extends SectionHeader {
@@ -501,7 +495,6 @@ export interface HomeOption {
   /** Wordmark under /media/home/, set above the title. */
   readonly wordmark?: string;
   readonly wordmarkAlt?: string;
-  readonly tone: 'light' | 'dark';
 }
 
 export interface ChannelSeries {

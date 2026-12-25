@@ -222,8 +222,8 @@ export const InPublic = ({ mobile }: Tree) => {
   const [filter, setFilter] = useState<string>('all');
   const [open, setOpen] = useState(false);
   const head = useRef<HTMLDivElement>(null);
-  // The same set the wall of thumbnails showed: an entry with no capture on file stays off the page.
-  const all = appearances.items.filter((a) => a.thumb || a.media);
+  // An entry with no capture on file stays off the page.
+  const all = appearances.items.filter((a) => a.media);
   const feature = all.find((a) => a.appearanceId === appearances.featureId);
   // Filtering never removes a row: matches move to the front and the rest fade back.
   // Same count, same size, so nothing under the list moves.

@@ -50,7 +50,6 @@ export const home: HomeContent = {
         cta: 'Book an immersion session',
         href: site.links.booking,
         image: '/media/home/stage.jpg',
-        tone: 'light',
       },
       {
         id: 'mindmake',
@@ -61,7 +60,6 @@ export const home: HomeContent = {
         href: site.links.mindmake,
         wordmark: '/media/home/mindmake-wordmark.png',
         wordmarkAlt: 'Mindmake',
-        tone: 'light',
       },
       {
         id: 'channel',
@@ -72,7 +70,6 @@ export const home: HomeContent = {
         // The official one-line wordmark, ink for a white ground.
         wordmark: '/media/home/mymu-oneline-ink.svg',
         wordmarkAlt: 'Make Your Mind Up',
-        tone: 'dark',
       },
     ],
   },
