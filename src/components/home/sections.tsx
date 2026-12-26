@@ -63,6 +63,15 @@ const coverHeight = (screen: number, { toTabs, gap, strip, foot, width, dock }: 
   return Math.round(Math.max(Math.min(190, width * .487), room - TABS_CLEAR));
 };
 
+/**
+ * How much of the photograph's top is cut off, in layout pixels. The file is square: his
+ * hair starts .067 of the way down it and his chin ends at .57. A tall cover keeps the crop
+ * in the approved picture. A shorter one lets go of the space over his head and no more, so
+ * his hair is not sliced, unless the chin would be lost: on the shortest screens that wins.
+ */
+const coverTop = (height: number, width: number) =>
+  Math.round(Math.max(0, Math.min((width - height) * .22, width * .055), width * .6 - height));
+
 export const HomeHero = ({ mobile }: Tree) => {
   const enquire = useAsk();
   const brainHash = '#' + operate.id;
@@ -106,9 +115,11 @@ export const HomeHero = ({ mobile }: Tree) => {
     Array.from(box.children).forEach(block => watch.observe(block));
     return () => watch.disconnect();
   }, [mobile, screen]);
+  const cover = coverHeight(screen, copySize);
   const fill = mobile && screen > 0 ? {
     minHeight: `min(calc(${screen}px - var(--mobile-dock-h, 56px)), 940px)`,
-    '--cover-height': coverHeight(screen, copySize) + 'px',
+    '--cover-height': cover + 'px',
+    '--cover-top': -coverTop(cover, copySize.width) + 'px',
   } as CSSProperties : undefined;
   return (
     <section id="hero" className="h-hero mp-hero" data-brain-open={brainOpen || undefined} data-short={mobile && screen < 690 || undefined} data-compact={mobile && screen < 780 || undefined}>

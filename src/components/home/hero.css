@@ -8,7 +8,7 @@
 .mp-sub { margin: 0; }
 /* Each thought keeps its own line without a manual break inside the sentence. */
 .mp-sub > span { display: block; max-inline-size: 100%; }
-.mp-context { font-size: 19px; font-weight: 600; line-height: 1.36; }
+.mp-context { font-size: 19px; font-weight: 600; line-height: 1.36; text-wrap: balance; }
 .mp-portrait { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 
 /* desktop tree */
@@ -26,7 +26,7 @@
 .home--d .mp-copy {
   position: relative; z-index: 1; box-sizing: border-box;
   margin-left: var(--gutter); width: calc(100% - var(--stage-w) - var(--gutter) - 24px);
-  padding-block: clamp(40px, 9.3svh, 84px) 44px;
+  padding-block: clamp(40px, 9.3svh, 84px) clamp(28px, 4.9svh, 44px);
 }
 /* Three lines at every width: on a very wide screen the column could otherwise hold two words a line. */
 .home--d .mp-copy .h-h1 { max-width: 5em; }
@@ -36,10 +36,17 @@
 .home--d .mp-copy .h-exp { margin-top: clamp(22px, 3.4svh, 30px); }
 .home--d .mp-stage { position: absolute; inset: 0 0 0 auto; width: var(--stage-w); background: var(--behind); }
 .home--d .mp-stage .h-brain { height: 100%; }
-/* Just under the approved width the six tabs still take one row. */
+/* Just under the approved width the six tabs still take one row, down to 1264px. */
 @media (max-width: 1439px) {
   .home--d .mr-links { column-gap: 16px; }
   .home--d .mr-index { font-size: 19px; }
+}
+@media (max-width: 1339px) {
+  .home--d .mr-index { font-size: 18px; }
+}
+/* Below that they take two, four and two as on a phone, never one alone on the second. */
+@media (min-width: 960px) and (max-width: 1263px) {
+  .home--d .mr-links { max-width: 340px; }
 }
 @media (max-width: 1279px) {
   .home--d .h-exp { gap: 10px 22px; }
@@ -80,12 +87,18 @@
 .home--m .mp-hero[data-short] .mp-context { font-size: 17px; }
 .home--m .mp-hero[data-short] .mp-copy .mr-route { margin-top: 10px; }
 .home--m .mp-hero[data-short] .mr-links { margin-top: 6px; }
+/* A wide phone (412 and up) holds five tabs and leaves "Modules" alone on the second row: four and
+   two there as on every other, until all six fit one row. */
+@container (min-width: 340px) and (max-width: 480px) {
+  .home--m .mr-links { max-width: 340px; }
+}
 /* A 320px layout: the headline steps down so "of Staff." keeps its line. On a short screen
    there (an iPhone SE is 320 by 568) the line under it and the gaps step down once more, which
    is what keeps the button whole and the first row of tabs readable above the dock. */
 @container (max-width: 340px) {
   .home.home--m .mp-h1 { font-size: 56px; }
   .home--m .mp-context { font-size: 18px; }
+  .home.home--m .mp-hero[data-short] .mp-h1 { font-size: 53px; }
   .home--m .mp-hero[data-short] .mp-context { font-size: 16px; }
   .home--m .mp-hero[data-short] .mp-decision { margin-top: 6px; }
   .home--m .mp-hero[data-short] .mp-copy .mr-route { margin-top: 8px; }

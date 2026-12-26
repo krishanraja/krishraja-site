@@ -56,9 +56,13 @@ async function checkWide(page, label) {
   const wide = await page.locator('#hero').evaluate(hero => ({
     rows: new Set([...hero.querySelectorAll('.mr-index')].map(tab => Math.round(tab.getBoundingClientRect().top))).size,
     height: hero.offsetHeight,
+    logos: hero.querySelector('[data-trust-strip]').getBoundingClientRect().bottom,
+    screen: innerHeight,
   }));
   assert.equal(wide.rows, 1, label + ' breaks the six tabs on to ' + wide.rows + ' rows');
   assert(wide.height <= 900, label + ' grows the first screen to ' + wide.height + 'px, past its 900px limit');
+  // On a 1280 by 720 laptop the logos were cut by the fold and "Modules" sat alone on a second row.
+  assert(wide.logos <= wide.screen, label + ' cuts the logos off at the foot of the first screen, ' + Math.round(wide.logos - wide.screen) + 'px past it');
   assert.equal((await renderedLines(page.locator('#hero h1'))).length, 3, label + ' no longer sets the headline on three lines');
 }
 
@@ -264,7 +268,7 @@ async function checkLiveTiles(width, height, mobile, series, touching) {
  * thirty cards, so the reader is the only way to the other slides, and as first built on 25 Dec 2026 it showed
  * "1 / 30" and a close button: the arrow keys and a swipe moved it, and nothing on screen said so.
  * Held here: two arrows a thumb can hit, each moving one slide and wrapping at the ends, the arrow
- * keys still working, and Escape handing focus back to the row that opened it.
+ * keys still working, Tab staying inside the reader, and Escape handing focus back to the row that opened it.
  */
 async function checkReader(width, height, mobile) {
   const label = width + 'px slide reader';
@@ -300,6 +304,11 @@ async function checkReader(width, height, mobile) {
     assert.equal((await place())[0], 1, label + ': on from the last slide did not return to the first');
     await page.keyboard.press('ArrowRight');
     assert.equal((await place())[0], 2, label + ': the right arrow key no longer turns the slide');
+    // The page is still under the reader, so Tab has to go round its controls, both ways, and never out of it.
+    for (const key of ['Tab', 'Tab', 'Tab', 'Tab', 'Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab']) {
+      await page.keyboard.press(key);
+      assert(await reader.evaluate(element => element.contains(document.activeElement)), label + ' lets ' + key + ' walk out on to the page behind it');
+    }
     await page.keyboard.press('Escape');
     await reader.waitFor({ state:'detached' });
     await page.waitForFunction(() => document.activeElement?.classList.contains('h-say'));
@@ -340,7 +349,7 @@ try {
   for (const [width, height, mobile] of [[320,568,true],[390,844,true],[980,1750,true],[1440,880,false]]) await checkReader(width, height, mobile);
   console.log('slide reader passed');
   for (const [width, height, mobile] of [[320,568,true],[360,640,true],[375,667,true],[390,844,true],
-    [412,915,true],[430,932,true],[540,800,true],[767,1024,true],[980,1750,true],[1024,768,false],[1440,880,false],[2560,1440,false],[3840,1600,false]]) {
+    [412,915,true],[430,932,true],[540,800,true],[767,1024,true],[980,1750,true],[1024,768,false],[1280,720,false],[1440,880,false],[2560,1440,false],[3840,1600,false]]) {
     const context = await browser.newContext({ viewport:{width,height}, hasTouch:mobile, isMobile:mobile, reducedMotion:'reduce' });
     await context.addInitScript(() => sessionStorage.setItem('kr-loaded', '1'));
     let holdContactRequest;
@@ -361,7 +370,7 @@ try {
       await page.evaluate(() => document.fonts.ready);
       await checkLead(page, width + (mobile ? 'px portrait' : 'px desktop'));
       await checkSlash(page, width + 'px', false);
-      if (!mobile && width >= 1366) await checkWide(page, width + 'px desktop');
+      if (!mobile && width >= 1264) await checkWide(page, width + 'px desktop');
       assert.equal(await page.locator('#hero .mr-index').count(), 6);
       assert.equal(await page.locator('#hero .mr-index[type="button"]').count(), 6);
       assert.deepEqual(await page.locator('#hero .mr-index').allTextContents(),

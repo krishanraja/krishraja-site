@@ -43,7 +43,7 @@
 .pv-sheet-area {position:absolute;inset:0;z-index:2;pointer-events:none;}
 .pv-mobile .pv-sheet-area {bottom:auto;height:var(--cover-height,300px);overflow:hidden;}
 .pv-photo-mask {position:absolute;inset:0;background:var(--behind,#222);mask-image:linear-gradient(135deg,#000 calc(100% - var(--peel-cut) - .4px),transparent calc(100% - var(--peel-cut) + .4px));}
-.pv-mobile .mp-portrait {object-position:50% 22%;}
+.pv-mobile .mp-portrait {object-position:50% var(--cover-top,22%);}
 .pv-portrait-peek {position:absolute;left:0;top:0;width:calc(var(--return-fold)*1.25);aspect-ratio:1;
   overflow:hidden;background:#242424;opacity:0;transition:opacity 180ms ease;}
 .pv-portrait-peek img {display:block;max-width:none;width:145%;transform:translate(-31%,-10%);}
