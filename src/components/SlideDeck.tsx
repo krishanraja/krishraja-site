@@ -31,6 +31,7 @@ const Reader = ({
   const slide = deck.slides[index];
   const touchX = useRef<number | null>(null);
   const close = useRef<HTMLButtonElement>(null);
+  const reader = useRef<HTMLDivElement>(null);
 
   // Focus moves into the reader when it opens; the section puts it back on the row that opened it.
   useEffect(() => { close.current?.focus(); }, []);
@@ -40,6 +41,16 @@ const Reader = ({
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowRight') onMove(1);
       if (e.key === 'ArrowLeft') onMove(-1);
+      if (e.key === 'Tab') {
+        // The page is still there underneath, so Tab goes round the reader's own controls and never on to it.
+        const stops = reader.current?.querySelectorAll<HTMLElement>('button, a[href]');
+        if (!stops?.length) return;
+        const at = Array.from(stops).indexOf(document.activeElement as HTMLElement);
+        const past = e.shiftKey ? at <= 0 : at === stops.length - 1 || at < 0;
+        if (!past) return;
+        e.preventDefault();
+        stops[e.shiftKey ? stops.length - 1 : 0].focus();
+      }
     };
     document.addEventListener('keydown', onKey);
     const previous = document.body.style.overflow;
@@ -54,6 +65,7 @@ const Reader = ({
 
   return (
     <div
+      ref={reader}
       className="h-reader"
       role="dialog"
       aria-modal="true"
