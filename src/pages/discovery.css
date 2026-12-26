@@ -21,7 +21,7 @@
 }
 .profile-shell { padding-inline: var(--gutter); }
 .profile-page h1, .profile-page h2, .profile-page h3 { margin: 0; color: inherit; text-wrap: balance; }
-.profile-page p { margin: 0; text-wrap: pretty; }
+.profile-page p { margin: 0; text-wrap: balance; }
 .profile-page a:focus-visible, .profile-page button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: none; }
 .profile-intro { display: grid; background: var(--sky); }
 .profile-intro-copy { min-width: 0; padding: 14px var(--gutter) 28px; }

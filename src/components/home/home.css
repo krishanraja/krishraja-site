@@ -46,11 +46,8 @@
   margin: 0 0 calc(var(--mb, 0px) - var(--ink-pad)); padding-bottom: var(--ink-pad);
   font-family: var(--font-display); font-weight: 800; letter-spacing: -.008em; word-spacing: .06em; text-wrap: balance;
 }
-.home p { margin: 0; text-wrap: pretty; }
-/* A phone's lines are short, so a paragraph there is evened out: none ends on one small word. */
-.home--m p, .home--m .engagement-qualities { text-wrap: balance; }
-/* So are a laptop's, where the columns are narrower than in the approved 1440 and left two short words behind. */
-@media (max-width: 1439px) { .home--d p { text-wrap: balance; } }
+/* Evened out, so none ends on one or two small words at any width. */
+.home p, .home .engagement-qualities { margin: 0; text-wrap: balance; }
 .home b, .home strong { font-weight: 700; }
 .home main > section[id] { scroll-margin-block-start: env(safe-area-inset-top, 0px); }
 .home .shell { padding-inline: var(--gutter); }
@@ -148,7 +145,6 @@
 
 /* your choice of engagement */
 .engagement-fit { min-width: 0; }
-.home--d .engagement-qualities, .home--d .engagement-fit p { text-wrap: balance; }
 /* One sentence to the eye, a labelled list of five to a screen reader. The punctuation is the layout's. */
 .engagement-qualities > span, .engagement-qualities ul, .engagement-qualities li { display: inline; margin: 0; padding: 0; }
 .engagement-qualities > span { white-space: nowrap; }
@@ -302,7 +298,6 @@
 /* On a phone the list is titles only; five descriptions would run the section past one screen and a bit. */
 .home--m .h-setlist p { display: none; }
 .home--d .h-setlist a { padding: 18px 0 24px; }
-.home--d .h-setlist p { text-wrap: balance; }
 .home--d .h-setlist h3 { font-size: clamp(28px, 2.4vw, 34px); }
 @media (hover: hover) and (pointer: fine) { .h-setlist a:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; } }
 @media (max-width: 959px) { .home--d .h-sessions .wrap { grid-template-columns: minmax(0, 1fr); gap: 44px; } }
@@ -310,7 +305,7 @@
 /* attendee logos: a still wall of 28 */
 .h-attend { padding-block: 38px; }
 .home--d .h-attend { padding-block: 60px; }
-.h-attend > .shell > p { margin-bottom: 18px; font-weight: 700; text-wrap: balance; }
+.h-attend > .shell > p { margin-bottom: 18px; font-weight: 700; }
 .home--d .h-attend > .shell > p { margin-bottom: 22px; }
 .h-logos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .home--d .h-logos { grid-template-columns: repeat(7, minmax(0, 1fr)); }

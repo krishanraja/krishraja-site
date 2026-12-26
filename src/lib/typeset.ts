@@ -5,8 +5,8 @@
  */
 export const typeset = (text: string): string =>
   text
-    .replace(/(^|[\s(\[\u201C])'(?=\d0s\b)/g, '$1\u2019')
-    .replace(/(^|[\s(\[\u201C])'(?=\S)/g, '$1\u2018')
+    .replace(/(^|[\s([\u201C])'(?=\d0s\b)/g, '$1\u2019')
+    .replace(/(^|[\s([\u201C])'(?=\S)/g, '$1\u2018')
     .replace(/'/g, '\u2019')
-    .replace(/(^|[\s(\[\u2018])"(?=\S)/g, '$1\u201C')
+    .replace(/(^|[\s([\u2018])"(?=\S)/g, '$1\u201C')
     .replace(/"/g, '\u201D');
