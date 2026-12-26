@@ -69,7 +69,7 @@
 
 /* mobile tree: no media queries and no viewport units below this line */
 .home--m .mp-layout { display: flex; flex-direction: column; }
-.home--m .mp-copy { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 18px 16px 26px; }
+.home--m .mp-copy { container-type: inline-size; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 18px 16px 26px; }
 .home--m .mp-main { container-type: inline-size; }
 .home--m .mp-decision { margin-top: 16px; }
 .home--m .mp-copy .mr-route { margin-top: 18px; }
@@ -92,6 +92,9 @@
 @container (min-width: 340px) and (max-width: 480px) {
   .home--m .mr-links { max-width: 340px; }
 }
+/* The four logos keep one row on a 360 and a 320px layout. */
+@container (max-width: 340px) { .home--m .h-exp { gap: 10px 16px; } }
+@container (max-width: 300px) { .home--m .h-exp img { height: 17px; } }
 /* A 320px layout: the headline steps down so "of Staff." keeps its line. On a short screen
    there (an iPhone SE is 320 by 568) the line under it and the gaps step down once more, which
    is what keeps the button whole and the first row of tabs readable above the dock. */

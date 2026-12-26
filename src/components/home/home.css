@@ -47,6 +47,8 @@
   font-family: var(--font-display); font-weight: 800; letter-spacing: -.008em; word-spacing: .06em; text-wrap: balance;
 }
 .home p { margin: 0; text-wrap: pretty; }
+/* A phone's lines are short, so a paragraph there is evened out: none ends on one small word. */
+.home--m p, .home--m .engagement-qualities { text-wrap: balance; }
 .home b, .home strong { font-weight: 700; }
 .home main > section[id] { scroll-margin-block-start: env(safe-area-inset-top, 0px); }
 .home .shell { padding-inline: var(--gutter); }
