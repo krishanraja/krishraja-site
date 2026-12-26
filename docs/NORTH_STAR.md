@@ -4,7 +4,9 @@ Status: Current
 Owner: Krish Raja
 Last verified: 2026-10-18
 
-Serves: Mindmake, the mission rung of the priority ladder: confirmed paid speaking bookings from event organisers who find his talks on krishraja.com and ask in one place.
+Serves: the goal "Leaders name Mindmake first when asked who helps with AI", which is one of Krish's goals (they are kept in ai-harness `state/goals.yaml`). Paid talks put Krish in front of leaders, and this website is where event organisers can book one. The goal comes from this line of his Ikigai, which is his written purpose, in his own words: "I see what is coming before it is obvious and make it legible to people while it still counts."
+
+Job: turn an event organiser's interest into a booked, paid talk.
 
 > By February 2027, krishraja.com is the reason event organisers book Krish: they find the talks, the rooms that changed their minds, and one way to ask.
 
