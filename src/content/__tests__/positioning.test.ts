@@ -330,23 +330,58 @@ describe('the brand is Mindmake', () => {
 
 describe('the advisory work stays anonymous', () => {
   // Decided 12 Aug 2026: no client name and no dollar figure anywhere near the
-  // advisory engagements. FACTS.md still records all of it; the site does not
-  // publish any of it. The receipts section carries one anonymized entry.
+  // advisory engagements. Since 26 Dec 2026 this public repository does not hold
+  // them either; FACTS.md says where they are kept. The names are here as
+  // SHA-256 of their lower-case letters and digits, so the guard works without
+  // spelling them out. No amount is listed: a hash of one is quickly guessed, so
+  // a dollar figure is checked against the public table in FACTS.md instead.
   const confidential = [
-    'AdFixus',
-    'Meliora',
-    '$254K',
-    'Hearst',
-    'Arena Group',
-    'The Weather Company',
+    { words: 1, sha256: 'edadfd115008eb4da47aa02cd2ff2ade2866b906f6a5a5e2492f999263c3a009' },
+    { words: 1, sha256: '7c3707141350f9196735353a2161496cc2879a74f8c86bcbf40611b6f78bc9ff' },
+    { words: 1, sha256: '05010203caecd70f83894d809e9fc2708de10a3c968c0944b16e556c894a89d7' },
+    { words: 2, sha256: 'fbf56d8cb1de76419ac6ecfdbb06fc1f7a08f4864230c208c929c09788e67f59' },
+    { words: 3, sha256: '796ae6d6458f60f93850ba6b3f4f5af82f3ac163a01bcfa4488410f4c6207616' },
+  ];
+  const hash = (text: string) => createHash('sha256').update(text).digest('hex');
+  const namesFound = (text: string) => {
+    const words = text.toLowerCase().replace(/&amp;/g, '&').split(/[^a-z0-9]+/).filter(Boolean);
+    return confidential.flatMap(({ words: size, sha256 }, index) =>
+      words.some((_, at) => at + size <= words.length && hash(words.slice(at, at + size).join('')) === sha256)
+        ? [index]
+        : [],
+    );
+  };
+  const surfaces = [
+    ...prose.map((s) => ({ path: s.path, value: s.value })),
+    { path: 'index.html', value: indexHtml },
+    { path: 'llms.txt', value: llmsTxt },
+    { path: 'proof.json', value: proofJson },
   ];
 
-  it.each(confidential)('no surface names %s', (name) => {
-    const hits = prose.filter((s) => s.value.includes(name)).map((s) => s.path);
-    expect(hits, `confidential detail in the content layer: ${name}`).toEqual([]);
-    expect(indexHtml, `confidential detail in index.html: ${name}`).not.toContain(name);
-    expect(llmsTxt, `confidential detail in llms.txt: ${name}`).not.toContain(name);
-    expect(proofJson, `confidential detail in proof.json: ${name}`).not.toContain(name);
+  it('no surface names an advisory client', () => {
+    expect(surfaces.filter((s) => namesFound(s.value).length).map((s) => s.path)).toEqual([]);
+  });
+
+  it('no built file carries a dollar figure that FACTS.md does not list', () => {
+    const figures = (text: string) => text.match(/\$\d+(?:,\d{3})*(?:\.\d+)?[BMK]?/gi) ?? [];
+    const table = read('project-documentation/FACTS.md').split('\n## Named engagements')[0];
+    const approved = new Set(figures(table));
+    const strays = surfaces.flatMap((s) =>
+      figures(s.value).filter((f) => !approved.has(f)).map((f) => `${s.path}: ${f}`),
+    );
+    expect(strays).toEqual([]);
+  });
+
+  it('the name check notices a name inside a sentence, whatever its case', () => {
+    // A stand-in with the same shape as a two-word name, hashed the same way.
+    const standIn = { words: 2, sha256: hash('examplecompany') };
+    confidential.push(standIn);
+    try {
+      expect(namesFound('We advised EXAMPLE Company, then left.')).toEqual([confidential.length - 1]);
+      expect(namesFound('An example of a company.')).toEqual([]);
+    } finally {
+      confidential.pop();
+    }
   });
 });
 

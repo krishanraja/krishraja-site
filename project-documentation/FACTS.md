@@ -27,15 +27,13 @@ figure that is not in the table below.
 | B&T 30 Under 30 | Strategy, 2017 | Verified independently by B&T, per the content index. The Marketing and Media reading is retired. |
 | Microsoft UK | automated media campaigns deployed in 2010 | Same |
 | Mindmake OS | 14 agents, 45 workflows, in production, licensed to three businesses | Same |
-| AdFixus POC | $254K, contracted with a major US publisher | Same. **The client is never named.** See below. |
 
 ## Named engagements
 
-- **AdFixus**, Fractional SVP Enterprise. Repositioned from cookie-deprecation defense to
-  first-party identity infrastructure. Contracted a $254K POC with a major US publisher and
-  rebuilt enterprise pipeline with Hearst, Arena Group and The Weather Company.
-- **Meliora**, Executive Advisory. Gen AI advisory and ventures for media, telco and
-  entertainment.
+Held in `docs/krish/krishraja-site-engagement-facts.md` in the private
+`krishanraja/control-center` repository: the advisory clients, one contract figure and the
+pipeline names. This repository is public, so none of them is written here
+(Ruling, Krish, 2026-12-26). The site carries the same work as one anonymized entry.
 
 ## What the content index establishes, and what it does not
 
@@ -178,9 +176,8 @@ Nothing on the portfolio is outstanding.
 
 ## Rules attached to specific facts
 
-**The $254K client is never named.** Hearst, Arena Group and The Weather Company are named
-as pipeline, which is a different claim. Do not attach any of those three names, or any
-other name, to the $254K POC.
+**No advisory client is named and no advisory figure is given.** Not here, and not on the
+site. The rule about the contract figure is in the private file named above.
 
 **No venture count.** Not "13 ventures", not "8 live products", not any replacement count.
 The old figure was unsupported. Do not substitute a new one.

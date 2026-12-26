@@ -525,7 +525,6 @@ These are not oversights. Each was removed on purpose and must not come back.
   must not return.
 - **A 30 Under 30 category other than Strategy.** B&T verifies Strategy. Marketing and
   Media was the disputed reading and must not return.
-- **The client name against the $254K POC.** Never named.
 - **"AI Decision Cohort", "Signal Session", "Revenue Architecture".** Retired names. They
   must never reappear in this repo.
 - **"Techonomic" and "The Builder Economy" as standalone channels.** Both folded into
@@ -534,11 +533,11 @@ These are not oversights. Each was removed on purpose and must not come back.
 - **The two retired spines as a primary headline.** `Sixteen years commercializing
   content, media and IP businesses. Now I build the AI systems that run them.` and
   `The AI-native commercial strategy operator.`, both retired 29 August 2026.
-- **Any client name or dollar figure against the advisory work.** AdFixus, Meliora, the
-  $254K POC, Hearst, Arena Group and The Weather Company are all off the site as of
-  12 August 2026. The receipts section carries one anonymized `Executive advisory` entry
-  instead. FACTS.md still records the detail; the site does not publish it, and the test
-  suite fails if any of those strings returns.
+- **Any client name or dollar figure against the advisory work.** All of it came off the
+  site on 12 August 2026 and out of this public repository on 26 December 2026. The
+  receipts section carries one anonymized `Executive advisory` entry instead. FACTS.md
+  ("Named engagements") says where the detail is held, and the test suite fails if a name
+  or an unlisted dollar figure returns.
 - **A "Work with me" section, and a nav or hero CTA by that name.** Folded into Contact.
 - **Portfolio tabs.** Advise, Build work and Write were three tabs of three cards. One
   flat grid now. Fractionl Circle came off with them, because it pointed at Pulse's URL

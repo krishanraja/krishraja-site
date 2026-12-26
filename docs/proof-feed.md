@@ -44,9 +44,9 @@ Checked across the fleet on 29 November 2026:
 
 ## What it never holds
 
-- Anything the site does not publish. The confidential advisory detail in
-  FACTS.md ("Named engagements") stays out, because listing it in a public file
-  would publish it; the test suite checks the feed for every one of those names.
+- Anything the site does not publish. The confidential advisory detail
+  (FACTS.md, "Named engagements", says where it is held) stays out, because listing it in
+  a public file would publish it; the test suite checks the feed for every one of those names.
 - Prices, a venture count, ratings: everything on CLAUDE.md's deliberately-absent list.
 - Any address, key or server variable; the same guard as the page script.
 

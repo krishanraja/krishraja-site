@@ -10,10 +10,9 @@ import type { ReceiptsContent } from './types';
  *    orphaned onto a row of its own. Captify and Nexxen were both market
  *    launches, so they are one card now and both figures survive: the metric
  *    carries $0 to $12M, the description carries $4M to $38M.
- * 2. The named engagements are gone. AdFixus and Meliora are now one
- *    anonymized advisory entry, with no client name and no dollar figure. The
- *    $254K POC, Hearst, Arena Group and The Weather Company are all off the
- *    site. FACTS.md still records them; the site does not publish them.
+ * 2. The named engagements are gone. They are now one anonymized advisory
+ *    entry, with no client name and no dollar figure. FACTS.md says where the
+ *    detail is held; neither this repository nor the site publishes it.
  */
 export const receipts: ReceiptsContent = {
   id: 'proof-points',

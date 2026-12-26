@@ -12,7 +12,7 @@ import { site } from './site';
  * Fractionl products and Full Time are real work and stay on the page one tier
  * down, because this is the only place on the site they appear at all.
  *
- * Meliora and AdFixus are still off entirely. The advisory engagements are not
+ * The advisory clients are still off entirely. The engagements are not
  * named on this site; the receipts section carries the same work anonymized.
  */
 export const portfolio: PortfolioContent = {

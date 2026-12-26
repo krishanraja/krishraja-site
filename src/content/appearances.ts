@@ -14,8 +14,8 @@ import type { AppearancesContent } from './types';
  * 2. Every `href` must be one of that record's own `source_urls`, so a link
  *    cannot drift away from the evidence that backs it.
  *
- * Owned surfaces in the manifest (Signal & Noise, Content, Mindmake,
- * Meliora, AdFixus, the Maven profile, both Substacks, YouTube) are left out
+ * Owned surfaces in the manifest (Signal & Noise, Content, Mindmake, the
+ * venture sites, the Maven profile, both Substacks, YouTube) are left out
  * on purpose: the portfolio section already carries them, and this section is
  * for places that invited him rather than places he runs.
  *
