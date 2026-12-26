@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import BlockTitle from '@/components/home/BlockTitle';
-import { X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { deck } from '@/content';
 
 const full = (id: string) => `/media/deck/${id}-1600.webp`;
@@ -12,8 +12,12 @@ const deckHref = (id: string) => deck.decks.find((d) => d.id === id)?.href;
  * The full-screen reader.
  *
  * These slides were built for a projector, so this is where one is legible, and
- * where all thirty are: the section itself shows four lines. Arrow keys and
- * swipe move between slides, Escape closes.
+ * where all thirty are: the section itself shows four lines. The two arrows in
+ * the bar, the arrow keys and a swipe all move between slides; Escape closes.
+ *
+ * The arrows are there because the section no longer shows thirty cards to
+ * click: without them the counter said "1 / 30" and nothing on screen said how
+ * to reach the other twenty-nine.
  */
 const Reader = ({
   index,
@@ -65,9 +69,17 @@ const Reader = ({
       }}
     >
       <div className="bar">
-        <span>{deckTitle(slide.deck)}</span>
-        <span className="n">
-          {index + 1} / {deck.slides.length}
+        <span className="t">{deckTitle(slide.deck)}</span>
+        <span className="nav">
+          <button type="button" onClick={() => onMove(-1)} aria-label="Previous slide">
+            <ChevronLeft aria-hidden />
+          </button>
+          <span className="n" aria-live="polite">
+            {index + 1} / {deck.slides.length}
+          </span>
+          <button type="button" onClick={() => onMove(1)} aria-label="Next slide">
+            <ChevronRight aria-hidden />
+          </button>
         </span>
         <button type="button" ref={close} onClick={onClose} aria-label="Close">
           <X aria-hidden />

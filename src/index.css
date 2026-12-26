@@ -113,8 +113,11 @@ All colors MUST be HSL.
     line-height: 1.6;
   }
 
-  html {
-    scroll-behavior: smooth;
+  /* A jump to a section glides only for a visitor who has not asked for less motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   h1, h2, h3, h4, h5, h6 {

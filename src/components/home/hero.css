@@ -71,12 +71,23 @@
 .home--m .mr-links { margin-top: 8px; }
 .home--m .mp-hero[data-brain-open] .mp-copy { justify-content: flex-start; }
 .home--m .mp-hero[data-compact] .mp-copy { gap: 18px; padding-bottom: 22px; }
-.home--m .mp-hero[data-short] .mp-copy { gap: 16px; padding: 14px 16px 18px; }
-.home--m .mp-hero[data-short] .mp-decision { margin-top: 12px; }
+/* A screen under 780px tall (an iPhone with Safari's bars showing is 664): the headline steps
+   down to the size a 320px layout already takes, on its three lines, so the button and both
+   rows of tabs stay above the dock. The photograph gives the rest (coverHeight, sections.tsx). */
+.home.home--m .mp-hero[data-compact] .mp-h1 { font-size: 56px; max-width: 5em; }
+.home--m .mp-hero[data-short] .mp-copy { gap: 14px; padding: 12px 16px 16px; }
+.home--m .mp-hero[data-short] .mp-decision { margin-top: 8px; }
 .home--m .mp-hero[data-short] .mp-context { font-size: 17px; }
-.home--m .mp-hero[data-short] .mp-copy .mr-route { margin-top: 14px; }
-/* A 320px layout: the headline steps down so "of Staff." keeps its line. */
+.home--m .mp-hero[data-short] .mp-copy .mr-route { margin-top: 10px; }
+.home--m .mp-hero[data-short] .mr-links { margin-top: 6px; }
+/* A 320px layout: the headline steps down so "of Staff." keeps its line. On a short screen
+   there (an iPhone SE is 320 by 568) the line under it and the gaps step down once more, which
+   is what keeps the button whole and the first row of tabs readable above the dock. */
 @container (max-width: 340px) {
   .home.home--m .mp-h1 { font-size: 56px; }
   .home--m .mp-context { font-size: 18px; }
+  .home--m .mp-hero[data-short] .mp-context { font-size: 16px; }
+  .home--m .mp-hero[data-short] .mp-decision { margin-top: 6px; }
+  .home--m .mp-hero[data-short] .mp-copy .mr-route { margin-top: 8px; }
+  .home--m .mp-hero[data-short] .mr-links { margin-top: 4px; }
 }

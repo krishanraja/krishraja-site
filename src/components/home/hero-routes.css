@@ -10,7 +10,9 @@
 /* No transition: under reduced motion the page gives every property a 0.01ms one, and a title
    that is still at the start of it reads as hidden, so for a frame the button showed the last
    route's title or none at all. */
-.mr-title { grid-area: 1 / 1; visibility: hidden; transition: none; }
+/* Centred in the cell: a shorter title shares the spare room between both sides, so the label
+   never sits against the left edge with a hole on its right. */
+.mr-title { grid-area: 1 / 1; justify-self: center; visibility: hidden; transition: none; }
 .mr-title[data-on] { visibility: visible; animation: mr-arrive .36s cubic-bezier(.2,.75,.2,1) both; }
 @keyframes mr-arrive { from { opacity: .1; } to { opacity: 1; } }
 .mr-links { margin-top: 16px; }
@@ -20,9 +22,16 @@
 .mr-route[data-rotating] .mr-index.mr-current > span::after { animation: mr-progress var(--mr-interval) linear forwards; }
 @keyframes mr-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .mr-route :focus-visible { outline: 2px solid var(--ink, #10151C); outline-offset: 2px; box-shadow: none; }
-/* Narrow columns: the longest title takes two lines, and every title keeps that height. */
-@container (max-width: 330px) {
+/* A 320px layout leaves a 288px column and the longest title needs 316 at full size, so the
+   label steps down to 16px and stays on one line (286 with its padding). Two lines there left
+   one word alone on the second, the line the dock covers on a short screen. */
+@container (max-width: 315px) {
+  .mr-mainlink { font-size: 16px; }
+}
+/* Narrower than any phone lays out: the longest title takes two even lines, and every title keeps that height. */
+@container (max-width: 285px) {
   .mr-mainlink { white-space: normal; line-height: 1.15; padding-block: 12px; }
+  .mr-title { justify-self: start; text-wrap: balance; }
 }
 .mr-sessions { scroll-margin-top: 0; }
 

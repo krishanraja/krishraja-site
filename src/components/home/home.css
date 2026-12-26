@@ -162,7 +162,9 @@
 .h-opt .h-btn { margin-top: 22px; }
 .h-lead { background: var(--sky); }
 .h-lead .ph { position: relative; height: 190px; background: var(--behind); overflow: hidden; }
-.h-lead .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+/* The frame's own top row is light grey and its first column a shade light (it is a video
+   still), so the box is a little larger than the band, up and to the left, and that edge is cut off. */
+.h-lead .ph img { position: absolute; inset: -.4% 0 0 -.25%; width: 100.25%; height: 100.4%; object-fit: cover; object-position: 50% 30%; }
 .h-lead .tx { padding: 20px 16px 22px; }
 .h-lead h3 { font-size: 31px; line-height: 1; }
 .h-lead .line { font-weight: 600; }
@@ -230,8 +232,12 @@
 .h-ep[data-series="mind.the.gap"] { --tile: var(--show-gap); }
 .h-ep[data-series="under.the.hood"] { --tile: var(--show-hood); }
 .h-ep[data-series="follow.the.money"] { --tile: var(--show-money); }
-/* Two neighbours from one series would read as one tile, so an ink rule parts them. */
+/* Two neighbours of one colour would read as one tile, so an ink rule parts them: along the top
+   from the tile above, and on a desktop down the left from the lead tile beside it. The feed
+   decides the order, and with three shows in turn the first and fourth are often the same one. */
 .h-ep[data-same] { box-shadow: inset 0 2px 0 var(--ink); }
+.home--d .h-ep[data-same-lead] { box-shadow: inset 2px 0 0 var(--ink); }
+.home--d .h-ep[data-same][data-same-lead] { box-shadow: inset 2px 0 0 var(--ink), inset 0 2px 0 var(--ink); }
 .h-ep h3 { font-size: 25px; line-height: 1.08; overflow-wrap: anywhere; }
 .h-ep.lead { min-height: 300px; }
 .h-ep.lead h3 { font-size: 37px; line-height: 1.02; }
@@ -413,16 +419,27 @@
 
 /* the slide reader: every slide at reading size, on ink */
 .h-reader { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; background: #10151C; color: #fff; font: 600 17px/1.3 var(--font-body); }
-.h-reader .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 6px 6px 16px; }
-.h-reader .bar .n { font-variant-numeric: tabular-nums; }
+.h-reader .bar { display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 16px; }
+/* The talk's title takes the spare width, so the arrows and the close button hold their places from slide to slide. */
+.h-reader .bar .t { flex: 1; min-width: 0; padding-right: 8px; text-wrap: balance; }
+.h-reader .bar .nav { display: flex; align-items: center; flex: none; }
+.h-reader .bar .n { min-width: 3.7em; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .h-reader .bar button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 0; background: transparent; color: inherit; cursor: pointer; }
-.h-reader .bar button:hover { background: #fff; color: #10151C; }
+/* Only where a pointer hovers: on a touch screen the state stays on after a tap, and an arrow pressed to turn a slide would sit there white. */
+@media (hover: hover) and (pointer: fine) { .h-reader .bar button:hover { background: #fff; color: #10151C; } }
 .h-reader .bar button:focus-visible { outline: 2px solid #9FD0EC; outline-offset: -2px; box-shadow: none; }
 .h-reader .bar svg { width: 22px; height: 22px; }
 .h-reader .slide { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 12px 12px; }
 .h-reader .slide img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .h-reader .more { padding: 0 16px calc(14px + env(safe-area-inset-bottom, 0px)); text-align: center; }
 .h-reader .h-link:focus-visible { outline: 2px solid #9FD0EC; outline-offset: 2px; box-shadow: none; }
+/* A 320px layout leaves the talk's title about 100px beside the arrows: it steps down so the longest takes two lines, not three. */
+.h-reader { container-type: inline-size; }
+@container (max-width: 340px) {
+  .h-reader .bar { gap: 2px; padding-left: 10px; }
+  .h-reader .bar .t { padding-right: 0; font-size: 15px; line-height: 1.25; }
+  .h-reader .bar .n { min-width: 3.4em; font-size: 15px; }
+}
 
 /* receipts on a phone: tabs, then a rail of ink panels */
 .h-rc-tabs { margin-bottom: 14px; }

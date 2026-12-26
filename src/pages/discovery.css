@@ -41,7 +41,10 @@
 /* The cut. See the note at the top of this file. */
 .profile-photo::before { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; right: 100%; width: 60%; background: var(--sky); transform-origin: 100% 100%; transform: skewX(-10.3deg); }
 [data-profile="leadership"] .profile-photo img { object-position: 50% 14%; }
-[data-profile="speaking"] .profile-photo img { object-position: 62% 30%; }
+/* This photograph is a video frame: its own top row of pixels is light grey and its first
+   column is a shade light. Enlarged, the row drew a pale line along the top of the header.
+   The box is a little larger than the frame, up and to the left, so that edge is cut off. */
+[data-profile="speaking"] .profile-photo img { top: -.4%; left: -.25%; width: 100.25%; height: 100.4%; object-position: 62% 30%; }
 .profile-body { display: grid; align-items: start; gap: 36px; padding-block: 44px; }
 .profile-page h2 { font-size: 36px; line-height: 1; }
 .profile-record { min-width: 0; scroll-margin-top: 20px; }

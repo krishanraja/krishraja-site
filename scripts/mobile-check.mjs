@@ -222,6 +222,50 @@ async function inspect(name, page) {
     }
   }
 
+  /**
+   * The route button and its tabs are on the first screen, clear of the dock.
+   *
+   * The button is the one thing the first screen asks a visitor to press and the
+   * tabs are how they choose what it does. In the look approved on 25 Dec 2026
+   * the photograph comes first, and on a short screen (an iPhone with Safari's
+   * bars showing is 664px tall) it pushed the second row of tabs under the dock,
+   * and on a 568px screen the button itself. Nothing measured that: the seat
+   * rule above only looks at the logos. So the photograph now gives up height
+   * until the tabs are clear (coverHeight in src/components/home/sections.tsx),
+   * and this holds it there.
+   *
+   * Under 640px of screen both rows cannot fit whatever the spacing: the
+   * photograph is already at the least that keeps his face in frame. There the
+   * button must still be whole, and the overhang of the tabs is reported.
+   */
+  const routes = await page.evaluate(() => {
+    const zoom = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    const dock = document.querySelector('[role="navigation"][aria-label]');
+    const button = document.querySelector('#hero .mr-mainlink');
+    const tabs = [...document.querySelectorAll('#hero .mr-index')];
+    if (!dock || !button || tabs.length === 0) return null;
+    const fold = dock.getBoundingClientRect().top;
+    const under = (el) => Math.round((el.getBoundingClientRect().bottom - fold) / zoom);
+    return { screen: Math.round(window.innerHeight / zoom), button: under(button), tabs: Math.max(...tabs.map(under)) };
+  });
+  check(routes !== null, `${name}: the hero's route button and tabs are present`);
+  if (routes) {
+    check(
+      routes.button <= 0,
+      `${name}: the route button is whole above the dock on the first screen`,
+      routes.button > 0 ? `${routes.button}px of it under the dock` : `${-routes.button}px clear`,
+    );
+    if (routes.screen >= 640) {
+      check(
+        routes.tabs <= 0,
+        `${name}: both rows of route tabs are above the dock on the first screen`,
+        routes.tabs > 0 ? `${routes.tabs}px under the dock` : `${-routes.tabs}px clear`,
+      );
+    } else if (routes.tabs > 0) {
+      warnings.push(`${name}: the route tabs end ${routes.tabs}px under the dock on a ${routes.screen}px screen`);
+    }
+  }
+
   // A fixed pixel budget, not a multiple of the viewport, because the content
   // is the same on an SE and a Pixel and only the wrapping differs. 950px is
   // roughly a screen and a bit on any phone: enough for a heading, an intro
@@ -370,6 +414,12 @@ const FAULTS = [
   }],
   ['logos floating above the dock', 'seated at the foot', () => {
     document.querySelector('#hero [data-trust-strip]').style.transform = 'translateY(-120px)';
+  }],
+  ['the route tabs pushed under the dock', 'route tabs are above the dock', () => {
+    document.querySelector('#hero .mr-links').style.transform = 'translateY(70px)';
+  }],
+  ['the route button pushed under the dock', 'route button is whole above the dock', () => {
+    document.querySelector('#hero .mr-mainlink').style.transform = 'translateY(140px)';
   }],
   ['a section of 1,000px', 'height budget', () => { document.querySelector('section#build').style.minHeight = '1000px'; }],
   ['a heading cut short', 'no clipped text', () => {

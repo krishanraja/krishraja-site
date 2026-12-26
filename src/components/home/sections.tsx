@@ -38,16 +38,29 @@ const HeroLead = () => (
 const tieLastWords = (text: string) => text.replace(/ (\S+)$/, '\u00A0$1');
 
 /**
- * How tall the phone's photograph is: whatever the screen has left once the dock
- * and the words under the photograph are in, between a floor and a ceiling. The
- * floor keeps a face in frame on a short screen, where the logos then sit just
- * under the fold; the ceiling is the approved 336px on a 390px phone, and the
- * same shape on a wider one. Layout pixels throughout, never vh.
+ * How tall the phone's photograph is. Layout pixels throughout, never vh.
+ *
+ * The first screen ends in one of two ways, and never through the middle of the logos.
+ *
+ * Seated: the logos sit whole at the foot of the screen, and the photograph takes
+ * what is left, up to the approved 336px on a 390px phone (the same shape on a
+ * wider one). That is only done while the photograph keeps a fair height (`holds`).
+ *
+ * Otherwise the logos start just under the fold and the photograph takes the room
+ * above the route tabs, so the button and both rows of tabs stay clear of the dock:
+ * the tabs are how a visitor chooses. On a short screen that room is small, and the
+ * photograph stops at the least that keeps his face in frame. It is fitted by its
+ * width, so that floor is lower on a narrower phone (190px at 390 wide and above).
  */
-const coverHeight = (screen: number, width: number, dock: number, copy: number) => {
-  const floor = screen >= 780 ? 292 : screen >= 690 ? 240 : 190;
-  const ceiling = Math.max(336, Math.round(width * .86));
-  return Math.round(Math.min(ceiling, Math.max(floor, screen - dock - copy)));
+type HeroCopy = { toTabs: number; gap: number; strip: number; foot: number; width: number; dock: number };
+const TABS_CLEAR = 10;
+const coverHeight = (screen: number, { toTabs, gap, strip, foot, width, dock }: HeroCopy) => {
+  const holds = screen >= 780 ? 292 : screen >= 690 ? 240 : 190;
+  const room = screen - dock - toTabs;
+  const seated = room - gap - strip - foot;
+  // The padding under the logos may run under the dock; the logos themselves may not.
+  if (seated + foot - 4 >= holds) return Math.round(Math.min(Math.max(336, width * .86), Math.max(holds, seated)));
+  return Math.round(Math.max(Math.min(190, width * .487), room - TABS_CLEAR));
 };
 
 export const HomeHero = ({ mobile }: Tree) => {
@@ -69,20 +82,24 @@ export const HomeHero = ({ mobile }: Tree) => {
     };
   }, [brainHash]);
   const screen = useMobileViewportHeight();
-  // The words under the phone's photograph, measured: the two blocks, the gap between them and the padding round them.
+  // The words under the phone's photograph, measured: down to the foot of the tabs, the gap, the logos and the padding under them.
   const copy = useRef<HTMLDivElement>(null);
-  const [copySize, setCopySize] = useState({ height: 600, width: 400, dock: 56 });
+  const [copySize, setCopySize] = useState<HeroCopy>({ toTabs: 470, gap: 18, strip: 58, foot: 26, width: 400, dock: 56 });
   useLayoutEffect(() => {
     const box = copy.current;
     if (!mobile || !box) return;
     const measure = () => {
       const style = getComputedStyle(box);
-      const blocks = Array.from(box.children) as HTMLElement[];
-      const height = blocks.reduce((sum, block) => sum + block.offsetHeight, 0)
-        + (parseFloat(style.rowGap) || 0) * Math.max(0, blocks.length - 1)
-        + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
-      const dock = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mobile-dock-h')) || 56;
-      setCopySize(was => was.height === height && was.width === box.offsetWidth && was.dock === dock ? was : { height, width: box.offsetWidth, dock });
+      const [main, strip] = Array.from(box.children) as HTMLElement[];
+      const now: HeroCopy = {
+        toTabs: parseFloat(style.paddingTop) + (main?.offsetHeight ?? 0),
+        gap: parseFloat(style.rowGap) || 0,
+        strip: strip?.offsetHeight ?? 0,
+        foot: parseFloat(style.paddingBottom),
+        width: box.offsetWidth,
+        dock: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mobile-dock-h')) || 56,
+      };
+      setCopySize(was => (Object.keys(now) as (keyof HeroCopy)[]).every(key => was[key] === now[key]) ? was : now);
     };
     measure();
     const watch = new ResizeObserver(measure);
@@ -91,7 +108,7 @@ export const HomeHero = ({ mobile }: Tree) => {
   }, [mobile, screen]);
   const fill = mobile && screen > 0 ? {
     minHeight: `min(calc(${screen}px - var(--mobile-dock-h, 56px)), 940px)`,
-    '--cover-height': coverHeight(screen, copySize.width, copySize.dock, copySize.height) + 'px',
+    '--cover-height': coverHeight(screen, copySize) + 'px',
   } as CSSProperties : undefined;
   return (
     <section id="hero" className="h-hero mp-hero" data-brain-open={brainOpen || undefined} data-short={mobile && screen < 690 || undefined} data-compact={mobile && screen < 780 || undefined}>
@@ -171,11 +188,19 @@ export const WaysIn = ({ mobile }: Tree) => {
 
 const fmtDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
-/** One piece as a square colour tile. The colour is the series', so it follows a piece wherever the feed puts it. */
-const Episode = ({ it, lead, same }: { it: ChannelItem; lead: boolean; same: boolean }) => {
+/** The three shows with a colour of their own (home.css). A piece from no series, or from one not named here, takes the fourth. */
+const shows = ['mind.the.gap', 'under.the.hood', 'follow.the.money'];
+const tileColour = (it: ChannelItem) => (it.series && shows.includes(it.series) ? it.series : '');
+
+/**
+ * One piece as a square colour tile. The colour is the series', so it follows a piece wherever the feed puts it.
+ * `same` says the tile above is the same colour, `sameLead` that the lead tile beside it is: each gets an ink rule
+ * on that side, or two tiles would read as one block.
+ */
+const Episode = ({ it, lead, same, sameLead }: { it: ChannelItem; lead: boolean; same: boolean; sameLead: boolean }) => {
   const meta = <p className="h-meta">{[it.series, fmtDate(it.date)].filter(Boolean).join(', ')}{lead && it.format ? `. ${it.format}` : ''}</p>;
   return (
-    <a className={`h-ep${lead ? ' lead' : ''}`} data-series={it.series} data-same={same || undefined} href={it.link} target="_blank" rel="noopener noreferrer">
+    <a className={`h-ep${lead ? ' lead' : ''}`} data-series={it.series} data-same={same || undefined} data-same-lead={sameLead || undefined} href={it.link} target="_blank" rel="noopener noreferrer">
       {lead && meta}
       <h3>{it.title}</h3>
       {!lead && meta}
@@ -201,9 +226,9 @@ export const Channel = ({ mobile }: Tree) => {
           <p className="tag">{c.sub}</p>
         </div>
         <div className={`h-feed${mobile ? ' h-rail mobile-snap-track' : ''}`}>
-          {four[0] && <Episode it={four[0]} lead same={false} />}
+          {four[0] && <Episode it={four[0]} lead same={false} sameLead={false} />}
           <div className="rest">
-            {rest.map((it, i) => <Episode key={it.link} it={it} lead={false} same={i > 0 && (rest[i - 1].series ?? '') === (it.series ?? '')} />)}
+            {rest.map((it, i) => <Episode key={it.link} it={it} lead={false} same={i > 0 && tileColour(rest[i - 1]) === tileColour(it)} sameLead={tileColour(four[0]) === tileColour(it)} />)}
           </div>
         </div>
         <p className="h-swipe">{home.swipeHint} &rarr;</p>
