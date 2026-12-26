@@ -109,10 +109,11 @@ in forced-desktop mode, against `dist/` with no network, and asserts on what act
 serving, **the document lays out between 320 and 460px whatever the viewport claims**,
 nothing overflows sideways, no breakpoint class is reachable from the mobile tree, every
 tap target clears 40px, no section outruns a 950px budget, the hero's trust logos are
-seated at the foot of the first screen rather than floating above dead background, the
+seated at the foot of the first screen rather than floating above dead background, the hero's
+button (and, on a screen of 640px or more, both rows of its tabs) clears the dock, the
 dock is one row of five with no sideways scroll, every rail has something to swipe to,
 the dock's "Get in touch" goes to the booking address, and no retired mobile-only string is on
-the page. `npm run mobile:check:self-test` breaks the page eighteen ways and fails unless each
+the page. `npm run mobile:check:self-test` breaks the page twenty ways and fails unless each
 break is noticed. Give `mobile:check` a URL and it checks that page instead. Every profile is
 Chromium, so nothing here speaks for Safari on a real iPhone.
 
@@ -159,7 +160,7 @@ npm run generate   # regenerate index.html meta, llms.txt, Markdown copies, proo
 npm run generate:check # fails if a generated file has drifted from the content layer
 npm run media      # transcode public/files/ masters into public/media/ (slow, run by hand)
 npm run brand      # favicons, app icons and the 1200x630 share card, from the bitmoji (run by hand)
-npm run hero:check     # the hero at thirteen sizes, 320px to 3840px; after a build, starts its own preview
+npm run hero:check     # the hero at fourteen sizes, 320px to 3840px; after a build, starts its own preview
 npm run profiles:check # /executive-profile and /ai-keynote-speaker serve their own HTML; after a build
 ```
 
