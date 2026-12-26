@@ -47,7 +47,7 @@ async function checkLead(page, label) {
 }
 
 /**
- * A wide desktop. From 1366px up the six tabs sit on one row, as in the approved picture, and the
+ * A wide desktop. From 1264px up the six tabs sit on one row, as in the approved picture, and the
  * panel is never taller than its 900px limit. Added 25 Dec 2026 with the 2560px size: past about
  * 2400px the words' column had narrowed until the tabs wrapped and the panel grew, and nothing here
  * looked wider than 1440.
@@ -126,10 +126,12 @@ async function checkPortraitAndWordmarks(page, label) {
     const slash = parseFloat(getComputedStyle(box).clipPath.match(/polygon\((-?[\d.]+)px/)?.[1] ?? 'NaN');
     // The diagonal runs from (slash, 0) to (0, height): at the face's top edge it has come in this far.
     const edgeAtTop = slash * (1 - Math.max(0, y0) / box.offsetHeight);
-    return { fit: style.objectFit, inFrame: x0 >= 0 && x1 <= width && y0 >= 0 && y1 <= height, clearOfCut: x0 >= edgeAtTop, x0, y0, edgeAtTop };
+    return { fit: style.objectFit, inFrame: x0 >= 0 && x1 <= width && y0 >= 0 && y1 <= height, hairInFrame: top + paintedHeight * .066 >= 0, clearOfCut: x0 >= edgeAtTop, x0, y0, edgeAtTop };
   });
   assert.equal(face.fit, 'cover', label + ' portrait no longer fills its frame');
   assert(face.inFrame, label + ' cropped the face out of the portrait');
+  // Only an iPhone SE is too short for his hair and his chin both; everywhere else the top of his head stays on.
+  if (!label.startsWith('320px')) assert(face.hairInFrame, label + ' sliced the top of his head off');
   assert(face.clearOfCut, label + ' ran the cut through the face');
   for (const selector of ['#build [data-id="mindmake"] .mk img', '#build [data-id="channel"] .mk img', '#live .mast img']) {
     const mark = page.locator(selector);
@@ -238,6 +240,13 @@ async function checkLiveTiles(width, height, mobile, series, touching) {
   const { context, page } = await openHome(width, height, mobile, feed);
   try {
     await page.waitForFunction(() => document.querySelector('#live .h-ep h3')?.textContent === 'Piece 1');
+    // Under reduced motion every property has a 0.01ms transition, so for a frame a tile the feed
+    // changed still shows its last colour. Read the tiles once they have stopped.
+    await page.evaluate(async () => {
+      const frame = () => new Promise(requestAnimationFrame);
+      await frame(); await frame();
+      while (document.querySelector('#live').getAnimations({ subtree:true }).length) await frame();
+    });
     const tiles = await page.locator('#live .h-feed .h-ep').evaluateAll(elements => elements.map(element => {
       const box = element.getBoundingClientRect(), style = getComputedStyle(element);
       const rules = style.boxShadow === 'none' ? [] : style.boxShadow.split(/,(?![^(]*\))/).map(shadow => {

@@ -9,7 +9,7 @@
 /* Each thought keeps its own line without a manual break inside the sentence. */
 .mp-sub > span { display: block; max-inline-size: 100%; }
 .mp-context { font-size: 19px; font-weight: 600; line-height: 1.36; text-wrap: balance; }
-.mp-portrait { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.mp-portrait { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 
 /* desktop tree */
 .home--d .mp-hero {
