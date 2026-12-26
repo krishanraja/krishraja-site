@@ -1,7 +1,7 @@
 import BlockTitle from '@/components/home/BlockTitle';
 import { receipts } from '@/content';
 import { executiveProfile } from '@/content/discovery';
-import { Figure, Ranged, UnitBars } from '@/components/Receipts';
+import { Figure, Ranged, UnitBars, Prose } from '@/components/Receipts';
 
 /**
  * The receipts on the desktop tree: four ruled rows on ink (the figure, a bar
@@ -25,7 +25,7 @@ const ProofPoints = () => {
                 <UnitBars units={a.units} />
                 <div>
                   <h3><Ranged text={a.category} /></h3>
-                  <p><b>{a.context}.</b> {a.description}</p>
+                  <p><b>{a.context}.</b> <Prose text={a.description} /></p>
                 </div>
               </article>
             ))}
@@ -51,7 +51,7 @@ const ProofPoints = () => {
                 {engagements.map((e) => (
                   <div key={e.name} className="h-j">
                     <h3>{e.name}</h3>
-                    <p><b>{e.role}.</b> {e.description}</p>
+                    <p><b>{e.role}.</b> <Prose text={e.description} /></p>
                   </div>
                 ))}
               </>

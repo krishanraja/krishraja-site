@@ -43,3 +43,12 @@ export const UnitBars = ({ units }: { units: Achievement['units'] }) => (
     ))}
   </div>
 );
+
+/**
+ * Prose with a number tied to the word it is hyphenated to ("18-person"), so a
+ * line never ends on "18-". The characters are untouched: only where the line
+ * may turn changes.
+ */
+export const Prose = ({ text }: { text: string }) => (
+  <>{text.split(/(\b\d+-[A-Za-z]+)/).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part))}</>
+);
