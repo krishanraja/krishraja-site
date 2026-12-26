@@ -124,7 +124,7 @@ export const site: SiteContent = {
       name: 'CTRL',
       qualifier: hosts.ctrl,
       detail:
-        "a portable, private memory system that keeps an operator's judgement usable across the tools they work in.",
+        'a portable, private memory system that keeps an operator’s judgement usable across the tools they work in.',
     },
   ],
 

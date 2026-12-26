@@ -40,7 +40,7 @@ export const appearances: AppearancesContent = {
   items: [
     {
       appearanceId: 'austin-leonard-retail-media',
-      title: "Awakening America's secret retail media giant in an AI world",
+      title: 'Awakening America’s secret retail media giant in an AI world',
       outlet: 'Signal & Noise, with Austin Leonard',
       kind: 'podcast',
       year: '2026',
@@ -280,7 +280,7 @@ export const appearances: AppearancesContent = {
       // No content-index record: it is a book, not a web page, so there is
       // nothing to link and no screenshot to approve.
       title: 'Predicting the Future of Haptic Design',
-      outlet: "Master's thesis",
+      outlet: 'Master’s thesis',
       kind: 'research',
       year: '2011',
       note: 'Interviews with UX leaders at IDEO, Microsoft and Google. Most of what it predicted has played out. Published as a book, so there is nothing to link.',

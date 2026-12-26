@@ -21,7 +21,7 @@ export const operate: OperateContent = {
       icon: 'target',
       title: 'The Revenue Engine',
       short: 'Revenue',
-      body: 'I don\'t do research, cold email, nurture or CRM any more, the system does. I begin my day with decisions and trade offs, not admin.',
+      body: 'I don’t do research, cold email, nurture or CRM any more, the system does. I begin my day with decisions and trade offs, not admin.',
     },
     {
       icon: 'bot',

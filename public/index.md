@@ -24,7 +24,7 @@ Leaders I work best with
 
 I work to 🚀 businesses building the next era of creative, media & entertainment technologies.
 
-### Educate and inspire your team on what's next.
+### Educate and inspire your team on what’s next.
 
 Speaking & immersion sessions
 
@@ -42,11 +42,11 @@ Helping leaders amplify their expertise with AI to make the next million dollar 
 
 Swipe for more →
 
-## I've run sessions with 4000+ leaders.
+## I’ve run sessions with 4000+ leaders.
 
 I capture the shifts behind AI builds and monetisation every week and distill them to make the complex feel simple. Flick through for yourself to get a feel for how I teach.
 
-- The Autonomous Business You're not adding a tool to your company. You're hiring a second species of worker.
+- The Autonomous Business You’re not adding a tool to your company. You’re hiring a second species of worker.
 
 - The Agentic Org Chart Never let a worker grade its own homework.
 
@@ -54,11 +54,11 @@ I capture the shifts behind AI builds and monetisation every week and distill th
 
 - The Economics of AI It behaves like an electricity bill and arrives looking like a rent bill.
 
-What's coming in AI, before it's obvious.
+What’s coming in AI, before it’s obvious.
 
 [mind.the.gap, 6 Nov. Watch now (5 mins) Why every country wants its own AI, and what that means for your business](https://home.makeyourmindup.ai/p/why-every-country-wants-its-own-ai)
 
-[AI used to reply. Now it acts first. Claude Duet is the start. under.the.hood, 4 Nov](https://home.makeyourmindup.ai/p/ai-used-to-reply-now-it-acts-first) [Claude's AI is eating the jobs of its own humans. What does that signal for the rest of us? follow.the.money, 2 Nov](https://home.makeyourmindup.ai/p/claudes-ai-is-eating-the-jobs-of) [Can Meta’s Muse or Grok Bot run my life? I tested both. 24 Oct](https://home.makeyourmindup.ai/p/can-metas-muse-or-grok-bot-run-my)
+[AI used to reply. Now it acts first. Claude Duet is the start. under.the.hood, 4 Nov](https://home.makeyourmindup.ai/p/ai-used-to-reply-now-it-acts-first) [Claude’s AI is eating the jobs of its own humans. What does that signal for the rest of us? follow.the.money, 2 Nov](https://home.makeyourmindup.ai/p/claudes-ai-is-eating-the-jobs-of) [Can Meta’s Muse or Grok Bot run my life? I tested both. 24 Oct](https://home.makeyourmindup.ai/p/can-metas-muse-or-grok-bot-run-my)
 
 Swipe for more →
 
@@ -72,7 +72,7 @@ All Podcasts Talks Press
 
 Cannes Lions 2026, day four
 
-- [Awakening America's secret retail media giant in an AI world Signal & Noise, with Austin Leonard, 2026](https://www.youtube.com/watch?v=o2X4g-bmRWI)
+- [Awakening America’s secret retail media giant in an AI world Signal & Noise, with Austin Leonard, 2026](https://www.youtube.com/watch?v=o2X4g-bmRWI)
 
 - [Developing a hacker mentality with Alanna Laforet Signal & Noise, 2026](https://www.signalandnoise.ai/post/alanna-laforet-developing-a-hacker-mentality-to-take-control-of-your-career-journey)
 
@@ -104,7 +104,7 @@ Tell me who’s in the room and what you want to explore.
 
 [Get in touch](https://mindmake.co/?from=mm&src=krishraja-home)
 
-- [Build Your AI's Permanent Identity Give your AI a durable identity so it stays consistent across tools, sessions, and teams.](https://maven.com/p/8fba42/build-your-ai-s-permanent-identity)
+- [Build Your AI’s Permanent Identity Give your AI a durable identity so it stays consistent across tools, sessions, and teams.](https://maven.com/p/8fba42/build-your-ai-s-permanent-identity)
 
 - [Build an Autonomous Business with AI Design and run an autonomous business where AI handles the heavy lifting.](https://maven.com/p/99a529/build-an-autonomous-business-with-ai)
 
@@ -118,13 +118,13 @@ Attendees from household name businesses learn with me
 
 ## Success across UK, AU and USA.
 
-I've launched markets, built revenue streams and pivoted businesses with receipts, which lays the foundation for my work.
+I’ve launched markets, built revenue streams and pivoted businesses with receipts, which lays the foundation for my work.
 
 $9M → $61M
 
 ### Revenue Growth
 
-**Broadcaster Digital Transformation.** Took digital revenue up 7x in three years, triple-digit growth in two of them. 70+ commercial products out the door, including APAC's first authenticated CTV product.
+**Broadcaster Digital Transformation.** Took digital revenue up 7x in three years, triple-digit growth in two of them. 70+ commercial products out the door, including APAC’s first authenticated CTV product.
 
 $0 → $12M ARR
 

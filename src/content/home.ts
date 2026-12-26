@@ -45,7 +45,7 @@ export const home: HomeContent = {
       {
         id: 'speaking',
         label: 'Speaking & immersion sessions',
-        title: "Educate and inspire your team on what's next.",
+        title: 'Educate and inspire your team on what’s next.',
         line: 'Sydney Opera House · Maven',
         cta: 'Book an immersion session',
         href: site.links.booking,
@@ -77,7 +77,7 @@ export const home: HomeContent = {
   channel: {
     id: 'live',
     title: 'Make Your Mind Up',
-    sub: "What's coming in AI, before it's obvious.",
+    sub: 'What’s coming in AI, before it’s obvious.',
     wordmark: '/media/home/mymu-oneline.svg',
     series: [
       { name: 'follow.the.money', day: 'Mon' },
@@ -110,7 +110,7 @@ export const home: HomeContent = {
         video: '2ikBqjPsB7o',
       },
       {
-        title: "Claude's AI is eating the jobs of its own humans. What does that signal for the rest of us?",
+        title: 'Claude’s AI is eating the jobs of its own humans. What does that signal for the rest of us?',
         link: `${MYMU}/p/claudes-ai-is-eating-the-jobs-of`,
         date: '2026-11-02',
         series: 'follow.the.money',

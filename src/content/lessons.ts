@@ -48,7 +48,7 @@ export const lessons: LessonsContent = {
     { slug: 'deloitte', name: 'Deloitte', domain: 'deloitte.com' },
     { slug: 'pwc', name: 'PwC', domain: 'pwc.com' },
     { slug: 'accenture', name: 'Accenture', domain: 'accenture.com' },
-    { slug: 'loreal', name: "L'Oreal", domain: 'loreal.com' },
+    { slug: 'loreal', name: 'L’Oreal', domain: 'loreal.com' },
     { slug: 'adidas', name: 'Adidas', domain: 'adidas.com' },
     { slug: 'lego', name: 'LEGO', domain: 'lego.com' },
     { slug: 'tesco', name: 'Tesco', domain: 'tesco.com' },
@@ -76,7 +76,7 @@ export const lessons: LessonsContent = {
 
   lessons: [
     {
-      title: "Build Your AI's Permanent Identity",
+      title: 'Build Your AI’s Permanent Identity',
       description:
         'Give your AI a durable identity so it stays consistent across tools, sessions, and teams.',
       link: 'https://maven.com/p/8fba42/build-your-ai-s-permanent-identity',

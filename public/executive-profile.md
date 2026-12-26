@@ -12,7 +12,7 @@ At Nine, I grew data and automation revenue from $9M to $61M. At Captify, I buil
 
 Nine Entertainment
 
-I grew data and automation revenue from $9M to $61M in three years. Launched 70+ commercial products, including APAC's first authenticated CTV product. Built a $55M automated marketplace from scratch. Ran a $55M P&L at 22% EBITDA.
+I grew data and automation revenue from $9M to $61M in three years. Launched 70+ commercial products, including APAC’s first authenticated CTV product. Built a $55M automated marketplace from scratch. Ran a $55M P&L at 22% EBITDA.
 
 [Read my article for Nine](https://www.nineforbrands.com.au/opinion-opening-the-gateways-to-data-transaction/)
 

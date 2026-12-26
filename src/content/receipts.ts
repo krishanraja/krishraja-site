@@ -18,7 +18,7 @@ import type { ReceiptsContent } from './types';
 export const receipts: ReceiptsContent = {
   id: 'proof-points',
   title: 'Success across UK, AU and USA.',
-  sub: 'I\'ve launched markets, built revenue streams and pivoted businesses with receipts, which lays the foundation for my work.',
+  sub: 'I’ve launched markets, built revenue streams and pivoted businesses with receipts, which lays the foundation for my work.',
 
   tabs: {
     receipts: 'Receipts',
@@ -38,7 +38,7 @@ export const receipts: ReceiptsContent = {
       units: [9, 61],
       context: 'Broadcaster Digital Transformation',
       description:
-        "Took digital revenue up 7x in three years, triple-digit growth in two of them. 70+ commercial products out the door, including APAC's first authenticated CTV product.",
+        'Took digital revenue up 7x in three years, triple-digit growth in two of them. 70+ commercial products out the door, including APAC’s first authenticated CTV product.',
     },
     {
       icon: 'rocket',
@@ -122,7 +122,7 @@ export const receipts: ReceiptsContent = {
       org: 'Nine Entertainment',
       title: 'Head of Data & Automation',
       detail:
-        "grew data and automation revenue from $9M to $61M in three years. Launched 70+ commercial products, including APAC's first authenticated CTV product. Built a $55M automated marketplace from scratch. Ran a $55M P&L at 22% EBITDA.",
+        'grew data and automation revenue from $9M to $61M in three years. Launched 70+ commercial products, including APAC’s first authenticated CTV product. Built a $55M automated marketplace from scratch. Ran a $55M P&L at 22% EBITDA.',
     },
     {
       org: 'Captify',
