@@ -48,8 +48,8 @@ All colors MUST be HSL.
     --radius: 0px;
 
     /* Piazzolla speaks, Sofia Sans works. The files are in src/assets/fonts. */
-    --font-display: 'Piazzolla Variable', Georgia, serif;
-    --font-body: 'Sofia Sans Variable', system-ui, sans-serif;
+    --font-display: 'Piazzolla Variable', 'Piazzolla Fallback', Georgia, serif;
+    --font-body: 'Sofia Sans Variable', 'Sofia Fallback', system-ui, sans-serif;
 
 
     /* Animation tokens */
