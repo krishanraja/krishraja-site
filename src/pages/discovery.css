@@ -44,7 +44,7 @@
 /* This photograph is a video frame: its own top row of pixels is light grey and its first
    column is a shade light. Enlarged, the row drew a pale line along the top of the header.
    The box is a little larger than the frame, up and to the left, so that edge is cut off. */
-[data-profile="speaking"] .profile-photo img { top: -.4%; left: -.25%; width: 100.25%; height: 100.4%; object-position: 62% 30%; }
+[data-profile="speaking"] .profile-photo img { top: -.4%; left: -.25%; width: 100.25%; max-width: none; height: 100.4%; object-position: 62% 30%; }
 .profile-body { display: grid; align-items: start; gap: 36px; padding-block: 44px; }
 .profile-page h2 { font-size: 36px; line-height: 1; }
 .profile-record { min-width: 0; scroll-margin-top: 20px; }
