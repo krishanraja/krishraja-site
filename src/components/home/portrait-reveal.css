@@ -77,7 +77,7 @@
 .pv-cue i {display:block;width:24px;height:1px;background:#fff;transform:rotate(-20deg);transform-origin:left;}
 .pv-cue-return i {transform:rotate(20deg);}
 .pv-mobile .pv-cue {font-size:14px;gap:6px;}
-.pv-mobile .pv-cue-open {right:calc(var(--fold)*.82);bottom:13px;}
+.pv-mobile .pv-cue-open {right:max(calc(var(--fold)*.82), calc(var(--fold) - 24px));bottom:13px;}
 .pv-mobile .pv-cue-return {top:12px;}
 .pv-mobile .pv-cue i {width:13px;}
 .pv-trigger:focus-visible {outline:3px solid #9FD0EC;outline-offset:-5px;box-shadow:none;}
@@ -124,6 +124,8 @@
 .home--m .mp-hero[data-short] .pv-map {transition:min-height 580ms var(--wipe-ease), clip-path var(--wipe-time) var(--wipe-ease);}
 .home--m .mp-hero[data-short] .pv-mobile[data-open] .pv-map {min-height:9.2rem;}
 .home--m .mp-hero[data-short] .pv-parts {margin-bottom:8px;}
+/* Held sideways the panel is half the screen: four labels in one row run into each other. */
+.home--m .mp-hero[data-wide] .pv-parts {grid-template-columns:repeat(2,minmax(0,1fr));}
 .home--m .mp-hero[data-short] .pv-text h2 {font-size:21px;}
 .home--m .mp-hero[data-short] .pv-text p {font-size:16px;line-height:1.38;}
 @starting-style {

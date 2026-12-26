@@ -77,7 +77,7 @@
   .profile-actions { margin-top: 30px; }
   .profile-action { min-height: 60px; padding: 16px 24px; font-size: 20px; }
   .profile-photo { height: auto; }
-  .profile-body { grid-template-columns: minmax(0, 1.65fr) minmax(15rem, 1fr); gap: clamp(40px, 6cqi, 88px); padding-block: 84px; }
+  .profile-body { padding-block: 84px; }
   .profile-page h2 { font-size: 44px; }
   .profile-entry { padding: 18px 0 24px; }
   .profile-entry h3 { font-size: 34px; line-height: 1.05; }
@@ -85,4 +85,8 @@
   .profile-contact { padding-block: 64px; }
   .profile-contact > .profile-shell { grid-template-columns: 1fr auto; gap: 40px; }
   .profile-footer { padding-block: 26px 40px; }
+}
+/* Below 900px two columns leave the biography too narrow to read, so they stack. */
+@container (min-width: 56.25rem) {
+  .profile-body { grid-template-columns: minmax(0, 1.65fr) minmax(15rem, 1fr); gap: clamp(40px, 6cqi, 88px); }
 }

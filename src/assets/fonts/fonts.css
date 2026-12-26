@@ -56,4 +56,6 @@
   font-family: 'Sofia Fallback';
   src: local('Arial'), local('ArialMT'), local('Liberation Sans');
   size-adjust: 96.7%; ascent-override: 93.1%; descent-override: 31%; line-gap-override: 0%;
+  /* Letters and punctuation only: an arrow is not in Sofia Sans, and the system's own is the right size. */
+  unicode-range: U+0000-00FF, U+2000-206F;
 }

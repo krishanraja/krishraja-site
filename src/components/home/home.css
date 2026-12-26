@@ -195,6 +195,9 @@
   .home--d .h-lead .ph { min-height: 0; height: 420px; }
   .home--d .h-lead .tx { padding: 40px var(--gutter) 44px; }
   .home--d .h-opts { column-gap: 40px; }
+  /* On an upright tablet the map is small: a slimmer label clears its neighbour and keeps a 44px target. */
+  .home--d .h-lobe { height: 34px; padding-inline: 8px; font-size: 15px; }
+  .home--d .h-lobe::after { content: ''; position: absolute; inset: -5px 0; }
 }
 
 /* rails (mobile tree only) */
