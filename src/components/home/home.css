@@ -49,6 +49,8 @@
 .home p { margin: 0; text-wrap: pretty; }
 /* A phone's lines are short, so a paragraph there is evened out: none ends on one small word. */
 .home--m p, .home--m .engagement-qualities { text-wrap: balance; }
+/* So are a laptop's, where the columns are narrower than in the approved 1440 and left two short words behind. */
+@media (max-width: 1439px) { .home--d p { text-wrap: balance; } }
 .home b, .home strong { font-weight: 700; }
 .home main > section[id] { scroll-margin-block-start: env(safe-area-inset-top, 0px); }
 .home .shell { padding-inline: var(--gutter); }
@@ -178,6 +180,9 @@
 .home--d .h-opts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 72px; padding-inline: var(--gutter); }
 .home--d .h-lead { grid-column: 1 / -1; margin-inline: calc(-1 * var(--gutter)); display: grid; grid-template-columns: 55.56% minmax(0, 1fr); min-height: 520px; }
 .home--d .h-lead .ph { height: auto; min-height: 520px; }
+/* The band runs edge to edge while the page does. Once the content stops at 1536px the band stops
+   with it, on the same two edges as everything above and below. */
+@media (min-width: 1633px) { .home--d .h-lead { margin-inline: 0; } }
 .home--d .h-lead .tx { padding: 72px var(--gutter) 48px 48px; }
 .home--d .h-lead h3 { font-size: clamp(36px, 3.34vw, 48px); max-width: 9em; }
 .home--d .h-lead .line { margin-top: 16px; }
@@ -203,9 +208,9 @@
 .home--m .h-rail { display: flex; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; gap: 12px; margin-inline: -16px; padding: 0 16px; scrollbar-width: none; }
 .home--m .h-rail::-webkit-scrollbar { display: none; }
 .home--m .h-rail > * { flex: 0 0 86%; scroll-snap-align: start; min-width: 0; }
-.h-swipe { display: none; margin-top: 12px; font-size: 16px; color: var(--quiet); }
-.home--m .h-swipe { display: block; }
-.h-ink .h-swipe { color: #fff; }
+.home .h-swipe { display: none; margin-top: 12px; font-size: 16px; color: var(--quiet); }
+.home.home--m .h-swipe { display: block; }
+.home .h-ink .h-swipe { color: #fff; }
 
 /* the thinking: one line from each talk, each row opens the reader at its slide */
 .h-says { list-style: none; margin: 0; padding: 0; border-bottom: 2px solid var(--ink); }
@@ -438,7 +443,18 @@
 .h-reader .more { padding: 0 16px calc(14px + env(safe-area-inset-bottom, 0px)); text-align: center; }
 .h-reader .h-link:focus-visible { outline: 2px solid #9FD0EC; outline-offset: 2px; box-shadow: none; }
 /* A 320px layout leaves the talk's title about 100px beside the arrows: it steps down so the longest takes two lines, not three. */
-.h-reader { container-type: inline-size; }
+.h-reader { container-type: size; }
+/* A phone on its side: bars above and below left the slide 220px. The controls go down the right-hand
+   edge instead and the slide takes the whole height, with nothing laid over it. */
+@container (max-height: 520px) and (min-aspect-ratio: 5/4) {
+  .h-reader .bar { position: absolute; inset: 0 0 0 auto; box-sizing: border-box; width: 112px; flex-direction: column; align-items: center; gap: 8px; padding: 4px 8px; }
+  .h-reader .bar > button { order: -1; align-self: flex-end; }
+  .h-reader .bar .t { flex: none; width: 100%; padding: 0; font-size: 15px; line-height: 1.25; text-align: center; }
+  .h-reader .bar .nav { flex-wrap: wrap; justify-content: center; }
+  .h-reader .bar .n { order: 1; width: 100%; font-size: 15px; }
+  .h-reader .slide { position: absolute; inset: 0 112px 0 0; padding: 0; }
+  .h-reader .more { position: absolute; right: 0; bottom: 0; box-sizing: border-box; width: 112px; padding: 0 8px 8px; font-size: 15px; line-height: 1.25; }
+}
 @container (max-width: 340px) {
   .h-reader .bar { gap: 2px; padding-left: 10px; }
   .h-reader .bar .t { padding-right: 0; font-size: 15px; line-height: 1.25; }
@@ -459,11 +475,15 @@
  * alone, where a media query would measure the viewport.
  */
 .home--m .shell { container: page / inline-size; }
+/* "with 4000+ leaders." is 3px wider than a 390px phone's column at full size, which broke the title on to three lines. */
+@container page (min-width: 320px) { .home.home--m #the-thinking .h-h2 { font-size: min(40px, 10.6cqi); } }
 .home--m .h-rail > .h-opt, .home--m .h-rail > .h-rc { container-type: inline-size; }
 .home--m .h-feed .rest > * { flex: 0 0 86%; scroll-snap-align: start; min-width: 0; }
 /* A button never wraps, so on a narrow panel its label steps down instead. */
 .home--m .h-opt .h-btn { font-size: min(18px, 6cqi); padding-inline: min(20px, 5cqi); max-width: 100%; }
 .home--m .h-lead .ph { height: min(190px, 52cqi); }
+/* On its side the page is twice as wide, so a photograph takes twice the height: at 190px it was a strip through his face. */
+@container page (min-width: 560px) { .home--m .h-lead .ph { height: 300px; } .home--m .h-pub figure img { height: 320px; } }
 .home--m .h-rc .h-fig { font-size: min(45px, 13.2cqi); }
 .home--m .h-rc .h-fig.long { font-size: min(35px, 9.8cqi); }
 .home--m .h-more { container-type: inline-size; }

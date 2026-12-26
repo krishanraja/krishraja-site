@@ -46,8 +46,11 @@ second is what made three rounds of mobile fixes look like nothing had shipped.
 
 ### 1. Which tree renders: input, not width
 
-`useIsMobileResolved()` returns true below 768px, **and** for any device whose primary
-pointer is coarse and cannot hover, up to 1024px.
+`useIsMobileResolved()` returns true below 768px, **and** for a handset at any width: a
+device whose primary pointer is coarse and cannot hover, on a screen whose short side is under
+600px (`screen`, not the window). A tablet is all finger too, but its screen is never that
+small, so it gets the desktop tree. Until 26 December 2026 it was any touch device up to
+1024px, and an upright iPad got the phone's page magnified twice over.
 
 Chrome for Android's "Request desktop site" lays the page out in a virtual viewport of
 about 980 CSS pixels. The viewport meta tag is ignored by design, so nothing in the
@@ -67,7 +70,8 @@ changed the column's width and left the scale alone, so the page became a 228px 
 410px screen with dead margins either side. Predicted and measured agreed to within a
 pixel, which is how the diagnosis was confirmed.
 
-The fix is `zoom` on the root element: lay out at 400px, paint at `innerWidth / 400`, and
+The fix is `zoom` on the root element: lay out at 400px (740px when the phone is on its
+side, where the hero puts the words left and the portrait right), paint at `innerWidth / 400`, and
 Chrome's fit-to-width puts it back at 1:1. `zoom` and not a transform, because a transform
 would make the fixed dock's containing block the page instead of the screen.
 
@@ -91,7 +95,7 @@ inside a document **714** layout pixels tall, and painted at 4288. That is not a
 error, it is a six-screen element, and unlike a breakpoint it produces no visual clue on
 the 390px profiles where it behaves perfectly.
 
-`useMobileViewportHeight()` is the corrected unit. It is `innerHeight` divided by the same
+`useMobileViewport()` is the corrected unit. It is `innerHeight` divided by the same
 zoom the width already uses, resampled on width changes only, so a URL bar sliding away
 mid-scroll does not reflow the page under a moving thumb. The mobile hero sizes its one
 screen from it. **Anything else that wants "one screen" wants that hook, not a CSS unit.**
@@ -160,7 +164,7 @@ npm run generate   # regenerate index.html meta, llms.txt, Markdown copies, proo
 npm run generate:check # fails if a generated file has drifted from the content layer
 npm run media      # transcode public/files/ masters into public/media/ (slow, run by hand)
 npm run brand      # favicons, app icons and the 1200x630 share card, from the bitmoji (run by hand)
-npm run hero:check     # the hero at fourteen sizes, 320px to 3840px; after a build, starts its own preview
+npm run hero:check     # the hero at 24 sizes, 320px to 3840px, phones on their side and tablets included; after a build, starts its own preview
 npm run profiles:check # /executive-profile and /ai-keynote-speaker serve their own HTML; after a build
 ```
 

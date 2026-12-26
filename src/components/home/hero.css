@@ -17,9 +17,11 @@
      is square, and a stage much wider than it is tall crops the top of his head. It
      also keeps the words' column from narrowing as the side gutters grow. */
   --stage-w: min(59.72%, 1200px);
-  /* Until the stage has been measured: the cut for a panel at its minimum height. */
-  --slash: calc(clamp(640px, 100svh, 900px) * .1817);
-  min-height: clamp(640px, 100svh, 900px); overflow: hidden;
+  /* Never taller than 78% of the width: on an upright 1024px tablet a 900px panel made the portrait
+     so narrow for its height that the cut ran through his ear. --slash is the cut until the stage
+     has been measured. */
+  --slash: calc(clamp(640px, min(100svh, 78vw), 900px) * .1817);
+  min-height: clamp(640px, min(100svh, 78vw), 900px); overflow: hidden;
 }
 /* The copy stops 24px short of the stage's left edge, so the words never meet the
    photograph, even while the cut is straight (the brain is open). */
@@ -59,12 +61,14 @@
 }
 /* Between 768 and 959px there is no room beside the portrait: stack as on a phone. */
 @media (max-width: 959px) {
-  .home--d .mp-hero { --slash: calc(420px * .1817); min-height: 0; }
+  .home--d .mp-hero { --stage-h: max(52vw, min(42svh, 480px)); --slash: calc(var(--stage-h) * .1817); min-height: 0; }
   .home--d .mp-layout { display: flex; flex-direction: column; }
-  .home--d .mp-stage { position: relative; order: -1; inset: auto; width: 100%; height: 420px; }
+  .home--d .mp-stage { position: relative; order: -1; inset: auto; width: 100%; height: var(--stage-h); }
   .home--d .mp-copy { margin-inline: var(--gutter); width: auto; padding-block: 28px 40px; }
   .home.home--d .h-h1 { font-size: 76px; }
-  .home--d .mp-portrait { object-position: 50% 22%; }
+  /* An upright tablet, where the logos end the first screen. Never under 52vw, or his chin is lost; his
+     hair starts .067 of the way down the square file, so the crop takes less than that. */
+  .home--d .mp-portrait { object-position: 50% 13%; }
 }
 
 /* mobile tree: no media queries and no viewport units below this line */
@@ -107,3 +111,28 @@
   .home--m .mp-hero[data-short] .mp-copy .mr-route { margin-top: 8px; }
   .home--m .mp-hero[data-short] .mr-links { margin-top: 4px; }
 }
+/* A phone on its side (HomeHero sets data-wide): words left, portrait right, both ending at the top
+   of the dock, and the logos in one line just under them. */
+.home--m .mp-hero[data-wide] .mp-layout { display: grid; grid-template-columns: 56% 44%; grid-template-rows: minmax(var(--cover-height, 280px), auto) auto; }
+.home--m .mp-hero[data-wide] .mp-copy { display: contents; }
+.home--m .mp-hero[data-wide] .pv-stage { grid-area: 1 / 2; align-self: start; }
+.home--m .mp-hero[data-wide] .mp-main {
+  grid-area: 1 / 1; align-self: start; box-sizing: border-box; min-height: var(--cover-height, 280px); padding: 10px 16px 8px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.home--m .mp-hero[data-wide] .h-exp { grid-area: 2 / 1 / auto / -1; gap: 10px 28px; padding: 16px; }
+.home--m .mp-hero[data-wide] .h-exp > span { width: auto; }
+.home.home--m .mp-hero[data-wide] .mp-h1 { font-size: 44px; max-width: none; }
+.home--m .mp-hero[data-wide] .mp-decision { margin-top: 9px; }
+.home--m .mp-hero[data-wide] .mp-context { font-size: 16px; line-height: 1.34; }
+.home--m .mp-hero[data-wide] .mp-copy .mr-route { margin-top: 10px; }
+.home--m .mp-hero[data-wide] .mr-mainlink { min-height: 48px; padding-block: 12px; }
+.home--m .mp-hero[data-wide] .mr-links { margin-top: 4px; max-width: none; gap: 0 10px; }
+.home--m .mp-hero[data-wide] .mr-index { font-size: 15px; }
+@container (max-width: 350px) { .home--m .mp-hero[data-wide] .mr-links { max-width: 270px; } }
+/* An iPhone on its side with Safari's bars showing leaves about 240px: the six tabs still clear the dock. */
+.home.home--m .mp-hero[data-wide="low"] .mp-h1 { font-size: 36px; }
+.home--m .mp-hero[data-wide="low"] .mp-main { padding-block: 6px 2px; }
+.home--m .mp-hero[data-wide="low"] .mp-decision { margin-top: 8px; }
+.home--m .mp-hero[data-wide="low"] .mp-copy .mr-route { margin-top: 7px; }
+.home--m .mp-hero[data-wide="low"] .mr-links { margin-top: 0; }

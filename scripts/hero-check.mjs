@@ -67,6 +67,38 @@ async function checkWide(page, label) {
 }
 
 /**
+ * The first screen, before anyone scrolls: the headline, his whole face and the button are on it,
+ * above the dock where there is one. Added 26 Dec 2026. A phone held sideways opened on half a face
+ * with no headline, because the photograph's height was worked out for a tall screen and an 844px
+ * window was magnified twice over; an upright iPad was served that same magnified phone page, with
+ * the dock over the button. Every size here passed at the time, because none was wider than tall on
+ * a finger and none was a tablet. So the tree is held as well: a tablet gets the desktop's page, and
+ * a handset gets the phone's however wide its window claims to be.
+ */
+async function checkFirstScreen(page, label, phoneTree) {
+  const seen = await page.evaluate(() => {
+    scrollTo(0, 0);
+    const dock = document.querySelector('.h-dock');
+    const box = selector => { const { top, bottom, left, right } = document.querySelector(selector).getBoundingClientRect(); return { top, bottom, left, right }; };
+    const image = document.querySelector('#how-i-operate img.mp-portrait'), frame = image.getBoundingClientRect();
+    // object-position gives the crop's top as a share of the height that is cut; hair starts .066 down the file, the chin ends at .58.
+    const painted = Math.max(frame.width, frame.height), cut = (frame.height - painted) * parseFloat(getComputedStyle(image).objectPosition.split(' ')[1]) / 100;
+    return {
+      phoneTree: !!dock, fold: dock ? dock.getBoundingClientRect().top : innerHeight, width: innerWidth,
+      headline: box('#hero h1'), button: box('#hero .mr-mainlink'), cue: box('.pv-cue-open'),
+      face: { hair: frame.top + cut + painted * .066, chin: frame.top + cut + painted * .58 },
+      sideways: !!dock && innerWidth > innerHeight,
+    };
+  });
+  assert.equal(seen.phoneTree, phoneTree, label + ' was served the ' + (seen.phoneTree ? 'phone' : 'desktop') + ' page');
+  for (const [name, part] of [['headline', seen.headline], ['button', seen.button]])
+    assert(part.top >= 0 && part.bottom <= seen.fold && part.left >= 0 && part.right <= seen.width,
+      label + ' does not hold the whole ' + name + ' on the first screen: it ends ' + Math.round(part.bottom - seen.fold) + 'px from the fold');
+  assert(seen.face.chin <= seen.fold && (seen.face.hair >= 0 || label.startsWith('320')), label + ' does not hold his whole face on the first screen');
+  if (seen.sideways) assert(seen.cue.bottom <= seen.fold, label + ' hides "Open my brain" under the dock');
+}
+
+/**
  * The one cut. Until 25 Dec 2026 this place checked a copper bridge between the line under the H1
  * and the routes; the look Krish approved that day has no bridge, and its one mark is a diagonal
  * down the portrait's left edge, 10.3 degrees off vertical. So that is what is held here: the angle,
@@ -299,6 +331,16 @@ async function checkReader(width, height, mobile) {
       assert(size.width >= 44 && size.height >= 44, label + ' has a control smaller than 44px: ' + size.width + 'x' + size.height);
       assert(size.reachable && size.inView, label + ' has a control that is covered or off the screen');
     }
+    // A phone on its side: bars above and below left the slide 220px of a 390px screen.
+    if (mobile && width > height) {
+      await reader.locator('img').evaluate(image => image.decode());
+      const slide = await reader.locator('img').evaluate(image => {
+        const box = image.getBoundingClientRect(), hit = other => { const b = other.getBoundingClientRect(); return b.left < box.right - 1 && b.right > box.left + 1 && b.top < box.bottom - 1 && b.bottom > box.top + 1; };
+        return { share: box.height / innerHeight, covered: [...document.querySelectorAll('.h-reader button, .h-reader a, .h-reader .t')].filter(hit).length };
+      });
+      assert(slide.share >= .8, label + ' gives the slide only ' + Math.round(slide.share * 100) + '% of the height');
+      assert.equal(slide.covered, 0, label + ' lays a control over the slide');
+    }
     const turn = (from, by) => (from - 1 + by + total) % total + 1;
     await next.click();
     assert.equal((await place())[0], turn(start, 1), label + ': the next arrow did not move one slide on');
@@ -355,11 +397,18 @@ try {
     await checkLiveTiles(390, 844, true, series, 0);
   }
   console.log('live tiles passed');
-  for (const [width, height, mobile] of [[320,568,true],[390,844,true],[980,1750,true],[1440,880,false]]) await checkReader(width, height, mobile);
+  for (const [width, height, mobile] of [[320,568,true],[390,844,true],[844,390,true],[667,375,true],[980,1750,true],[1440,880,false]]) await checkReader(width, height, mobile);
   console.log('slide reader passed');
-  for (const [width, height, mobile] of [[320,568,true],[360,640,true],[375,667,true],[390,844,true],
-    [412,915,true],[430,932,true],[540,800,true],[767,1024,true],[980,1750,true],[1024,768,false],[1280,720,false],[1440,880,false],[2560,1440,false],[3840,1600,false]]) {
-    const context = await browser.newContext({ viewport:{width,height}, hasTouch:mobile, isMobile:mobile, reducedMotion:'reduce' });
+  // `mobile` is the page expected. `device` is what differs from it: a tablet is a finger on the desktop's
+  // page, and a handset asking for the desktop site keeps its own screen while its window claims 980.
+  const tablet = { touch:true }, handset = { screen:{ width:412, height:735 } }, zoomedLaptop = { touch:false };
+  for (const [width, height, mobile, device = {}] of [[320,568,true],[360,640,true],[375,667,true],[390,844,true],
+    [412,915,true],[430,932,true],[540,800,true],[767,1024,true],[980,1750,true],[980,1750,true,handset],
+    [667,375,true],[740,360,true],[844,390,true],[844,342,true,{ screen:{ width:844, height:390 } }],[720,450,true,zoomedLaptop],
+    [768,1024,false,tablet],[820,1180,false,tablet],[1024,1366,false,tablet],[1180,820,false,tablet],
+    [1024,768,false],[1280,720,false],[1440,880,false],[2560,1440,false],[3840,1600,false]]) {
+    const touch = device.touch ?? mobile;
+    const context = await browser.newContext({ viewport:{width,height}, screen:device.screen ?? {width,height}, hasTouch:touch, isMobile:touch, reducedMotion:'reduce' });
     await context.addInitScript(() => sessionStorage.setItem('kr-loaded', '1'));
     let holdContactRequest;
     const contactRequested = new Promise(resolve => { holdContactRequest = resolve; });
@@ -378,6 +427,7 @@ try {
       await open.waitFor();
       await page.evaluate(() => document.fonts.ready);
       await checkLead(page, width + (mobile ? 'px portrait' : 'px desktop'));
+      await checkFirstScreen(page, width + 'x' + height, mobile);
       await checkSlash(page, width + 'px', false);
       if (!mobile && width >= 1264) await checkWide(page, width + 'px desktop');
       assert.equal(await page.locator('#hero .mr-index').count(), 6);

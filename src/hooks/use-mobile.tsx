@@ -21,20 +21,33 @@ const MOBILE_BREAKPOINT = 768
  * trackpad, which is what keeps this from stealing the desktop tree from a
  * Surface or a touch-enabled MacBook.
  *
- * The width ceiling keeps a large tablet in landscape on the desktop tree,
- * where it belongs, while still catching a handset at the forced 980.
+ * Touch alone is not enough either: a tablet is all finger too, and until
+ * 26 Dec 2026 an iPad held upright was served the phone's page at twice its
+ * size, with the dock over the button. What tells them apart is the screen
+ * itself. `screen` stays the device's own size under desktop-site mode (412 by
+ * 915 on a handset whose window claims 980), and a phone's short side is always
+ * under 600 while a tablet's never is. It does not change with rotation.
+ *
+ * A browser that reports the virtual viewport as its screen would hide the
+ * handset, so one more thing counts: a window exactly 980 wide on a screen that
+ * claims the same 980. That is the forced layout width, and no tablet has it.
  */
 const NARROW = `(max-width: ${MOBILE_BREAKPOINT - 1}px)`
 const TOUCH_PRIMARY = "(pointer: coarse) and (hover: none)"
-const FORCED_DESKTOP_CEILING = 1024
+const PHONE_SCREEN = 600
+const FORCED_DESKTOP_WIDTH = 980
+
+/** A handset, whatever width its window claims: finger only, on a phone's screen. */
+const isHandset = (): boolean => {
+  if (!window.matchMedia(TOUCH_PRIMARY).matches) return false
+  if (Math.min(window.screen.width, window.screen.height) < PHONE_SCREEN) return true
+  return window.innerWidth === FORCED_DESKTOP_WIDTH && window.screen.width === FORCED_DESKTOP_WIDTH
+}
 
 const resolve = (): boolean => {
   if (typeof window === "undefined") return false
   if (window.matchMedia(NARROW).matches) return true
-  return (
-    window.matchMedia(TOUCH_PRIMARY).matches &&
-    window.innerWidth <= FORCED_DESKTOP_CEILING
-  )
+  return isHandset()
 }
 
 const getInitial = (): boolean | undefined => {
@@ -82,19 +95,21 @@ export function useIsMobileResolved() {
   return isMobile
 }
 
-/** The width the mobile tree is designed to lay out at. */
+/** The width the mobile tree is designed to lay out at, upright and on its side. */
 const PHONE_WIDTH = 400
+const PHONE_WIDTH_SIDEWAYS = 740
 
 /** The scale itself, so the height hook can divide by the same number. */
 const forcedZoom = (): number => {
   if (typeof window === "undefined") return 1
-  const forced =
-    window.matchMedia(TOUCH_PRIMARY).matches && window.innerWidth >= MOBILE_BREAKPOINT
-  return forced ? window.innerWidth / PHONE_WIDTH : 1
+  if (window.innerWidth < MOBILE_BREAKPOINT || !isHandset()) return 1
+  // A phone on its side is 740 to 930 wide in its own right. Laid out at 400 it was magnified
+  // twice over, and the first screen held half a face.
+  return window.innerWidth / (window.innerWidth > window.innerHeight ? PHONE_WIDTH_SIDEWAYS : PHONE_WIDTH)
 }
 
 /**
- * How much to scale the page up when a phone is in desktop-site mode.
+ * How much to scale the page up when a phone is in desktop-site mode, or on its side.
  * Returns 1 when there is nothing to correct.
  *
  * The earlier version of this returned a boolean and the shell clamped itself
@@ -140,8 +155,8 @@ export function usePhoneDocumentScale(mobile: boolean) {
 }
 
 /**
- * The height of the visible screen, in the layout pixels the mobile tree is
- * laid out in. Zero until a window exists.
+ * The visible screen, in the layout pixels the mobile tree is laid out in.
+ * Zeros until a window exists.
  *
  * `svh`, `dvh` and `vh` are as unusable in this tree as `md:` is, and for the
  * same reason: zoom changes the used value of a length but not the viewport a
@@ -152,11 +167,14 @@ export function usePhoneDocumentScale(mobile: boolean) {
  *
  * So height gets the same correction width already gets: divide by the zoom.
  */
-export function useMobileViewportHeight() {
-  const measure = () =>
-    typeof window === "undefined" ? 0 : window.innerHeight / forcedZoom()
+export function useMobileViewport() {
+  const measure = () => {
+    if (typeof window === "undefined") return { width: 0, height: 0 }
+    const zoom = forcedZoom()
+    return { width: window.innerWidth / zoom, height: window.innerHeight / zoom }
+  }
 
-  const [height, setHeight] = React.useState(measure)
+  const [size, setSize] = React.useState(measure)
 
   React.useEffect(() => {
     let lastWidth = window.innerWidth
@@ -167,11 +185,11 @@ export function useMobileViewportHeight() {
       // rotation, or the forced-desktop zoom recalculating) resamples.
       if (window.innerWidth === lastWidth) return
       lastWidth = window.innerWidth
-      setHeight(measure())
+      setSize(measure())
     }
-    setHeight(measure())
+    setSize(measure())
     return subscribe(onChange)
   }, [])
 
-  return height
+  return size
 }

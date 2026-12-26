@@ -2,12 +2,13 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import BlockTitle from './BlockTitle';
 import { appearances, hero, home, lessons, operate, site, type ChannelItem } from '@/content';
 import { asset } from '@/lib/asset-map';
-import { useMobileViewportHeight } from '@/hooks/use-mobile';
+import { useMobileViewport } from '@/hooks/use-mobile';
 import { sectionIdForPath } from '@/hooks/use-land-on-section';
 import AttendeeStrip from '@/components/AttendeeStrip';
 import { Btn, TextLink } from './shared';
 import { useAsk } from './EnquiryDialog';
 import { isAhead, shortDate } from '@/lib/upcoming';
+import { typeset } from '@/lib/typeset';
 import { HeroRoutes } from './HeroRoutes';
 import { routeCopy } from '@/content/hero-routes';
 import { PortraitStage } from './PortraitStage';
@@ -77,6 +78,21 @@ const coverTop = (height: number, width: number) => {
   return Math.round(cut / spare * 1000) / 10;
 };
 
+/**
+ * A phone on its side, or a window made that shape by zooming in: the words go left and the
+ * portrait right, as on a desktop, because stacked they never share a screen that is 300px tall.
+ * The portrait stops at the top of the dock, so the curl and its label are on the first screen. In a
+ * taller window it would grow until the cut reached his face, so there it stops early and the logos'
+ * line (58px) sits whole above the dock instead.
+ */
+const SIDE_BY_SIDE = 560;
+const STAGE_SHARE = .44;
+const isWide = (width: number, height: number) => width >= SIDE_BY_SIDE && height < width * 1.15;
+const wideCover = (width: number, height: number, dock: number) => {
+  const room = height - dock, tallest = width * STAGE_SHARE * 1.35;
+  return Math.round(Math.max(160, room <= tallest ? room : Math.min(tallest, room - 58)));
+};
+
 export const HomeHero = ({ mobile }: Tree) => {
   const enquire = useAsk();
   const brainHash = '#' + operate.id;
@@ -95,7 +111,8 @@ export const HomeHero = ({ mobile }: Tree) => {
       document.removeEventListener('click', followLink);
     };
   }, [brainHash]);
-  const screen = useMobileViewportHeight();
+  const { width: across, height: screen } = useMobileViewport();
+  const wide = mobile && isWide(across, screen);
   // The words under the phone's photograph, measured: down to the foot of the tabs, the gap, the logos and the padding under them.
   const copy = useRef<HTMLDivElement>(null);
   const [copySize, setCopySize] = useState<HeroCopy>({ toTabs: 470, gap: 18, strip: 58, foot: 26, width: 400, dock: 56 });
@@ -119,15 +136,15 @@ export const HomeHero = ({ mobile }: Tree) => {
     const watch = new ResizeObserver(measure);
     Array.from(box.children).forEach(block => watch.observe(block));
     return () => watch.disconnect();
-  }, [mobile, screen]);
-  const cover = coverHeight(screen, copySize);
+  }, [mobile, screen, wide]);
+  const cover = wide ? wideCover(across, screen, copySize.dock) : coverHeight(screen, copySize);
   const fill = mobile && screen > 0 ? {
-    minHeight: `min(calc(${screen}px - var(--mobile-dock-h, 56px)), 940px)`,
+    minHeight: wide ? undefined : `min(calc(${screen}px - var(--mobile-dock-h, 56px)), 940px)`,
     '--cover-height': cover + 'px',
-    '--cover-top': coverTop(cover, copySize.width) + '%',
+    '--cover-top': (wide ? 20 : coverTop(cover, copySize.width)) + '%',
   } as CSSProperties : undefined;
   return (
-    <section id="hero" className="h-hero mp-hero" data-brain-open={brainOpen || undefined} data-short={mobile && screen < 720 || undefined} data-compact={mobile && screen < 780 || undefined}>
+    <section id="hero" className="h-hero mp-hero" data-brain-open={brainOpen || undefined} data-wide={wide ? (cover < 262 ? 'low' : 'full') : undefined} data-short={mobile && !wide && screen < 720 || undefined} data-compact={mobile && !wide && screen < 780 || undefined}>
       <div className="mp-layout" style={fill}>
         {mobile && <PortraitStage mobile open={brainOpen} onChange={setBrainOpen}/>}
         <div className="copy mp-copy" ref={copy}>
@@ -218,7 +235,7 @@ const Episode = ({ it, lead, same, sameLead }: { it: ChannelItem; lead: boolean;
   return (
     <a className={`h-ep${lead ? ' lead' : ''}`} data-series={it.series} data-same={same || undefined} data-same-lead={sameLead || undefined} href={it.link} target="_blank" rel="noopener noreferrer">
       {lead && meta}
-      <h3>{it.title}</h3>
+      <h3>{typeset(it.title)}</h3>
       {!lead && meta}
     </a>
   );

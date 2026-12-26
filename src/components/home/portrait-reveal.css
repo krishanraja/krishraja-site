@@ -77,7 +77,7 @@
 .pv-cue i {display:block;width:24px;height:1px;background:#fff;transform:rotate(-20deg);transform-origin:left;}
 .pv-cue-return i {transform:rotate(20deg);}
 .pv-mobile .pv-cue {font-size:14px;gap:6px;}
-.pv-mobile .pv-cue-open {right:calc(var(--fold)*.72);bottom:13px;}
+.pv-mobile .pv-cue-open {right:calc(var(--fold)*.82);bottom:13px;}
 .pv-mobile .pv-cue-return {top:12px;}
 .pv-mobile .pv-cue i {width:13px;}
 .pv-trigger:focus-visible {outline:3px solid #9FD0EC;outline-offset:-5px;box-shadow:none;}
