@@ -12,9 +12,13 @@ import { portfolio } from './portfolio';
  * "Educate and inspire your team on what's next.", "Build your growth engine for
  * an AI era.", "Keep up to date with live business learnings.").
  *
- * The three ways in share one card anatomy on purpose: label, title, one line,
- * one button. Krish rejected the first version for carrying three or four
- * blocks of text per card and for headers that sat differently on each card.
+ * The three ways in keep one anatomy on purpose: title, one line, one button.
+ * Krish rejected the first version for carrying three or four blocks of text
+ * per card and for headers that sat differently on each card.
+ *
+ * 25 Dec 2026, the One Slash look: the speaking way in is a photograph beside
+ * its words, the other two are a wordmark over theirs. The Mindmake and channel
+ * labels came off the page with the look; the fields stay.
  */
 
 const MYMU = 'https://home.makeyourmindup.ai';
@@ -41,12 +45,11 @@ export const home: HomeContent = {
       {
         id: 'speaking',
         label: 'Speaking & immersion sessions',
-        title: "Educate and inspire your team on what's next.",
+        title: 'Educate and inspire your team on what’s next.',
         line: 'Sydney Opera House · Maven',
         cta: 'Book an immersion session',
         href: site.links.booking,
         image: '/media/home/stage.jpg',
-        tone: 'light',
       },
       {
         id: 'mindmake',
@@ -55,11 +58,8 @@ export const home: HomeContent = {
         line: portfolio.primary.description,
         cta: 'See the advisory practice',
         href: site.links.mindmake,
-        image: '/media/home/mindmake-engine.webp',
-        video: '/media/home/mindmake-engine.mp4',
         wordmark: '/media/home/mindmake-wordmark.png',
         wordmarkAlt: 'Mindmake',
-        tone: 'light',
       },
       {
         id: 'channel',
@@ -67,10 +67,9 @@ export const home: HomeContent = {
         title: 'Keep up to date with live business learnings.',
         cta: 'Subscribe',
         href: site.links.subscribe,
-        image: '/media/home/mymu-robot.webp',
-        wordmark: '/media/home/mymu-wordmark.png',
+        // The official one-line wordmark, ink for a white ground.
+        wordmark: '/media/home/mymu-oneline-ink.svg',
         wordmarkAlt: 'Make Your Mind Up',
-        tone: 'dark',
       },
     ],
   },
@@ -78,8 +77,8 @@ export const home: HomeContent = {
   channel: {
     id: 'live',
     title: 'Make Your Mind Up',
-    sub: "What's coming in AI, before it's obvious.",
-    wordmark: '/media/home/mymu-wordmark.png',
+    sub: 'What’s coming in AI, before it’s obvious.',
+    wordmark: '/media/home/mymu-oneline.svg',
     series: [
       { name: 'follow.the.money', day: 'Mon' },
       { name: 'under.the.hood', day: 'Wed' },
@@ -111,7 +110,7 @@ export const home: HomeContent = {
         video: '2ikBqjPsB7o',
       },
       {
-        title: "Claude's AI is eating the jobs of its own humans. What does that signal for the rest of us?",
+        title: 'Claude’s AI is eating the jobs of its own humans. What does that signal for the rest of us?',
         link: `${MYMU}/p/claudes-ai-is-eating-the-jobs-of`,
         date: '2026-11-02',
         series: 'follow.the.money',

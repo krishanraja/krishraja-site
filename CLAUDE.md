@@ -46,8 +46,11 @@ second is what made three rounds of mobile fixes look like nothing had shipped.
 
 ### 1. Which tree renders: input, not width
 
-`useIsMobileResolved()` returns true below 768px, **and** for any device whose primary
-pointer is coarse and cannot hover, up to 1024px.
+`useIsMobileResolved()` returns true below 768px, **and** for a handset at any width: a
+device whose primary pointer is coarse and cannot hover, on a screen whose short side is under
+600px (`screen`, not the window). A tablet is all finger too, but its screen is never that
+small, so it gets the desktop tree. Until 26 December 2026 it was any touch device up to
+1024px, and an upright iPad got the phone's page magnified twice over.
 
 Chrome for Android's "Request desktop site" lays the page out in a virtual viewport of
 about 980 CSS pixels. The viewport meta tag is ignored by design, so nothing in the
@@ -67,7 +70,8 @@ changed the column's width and left the scale alone, so the page became a 228px 
 410px screen with dead margins either side. Predicted and measured agreed to within a
 pixel, which is how the diagnosis was confirmed.
 
-The fix is `zoom` on the root element: lay out at 400px, paint at `innerWidth / 400`, and
+The fix is `zoom` on the root element: lay out at 400px (740px when the phone is on its
+side, where the hero puts the words left and the portrait right), paint at `innerWidth / 400`, and
 Chrome's fit-to-width puts it back at 1:1. `zoom` and not a transform, because a transform
 would make the fixed dock's containing block the page instead of the screen.
 
@@ -91,7 +95,7 @@ inside a document **714** layout pixels tall, and painted at 4288. That is not a
 error, it is a six-screen element, and unlike a breakpoint it produces no visual clue on
 the 390px profiles where it behaves perfectly.
 
-`useMobileViewportHeight()` is the corrected unit. It is `innerHeight` divided by the same
+`useMobileViewport()` is the corrected unit. It is `innerHeight` divided by the same
 zoom the width already uses, resampled on width changes only, so a URL bar sliding away
 mid-scroll does not reflow the page under a moving thumb. The mobile hero sizes its one
 screen from it. **Anything else that wants "one screen" wants that hook, not a CSS unit.**
@@ -109,10 +113,11 @@ in forced-desktop mode, against `dist/` with no network, and asserts on what act
 serving, **the document lays out between 320 and 460px whatever the viewport claims**,
 nothing overflows sideways, no breakpoint class is reachable from the mobile tree, every
 tap target clears 40px, no section outruns a 950px budget, the hero's trust logos are
-seated at the foot of the first screen rather than floating above dead background, the
+seated at the foot of the first screen rather than floating above dead background, the hero's
+button (and, on a screen of 640px or more, both rows of its tabs) clears the dock, the
 dock is one row of five with no sideways scroll, every rail has something to swipe to,
 the dock's "Get in touch" goes to the booking address, and no retired mobile-only string is on
-the page. `npm run mobile:check:self-test` breaks the page fifteen ways and fails unless each
+the page. `npm run mobile:check:self-test` breaks the page twenty ways and fails unless each
 break is noticed. Give `mobile:check` a URL and it checks that page instead. Every profile is
 Chromium, so nothing here speaks for Safari on a real iPhone.
 
@@ -159,7 +164,7 @@ npm run generate   # regenerate index.html meta, llms.txt, Markdown copies, proo
 npm run generate:check # fails if a generated file has drifted from the content layer
 npm run media      # transcode public/files/ masters into public/media/ (slow, run by hand)
 npm run brand      # favicons, app icons and the 1200x630 share card, from the bitmoji (run by hand)
-npm run hero:check     # the hero at eleven sizes, 320px to 1440px; after a build, starts its own preview
+npm run hero:check     # the hero at 24 sizes, 320px to 3840px, phones on their side and tablets included; after a build, starts its own preview
 npm run profiles:check # /executive-profile and /ai-keynote-speaker serve their own HTML; after a build
 ```
 
@@ -340,24 +345,36 @@ Both trees render the same order. Desktop lives in `src/pages/Index.tsx`, mobile
 Rebuilt 9 Nov 2026 from the mock Krish approved round by round. The new sections live in
 `src/components/home/` (`sections.tsx`, `shared.tsx`, `BrainBloom.tsx`, `home.css`) and
 are shared by both trees through a `mobile` prop; their copy is in `src/content/home.ts`.
+Redrawn 25 Dec 2026 in the One Slash look (Ruling, Krish, 2026-12-25: this venture takes
+the look he approved from pictures, "The rest you can upgrade"). The words did not change.
 
-1. Hero, with six routes and a portrait that reveals `BrainBloom` in place on both trees. `/operate` and `#how-i-operate` open the brain directly.
+1. Hero, with six routes and a portrait behind the one diagonal cut, which reveals `BrainBloom` in place on both trees. `/operate` and `#how-i-operate` open the brain directly.
 2. Your choice of engagement: the three ways in (`#build`)
-3. The thinking (`SlideDeck.tsx`, shared by both trees)
+3. The thinking (`SlideDeck.tsx`, shared by both trees): four lines from `deck.lines`, each opening the reader that holds all 30 slides
 4. Make Your Mind Up, the live channel (`#live`, fed by `api/live.js`)
-5. In public (`#selected-work`, one designed thumbnail per appearance)
-6. See me in action: the sessions and the attendee logos (`#lightning-lessons`)
+5. In public (`#selected-work`, one photograph beside a ruled list; ten rows on a desktop, four on a phone, then the button that opens the rest)
+6. See me in action: the sessions (`#lightning-lessons`), then the attendee logos as a still wall in a band of their own (`#attendees`)
 7. The receipts (`#proof-points`, `ProofPoints.tsx` / `MobileReceipts.tsx`)
 8. Contact (`Contact.tsx` / `MobileContact.tsx`)
 
 The operating system recordings and the portfolio shelf came off on 9 Nov 2026 (Krish).
 
 **The homepage's own system, in `home.css`. Break one and Krish will see it before any test does:**
-one typeface (Onest); one button anatomy (label then a round badge, fixed height, never
-wraps); a small set of choices always shows every option; anything that swaps content
-reserves the space of its longest option, so clicking never moves the page; hovers
-change transform, opacity, colour or shadow only. Nothing under `.home--m` may sit in a
-media query.
+two typefaces, Piazzolla 800 for headlines and figures and Sofia Sans for everything else,
+both served from `src/assets/fonts/` with their licences, never an italic; sky, ink and
+white, where sky is a ground or a mark on ink and never text, a border or a focus ring on
+white; one cut, the 10.3 degree diagonal down the portrait, and everything else square
+with no radius, shadow, gradient, card or pill; one button (a square ink label, white on
+an ink ground, fixed height, never wraps) and an underlined text link as its quiet form;
+a small set of choices always shows every option; anything that swaps content reserves
+the space of its longest option, so clicking never moves the page; hovers change colour
+or opacity only. No capital labels above a heading. Nothing under `.home--m` may sit in a
+media query; where the phone layout needs a width rule it is a container query. The cut
+belongs to this site alone: do not copy it into shared code or another repository.
+
+On a phone the ways in, the channel and the receipts are swiped sideways, where the
+approved picture stacks them, because stacked each passes the 950px a section may take.
+Whether to stack them and lift the limit is Krish's call (`docs/QUALITY_MANUAL.md`, "Open").
 
 "Work with me" was section 9 until 12 August 2026. It was a whole section explaining one
 card whose button linked to themindmaker.ai, which is what Contact does in a single row,
@@ -415,7 +432,8 @@ deck shows 30 (Krish, 2026-11-13).
 
 `npm run media` renders the shippable versions into `public/media/`, which is committed:
 slides to two WebP widths, attendee logos into a common box, appearance captures to 800px
-WebP. The whole of `public/media/` is about 4MB.
+WebP, and the one photograph In public shows large (`appearances.featureMedia`) at its
+master's own size. The whole of `public/media/` is about 4MB.
 
 It is deliberately **not** part of `npm run build`. Run it by hand after adding a master.
 `npm run media -- --check` fails if a referenced derivative is missing, and the test suite
@@ -437,9 +455,11 @@ and the JSON-LD as an `EducationEvent`. Until both a link and a title are filled
 nothing, and the page hides it once its start time passes. Clear it after the session. The
 3 December 2026 slot was never filled; `NOW.md` holds the way out.
 
-The designed In public thumbnails (`public/media/thumbs/`, the `thumb` field) are rendered
-separately from `public/files/thumbs/render.html` by `scripts/render-thumbs.cjs`; its header
-says how.
+The designed In public thumbnails (`public/media/thumbs/`, the `thumb` field, and their
+generator `scripts/render-thumbs.cjs` with `public/files/thumbs/render.html`) left the page
+on 25 Dec 2026 and were deleted the same day: the section shows one photograph,
+`appearances.featureId`, beside a ruled list. The photographs they were cut from stay in
+`public/files/thumbs/` as masters. Git history has the rest.
 
 The operating system recordings (`os.ts`, `public/files/os screenshots/`, the video step
 of the media script and its poster fingerprints) were deleted on 13 November 2026, four
@@ -545,8 +565,9 @@ These are not oversights. Each was removed on purpose and must not come back.
 - **The trust-strip marquee on mobile.** An infinite scroll needs more content than the
   viewport. Four logos fit across a phone with room to spare, so the animation was
   duplicating them and sliding them past a reader who could already see all four.
-  The attendee strip under the Lightning Lessons holds twenty-eight and does rotate,
-  which is the same rule pointing the other way.
+  The attendee logos under the sessions hold twenty-eight and rotated until 25 Dec 2026,
+  which was the same rule pointing the other way; they are a still wall of all
+  twenty-eight now, so nothing there moves either.
 - **"Mindmaker", "Mindmaker Live", "Mindmaker OS", "Plinth".** Retired 12 Aug 2026 and on
   the banned list. The test checks prose rather than raw substrings, so an old
   `themindmaker.ai` URL in a comment or a historical note does not trip it.

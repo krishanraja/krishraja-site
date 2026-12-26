@@ -11,19 +11,20 @@ interface MobileSectionProps {
   title: string;
   intro?: string;
   children: ReactNode;
-  tone?: 'default' | 'muted';
+  tone?: 'default' | 'mist' | 'ink' | 'sky';
 }
 
+const tones = { default: '', mist: ' h-mist', ink: ' h-ink h-dark', sky: ' h-sky' };
+
 const MobileSection = ({ id, title, intro, children, tone = 'default' }: MobileSectionProps) => (
-  <section
-    id={id}
-    className={`mobile-section ${tone === 'muted' ? 'bg-muted/30' : ''}`}
-  >
-    <header className="mb-5">
-      <BlockTitle className="h-h2 text-foreground" text={title} />
-      {intro && <p className="mobile-body text-muted-foreground mt-2">{intro}</p>}
-    </header>
-    {children}
+  <section id={id} className={`h-sec${tones[tone]}`}>
+    <div className="shell">
+      <header className="h-sec-head">
+        <BlockTitle className="h-h2" text={title} />
+        {intro && <p>{intro}</p>}
+      </header>
+      {children}
+    </div>
   </section>
 );
 

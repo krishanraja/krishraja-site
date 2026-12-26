@@ -19,21 +19,21 @@ Krish Raja is an AI-native commercial strategy leader and the founder of Mindmak
 
 - **Mindmake OS**: a 14-agent, 45-workflow autonomous operating system in production, with stack components licensed to three businesses. It runs the business and is the lab the advisory work comes out of. Mindmake branches three ways: Advisory, CTRL as the product, and Content as the editorial channel.
 - **Mindmake** (Founder): a capped advisory practice. A small number of engagements a year, from taking one decision apart to rebuilding how a business decides. Sold at mindmake.co.
-- **CTRL** (https://ctrl.mindmake.co): a portable, private memory system that keeps an operator's judgement usable across the tools they work in.
+- **CTRL** (https://ctrl.mindmake.co): a portable, private memory system that keeps an operator’s judgement usable across the tools they work in.
 
 ## Commercial track record
 
-- **Nine Entertainment**, Head of Data & Automation: grew data and automation revenue from $9M to $61M in three years. Launched 70+ commercial products, including APAC's first authenticated CTV product. Built a $55M automated marketplace from scratch. Ran a $55M P&L at 22% EBITDA.
+- **Nine Entertainment**, Head of Data & Automation: grew data and automation revenue from $9M to $61M in three years. Launched 70+ commercial products, including APAC’s first authenticated CTV product. Built a $55M automated marketplace from scratch. Ran a $55M P&L at 22% EBITDA.
 - **Captify**, Managing Director APAC: built APAC from $0 to $12M ARR in three years at 22% EBITDA, as first hire scaling to an 18-person team.
 - **Nexxen (SingTel)**, Head of Platform & Product Strategy APAC: scaled platform revenue from $4M to $38M across twelve markets through two technology M&As.
 - **Microsoft UK**: built and deployed automated media campaigns in 2010, years before programmatic had a name.
 
 ## Writing and audio
 
-- **Make Your Mind Up** (https://makeyourmindup.ai): the Mindmake editorial channel. What's coming in AI, before it's obvious. follow.the.money (Mon), under.the.hood (Wed), mind.the.gap (Fri).
+- **Make Your Mind Up** (https://makeyourmindup.ai): the Mindmake editorial channel. What’s coming in AI, before it’s obvious. follow.the.money (Mon), under.the.hood (Wed), mind.the.gap (Fri).
 - **Signal & Noise** (Executive Host): a podcast with media operators on how AI is reshaping the industry. A secondary endeavour: the work originates in Mindmake and the channel amplifies it, plus guest hosting.
 - **Teaches on Maven**
-  - [Build Your AI's Permanent Identity](https://maven.com/p/8fba42/build-your-ai-s-permanent-identity): Give your AI a durable identity so it stays consistent across tools, sessions, and teams.
+  - [Build Your AI’s Permanent Identity](https://maven.com/p/8fba42/build-your-ai-s-permanent-identity): Give your AI a durable identity so it stays consistent across tools, sessions, and teams.
   - [Build an Autonomous Business with AI](https://maven.com/p/99a529/build-an-autonomous-business-with-ai): Design and run an autonomous business where AI handles the heavy lifting.
   - [Vibe Coding: How Your Competitors Are Pulling Ahead](https://maven.com/p/b118d0/vibe-coding-how-your-competitors-are-pulling-ahead): See how AI-native teams are shipping faster, and the unfair advantage you can build with vibe coding.
   - [Create Your Business Agentic Org Chart](https://maven.com/p/48674a/create-your-business-agentic-org-chart): Map out the agents, roles, and handoffs that run your business alongside your team.
@@ -43,7 +43,7 @@ Krish Raja is an AI-native commercial strategy leader and the founder of Mindmak
 
 Keynote speaker and podcast guest on AI, media and commercial strategy. Newest first:
 
-- [Awakening America's secret retail media giant in an AI world](https://www.youtube.com/watch?v=o2X4g-bmRWI), Signal & Noise, with Austin Leonard, 2026
+- [Awakening America’s secret retail media giant in an AI world](https://www.youtube.com/watch?v=o2X4g-bmRWI), Signal & Noise, with Austin Leonard, 2026
 - [Developing a hacker mentality with Alanna Laforet](https://www.signalandnoise.ai/post/alanna-laforet-developing-a-hacker-mentality-to-take-control-of-your-career-journey), Signal & Noise, 2026
 - [Cannes Lions 2026, day four](https://www.youtube.com/watch?v=6ebe_DRwjsc), Signal & Noise, 2026
 - [Cannes Lions 2026, day three](https://www.youtube.com/watch?v=SrqZdwyV2PA), Signal & Noise, 2026

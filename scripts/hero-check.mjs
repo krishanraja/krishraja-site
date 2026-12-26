@@ -39,56 +39,334 @@ async function checkLead(page, label) {
       line: parseFloat(getComputedStyle(line).fontSize),
       fits: element.scrollWidth <= element.clientWidth + 1,
       routeIsGrouped: element.closest('.mp-decision')?.querySelector('.mr-route') !== null,
-      bridgeWidth: element.closest('.mp-decision')?.querySelector('.mp-bridge')?.getBoundingClientRect().width ?? 0,
     };
   });
   assert(hierarchy.h1 >= hierarchy.line * 1.45, label + ' lost the type hierarchy under the H1');
   assert(hierarchy.fits, label + ' pushed the line under the H1 sideways');
   assert(hierarchy.routeIsGrouped, label + ' separated the line under the H1 from the route selector');
-  assert(hierarchy.bridgeWidth >= 40, label + ' lost the copper bridge into the selector');
-}
-
-async function checkChannelArtwork(page, label) {
-  const photo = page.locator('#build [data-id="channel"] .head .bg');
-  await photo.scrollIntoViewIfNeeded();
-  const faceInFrame = await photo.evaluate(async image => {
-    await image.decode();
-    const { width, height } = image.getBoundingClientRect();
-    const style = getComputedStyle(image);
-    const scale = style.objectFit === 'contain' ? Math.min : Math.max;
-    const paintedWidth = image.naturalWidth * scale(width / image.naturalWidth, height / image.naturalHeight);
-    const left = (width - paintedWidth) * parseFloat(style.objectPosition) / 100;
-    // The entire head spans 74.7% to 87.1% of the original panoramic photograph.
-    return left + paintedWidth * .747 >= 0 && left + paintedWidth * .871 <= width;
-  });
-  assert(faceInFrame, label + ' cropped the robot’s head out of the Make Your Mind Up card');
 }
 
 /**
- * The five badges once their rows have stopped moving. In desktop-site mode the root zoom
- * lands a frame before the badges take their final width, so one early reading can show
- * three rows on a page that settles on two.
+ * A wide desktop. From 1264px up the six tabs sit on one row, as in the approved picture, and the
+ * panel is never taller than its 900px limit. Added 25 Dec 2026 with the 2560px size: past about
+ * 2400px the words' column had narrowed until the tabs wrapped and the panel grew, and nothing here
+ * looked wider than 1440.
  */
-async function settledChips(fit) {
-  const read = () => fit.locator('li').evaluateAll(items => items.map(item => {
-    const box = item.getBoundingClientRect();
-    const range = document.createRange();
-    range.selectNodeContents(item);
-    const text = range.getBoundingClientRect();
-    return {
-      label: item.textContent,
-      row: Math.round(box.top),
-      fits: range.getClientRects().length === 1 && text.left > box.left && text.right < box.right,
-    };
+async function checkWide(page, label) {
+  const wide = await page.locator('#hero').evaluate(hero => ({
+    rows: new Set([...hero.querySelectorAll('.mr-index')].map(tab => Math.round(tab.getBoundingClientRect().top))).size,
+    height: hero.offsetHeight,
+    logos: hero.querySelector('[data-trust-strip]').getBoundingClientRect().bottom,
+    screen: innerHeight,
   }));
-  let chips = await read();
+  assert.equal(wide.rows, 1, label + ' breaks the six tabs on to ' + wide.rows + ' rows');
+  assert(wide.height <= 900, label + ' grows the first screen to ' + wide.height + 'px, past its 900px limit');
+  // On a 1280 by 720 laptop the logos were cut by the fold and "Modules" sat alone on a second row.
+  assert(wide.logos <= wide.screen, label + ' cuts the logos off at the foot of the first screen, ' + Math.round(wide.logos - wide.screen) + 'px past it');
+  assert.equal((await renderedLines(page.locator('#hero h1'))).length, 3, label + ' no longer sets the headline on three lines');
+}
+
+/**
+ * The first screen, before anyone scrolls: the headline, his whole face and the button are on it,
+ * above the dock where there is one. Added 26 Dec 2026. A phone held sideways opened on half a face
+ * with no headline, because the photograph's height was worked out for a tall screen and an 844px
+ * window was magnified twice over; an upright iPad was served that same magnified phone page, with
+ * the dock over the button. Every size here passed at the time, because none was wider than tall on
+ * a finger and none was a tablet. So the tree is held as well: a tablet gets the desktop's page, and
+ * a handset gets the phone's however wide its window claims to be.
+ */
+async function checkFirstScreen(page, label, phoneTree) {
+  const seen = await page.evaluate(() => {
+    scrollTo(0, 0);
+    const dock = document.querySelector('.h-dock');
+    const box = selector => { const { top, bottom, left, right } = document.querySelector(selector).getBoundingClientRect(); return { top, bottom, left, right }; };
+    const image = document.querySelector('#how-i-operate img.mp-portrait'), frame = image.getBoundingClientRect();
+    // object-position gives the crop's top as a share of the height that is cut; hair starts .066 down the file, the chin ends at .58.
+    const painted = Math.max(frame.width, frame.height), cut = (frame.height - painted) * parseFloat(getComputedStyle(image).objectPosition.split(' ')[1]) / 100;
+    return {
+      phoneTree: !!dock, fold: dock ? dock.getBoundingClientRect().top : innerHeight, width: innerWidth,
+      headline: box('#hero h1'), button: box('#hero .mr-mainlink'), cue: box('.pv-cue-open'),
+      face: { hair: frame.top + cut + painted * .066, chin: frame.top + cut + painted * .58 },
+      sideways: !!dock && innerWidth > innerHeight,
+    };
+  });
+  assert.equal(seen.phoneTree, phoneTree, label + ' was served the ' + (seen.phoneTree ? 'phone' : 'desktop') + ' page');
+  for (const [name, part] of [['headline', seen.headline], ['button', seen.button]])
+    assert(part.top >= 0 && part.bottom <= seen.fold && part.left >= 0 && part.right <= seen.width,
+      label + ' does not hold the whole ' + name + ' on the first screen: it ends ' + Math.round(part.bottom - seen.fold) + 'px from the fold');
+  assert(seen.face.chin <= seen.fold && (seen.face.hair >= 0 || label.startsWith('320')), label + ' does not hold his whole face on the first screen');
+  if (seen.sideways) assert(seen.cue.bottom <= seen.fold, label + ' hides "Open my brain" under the dock');
+}
+
+/**
+ * The one cut. Until 25 Dec 2026 this place checked a copper bridge between the line under the H1
+ * and the routes; the look Krish approved that day has no bridge, and its one mark is a diagonal
+ * down the portrait's left edge, 10.3 degrees off vertical. So that is what is held here: the angle,
+ * read from the clip the browser computed against the height it laid out; a full rectangle while the
+ * brain is open, because the way back sits in the corner the cut removes; and the words of the hero
+ * clear of the portrait's whole rectangle in both states.
+ */
+async function checkSlash(page, label, open) {
+  const cut = await page.locator('#how-i-operate').evaluate(stage => {
+    const box = stage.matches('[data-slash]') ? stage : stage.querySelector('[data-slash]');
+    if (!box) return null;
+    const clip = getComputedStyle(box).clipPath;
+    const points = [...clip.matchAll(/(-?[\d.]+)(px|%)\s+(-?[\d.]+)(px|%)/g)].map(point => point[1] + point[2] + ' ' + point[3] + point[4]);
+    // Layout pixels, the unit the clip is written in: a phone in desktop-site mode paints both larger.
+    const frame = box.getBoundingClientRect();
+    const words = [...document.querySelectorAll('#hero h1, #hero .mp-sub, #hero .mr-route, #hero [data-trust-strip]')];
+    return {
+      clip, points, height: box.offsetHeight,
+      overlapping: words.filter(element => {
+        const rect = element.getBoundingClientRect();
+        return rect.right > frame.left + 1 && rect.left < frame.right - 1 && rect.bottom > frame.top + 1 && rect.top < frame.bottom - 1;
+      }).map(element => element.className || element.tagName),
+    };
+  });
+  assert(cut, label + ' has no cut on the portrait');
+  assert.equal(cut.points.length, 4, label + ' cut is not one four-cornered shape: ' + cut.clip);
+  assert.deepEqual(cut.points.slice(1), ['100% 0px', '100% 100%', '0px 100%'], label + ' cut more than the one corner: ' + cut.clip);
+  const inset = parseFloat(cut.points[0]);
+  assert(/^-?[\d.]+px 0px$/.test(cut.points[0]), label + ' cut does not start on the top edge: ' + cut.clip);
+  if (open) assert.equal(inset, 0, label + ' kept the cut while the brain is open, which hides the way back');
+  else {
+    const angle = Math.atan(inset / cut.height) * 180 / Math.PI;
+    assert(Math.abs(angle - 10.3) <= .3, label + ' cut is ' + angle.toFixed(2) + ' degrees, not 10.3');
+  }
+  assert.deepEqual(cut.overlapping, [], label + ' put hero words over the portrait');
+}
+
+/**
+ * The face, and the two wordmarks. Until 25 Dec 2026 this place checked that the robot's head was in
+ * frame on the Make Your Mind Up card; that photograph left the page with the look, and the wordmarks
+ * took its place. What the cut could now take is Krish's own face, so that is held: forehead to chin
+ * and ear to ear stay inside the portrait's box and clear of the diagonal, at every size.
+ */
+async function checkPortraitAndWordmarks(page, label) {
+  const face = await page.locator('#how-i-operate').evaluate(async stage => {
+    const image = stage.querySelector('img.mp-portrait');
+    await image.decode();
+    const box = stage.matches('[data-slash]') ? stage : stage.querySelector('[data-slash]');
+    const width = image.offsetWidth, height = image.offsetHeight;
+    const style = getComputedStyle(image);
+    const [px, py] = style.objectPosition.split(' ').map(value => parseFloat(value) / 100);
+    const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+    const paintedWidth = image.naturalWidth * scale, paintedHeight = image.naturalHeight * scale;
+    const left = (width - paintedWidth) * px, top = (height - paintedHeight) * py;
+    // The hairline to the chin and one ear to the other, as fractions of the 1024px square master.
+    const x0 = left + paintedWidth * .31, x1 = left + paintedWidth * .67, y0 = top + paintedHeight * .12, y1 = top + paintedHeight * .58;
+    const slash = parseFloat(getComputedStyle(box).clipPath.match(/polygon\((-?[\d.]+)px/)?.[1] ?? 'NaN');
+    // The diagonal runs from (slash, 0) to (0, height): at the face's top edge it has come in this far.
+    const edgeAtTop = slash * (1 - Math.max(0, y0) / box.offsetHeight);
+    return { fit: style.objectFit, inFrame: x0 >= 0 && x1 <= width && y0 >= 0 && y1 <= height, hairInFrame: top + paintedHeight * .066 >= 0, clearOfCut: x0 >= edgeAtTop, x0, y0, edgeAtTop };
+  });
+  assert.equal(face.fit, 'cover', label + ' portrait no longer fills its frame');
+  assert(face.inFrame, label + ' cropped the face out of the portrait');
+  // Only an iPhone SE is too short for his hair and his chin both; everywhere else the top of his head stays on.
+  if (!label.startsWith('320px')) assert(face.hairInFrame, label + ' sliced the top of his head off');
+  assert(face.clearOfCut, label + ' ran the cut through the face');
+  for (const selector of ['#build [data-id="mindmake"] .mk img', '#build [data-id="channel"] .mk img', '#live .mast img']) {
+    const mark = page.locator(selector);
+    await mark.scrollIntoViewIfNeeded();
+    const drawn = await mark.evaluate(async image => { await image.decode(); return image.naturalWidth > 0 && image.offsetWidth > 40 && image.offsetHeight >= 20; });
+    assert(drawn, label + ' did not draw the wordmark at ' + selector);
+  }
+}
+
+/**
+ * The five traits read as one sentence. They were five badges on two rows until 25 Dec 2026; the
+ * look has no badges, so the two-row rule went with them. What stays true is held instead: the
+ * label and the five traits are read in order, none of them is clipped, and nothing runs out of
+ * the box or past the screen. In desktop-site mode the root zoom lands a frame before the text
+ * takes its final width, so the reading is taken once it has stopped moving.
+ */
+async function settledFit(fit) {
+  const read = () => fit.evaluate(box => {
+    const frame = box.getBoundingClientRect();
+    return {
+      overflows: box.scrollWidth > box.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1,
+      pageOverflows: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+      outside: [...box.querySelectorAll('span, li, p')].filter(element =>
+        [...element.getClientRects()].some(rect => rect.width && (rect.left < frame.left - 1 || rect.right > frame.right + 1 || rect.bottom > frame.bottom + 1)),
+      ).map(element => element.textContent),
+    };
+  });
+  let state = await read();
   for (let tries = 0; tries < 20; tries += 1) {
     await fit.page().waitForTimeout(100);
     const next = await read();
-    if (JSON.stringify(next) === JSON.stringify(chips)) break;
-    chips = next;
+    if (JSON.stringify(next) === JSON.stringify(state)) break;
+    state = next;
   }
-  return chips;
+  return state;
+}
+
+// heroRoutes in src/content/hero-routes.ts, in order. This script runs under plain Node,
+// which cannot import the TypeScript content layer.
+const routes = [
+  ['media', 'Subscribe to Make Your Mind Up'],
+  ['immersion', 'See an AI Immersion Session'],
+  ['sprint', 'Explore the AI Brain Sprint'],
+  ['ongoing', 'Discuss a longer-term engagement'],
+  ['audit', 'Take the AI Judgement Audit'],
+  ['modules', 'Choose an AI Brain module'],
+];
+
+/**
+ * Each route shows its own title on the one button, and the button never changes size. Until
+ * 25 Dec 2026 this place checked the small pictures beside each route; the look has none. All six
+ * titles sit in one cell, so the size is the longest one's whichever is showing.
+ */
+async function checkRoutes(page, label) {
+  const sizes = [];
+  for (const [id, title] of routes) {
+    await page.locator(`#hero .mr-index[data-route="${id}"]`).focus();
+    const button = page.locator('#hero .mr-mainlink');
+    assert.equal(await button.getAttribute('data-route'), id, label);
+    assert.deepEqual(await button.locator('.mr-title[data-on]').allTextContents(), [title], label + ' shows the wrong title for ' + id);
+    const shown = await button.evaluate(element => ({
+      width: element.offsetWidth, height: element.offsetHeight,
+      visible: [...element.querySelectorAll('.mr-title')].filter(item => getComputedStyle(item).visibility === 'visible').length,
+      // Read in the same instant as the choice, with no frame in between: the title that can be seen is the chosen one.
+      currentIsVisible: getComputedStyle(element.querySelector('.mr-title[data-on]')).visibility === 'visible',
+      clipped: element.scrollWidth > element.clientWidth + 1 || element.scrollHeight > element.clientHeight + 1,
+    }));
+    assert.equal(shown.visible, 1, label + ' does not show exactly one route title: ' + shown.visible);
+    assert(shown.currentIsVisible, label + ' is still showing another route\'s title after ' + id + ' was chosen');
+    assert(!shown.clipped, label + ' clips the title of ' + id);
+    sizes.push(shown.width + 'x' + shown.height);
+  }
+  assert.equal(new Set(sizes).size, 1, label + ' changes the button size between routes: ' + sizes.join(', '));
+}
+
+/** The homepage with nothing outside the build reached, and /api/live answered as given. */
+async function openHome(width, height, mobile, live = { available:false }) {
+  const context = await browser.newContext({ viewport:{width,height}, hasTouch:mobile, isMobile:mobile, reducedMotion:'reduce' });
+  await context.addInitScript(() => sessionStorage.setItem('kr-loaded', '1'));
+  await context.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin) return route.fulfill({ status:204 });
+    if (url.pathname === '/api/live') return route.fulfill({ json:live });
+    if (url.pathname.startsWith('/api/')) return route.fulfill({ json:{ available:false } });
+    return route.continue();
+  });
+  const page = await context.newPage();
+  await page.goto(origin);
+  await page.locator('#hero .mr-mainlink').waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  return { context, page };
+}
+
+/**
+ * The live channel's colour tiles. A tile takes its series' colour and the feed decides the order,
+ * so two tiles of one colour can land side by side or one above the other, and with no gap between
+ * tiles they would read as one block. Added 25 Dec 2026, later the same day as the look: the rule between two stacked tiles was
+ * there, but none between the lead tile and a tile beside it, and the real feed (three shows in
+ * turn, so the first and fourth pieces are often the same show) drew an L of one colour. Held here
+ * by shape, whatever the layout: wherever two tiles of one colour touch, the right-hand or lower
+ * one carries an ink rule of 2px on that side.
+ */
+async function checkLiveTiles(width, height, mobile, series, touching) {
+  const label = width + 'px live tiles ' + series.map(name => name ?? 'none').join(', ');
+  const feed = series.map((name, index) => ({ title:'Piece ' + (index + 1), link:'https://makeyourmindup.ai/p/' + index, date:'2026-12-0' + (index + 1), series:name }));
+  const { context, page } = await openHome(width, height, mobile, feed);
+  try {
+    await page.waitForFunction(() => document.querySelector('#live .h-ep h3')?.textContent === 'Piece 1');
+    // Under reduced motion every property has a 0.01ms transition, so for a frame a tile the feed
+    // changed still shows its last colour. Read the tiles once they have stopped.
+    await page.evaluate(async () => {
+      const frame = () => new Promise(requestAnimationFrame);
+      await frame(); await frame();
+      while (document.querySelector('#live').getAnimations({ subtree:true }).length) await frame();
+    });
+    const tiles = await page.locator('#live .h-feed .h-ep').evaluateAll(elements => elements.map(element => {
+      const box = element.getBoundingClientRect(), style = getComputedStyle(element);
+      const rules = style.boxShadow === 'none' ? [] : style.boxShadow.split(/,(?![^(]*\))/).map(shadow => {
+        const [x, y] = shadow.replace(/rgba?\([^)]*\)/, '').match(/-?[\d.]+px/g).map(parseFloat);
+        return { inset:/inset/.test(shadow), ink:/rgb\(16, 21, 28\)/.test(shadow), x, y };
+      });
+      return { left:box.left, right:box.right, top:box.top, bottom:box.bottom, colour:style.backgroundColor,
+        ruleLeft:rules.some(rule => rule.inset && rule.ink && rule.x >= 2), ruleTop:rules.some(rule => rule.inset && rule.ink && rule.y >= 2) };
+    }));
+    assert.equal(tiles.length, 4, label);
+    let met = 0;
+    for (const [index, tile] of tiles.entries()) for (const other of tiles.slice(index + 1)) {
+      if (tile.colour !== other.colour) continue;
+      const sideBySide = Math.abs(tile.right - other.left) < 1 && Math.min(tile.bottom, other.bottom) - Math.max(tile.top, other.top) > 1;
+      const stacked = Math.abs(tile.bottom - other.top) < 1 && Math.min(tile.right, other.right) - Math.max(tile.left, other.left) > 1;
+      if (sideBySide) { met += 1; assert(other.ruleLeft, label + ': two tiles of one colour touch side by side with no rule between them'); }
+      if (stacked) { met += 1; assert(other.ruleTop, label + ': two tiles of one colour touch one above the other with no rule between them'); }
+    }
+    // So that this cannot pass by measuring nothing: the layout must put as many same-colour tiles together as expected.
+    assert.equal(met, touching, label + ': expected ' + touching + ' touching pairs of one colour, found ' + met);
+  } finally {
+    await context.close();
+  }
+}
+
+/**
+ * The slide reader can be turned from the screen. The section shows four lines where it showed
+ * thirty cards, so the reader is the only way to the other slides, and as first built on 25 Dec 2026 it showed
+ * "1 / 30" and a close button: the arrow keys and a swipe moved it, and nothing on screen said so.
+ * Held here: two arrows a thumb can hit, each moving one slide and wrapping at the ends, the arrow
+ * keys still working, Tab staying inside the reader, and Escape handing focus back to the row that opened it.
+ */
+async function checkReader(width, height, mobile) {
+  const label = width + 'px slide reader';
+  const { context, page } = await openHome(width, height, mobile);
+  try {
+    const row = page.locator('#the-thinking .h-say').first();
+    await row.click();
+    const reader = page.locator('.h-reader');
+    const previous = reader.getByRole('button', { name:'Previous slide' }), next = reader.getByRole('button', { name:'Next slide' });
+    const place = async () => (await reader.locator('.n').innerText()).split(' / ').map(Number);
+    const [start, total] = await place();
+    assert(total >= 4 && start >= 1 && start <= total, label + ' shows no count of slides');
+    for (const button of [previous, next, reader.getByRole('button', { name:'Close' })]) {
+      const size = await button.evaluate(element => {
+        const box = element.getBoundingClientRect();
+        const top = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+        return { width:element.offsetWidth, height:element.offsetHeight, reachable:element.contains(top), inView:box.left >= 0 && box.right <= innerWidth + 1 };
+      });
+      assert(size.width >= 44 && size.height >= 44, label + ' has a control smaller than 44px: ' + size.width + 'x' + size.height);
+      assert(size.reachable && size.inView, label + ' has a control that is covered or off the screen');
+    }
+    // A phone on its side: bars above and below left the slide 220px of a 390px screen.
+    if (mobile && width > height) {
+      await reader.locator('img').evaluate(image => image.decode());
+      const slide = await reader.locator('img').evaluate(image => {
+        const box = image.getBoundingClientRect(), hit = other => { const b = other.getBoundingClientRect(); return b.left < box.right - 1 && b.right > box.left + 1 && b.top < box.bottom - 1 && b.bottom > box.top + 1; };
+        return { share: box.height / innerHeight, covered: [...document.querySelectorAll('.h-reader button, .h-reader a, .h-reader .t')].filter(hit).length };
+      });
+      assert(slide.share >= .8, label + ' gives the slide only ' + Math.round(slide.share * 100) + '% of the height');
+      assert.equal(slide.covered, 0, label + ' lays a control over the slide');
+    }
+    const turn = (from, by) => (from - 1 + by + total) % total + 1;
+    await next.click();
+    assert.equal((await place())[0], turn(start, 1), label + ': the next arrow did not move one slide on');
+    await previous.click();
+    await previous.click();
+    assert.equal((await place())[0], turn(start, -1), label + ': the previous arrow did not move one slide back');
+    // From the first slide, back goes to the last, and on from the last returns to the first.
+    for (let at = turn(start, -1); at !== 1; at = turn(at, -1)) await previous.click();
+    await previous.click();
+    assert.equal((await place())[0], total, label + ': back from the first slide did not reach the last');
+    await next.click();
+    assert.equal((await place())[0], 1, label + ': on from the last slide did not return to the first');
+    await page.keyboard.press('ArrowRight');
+    assert.equal((await place())[0], 2, label + ': the right arrow key no longer turns the slide');
+    // The page is still under the reader, so Tab has to go round its controls, both ways, and never out of it.
+    for (const key of ['Tab', 'Tab', 'Tab', 'Tab', 'Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab']) {
+      await page.keyboard.press(key);
+      assert(await reader.evaluate(element => element.contains(document.activeElement)), label + ' lets ' + key + ' walk out on to the page behind it');
+    }
+    await page.keyboard.press('Escape');
+    await reader.waitFor({ state:'detached' });
+    await page.waitForFunction(() => document.activeElement?.classList.contains('h-say'));
+    assert(await row.evaluate(element => element === document.activeElement), label + ' did not hand focus back to the row that opened it');
+  } finally {
+    await context.close();
+  }
 }
 
 // Sample the actual animated mask halfway through each turn. Checking the end states
@@ -110,9 +388,27 @@ const sampleFold = stage => stage.evaluate(async element => {
 
 try {
   browser = await launch();
-  for (const [width, height, mobile] of [[320,568,true],[360,640,true],[375,667,true],[390,844,true],
-    [412,915,true],[430,932,true],[540,800,true],[767,1024,true],[980,1750,true],[1024,768,false],[1440,880,false]]) {
-    const context = await browser.newContext({ viewport:{width,height}, hasTouch:mobile, isMobile:mobile, reducedMotion:'reduce' });
+  // mind.the.gap, under.the.hood, follow.the.money, mind.the.gap is the order the feed served on 25 Dec 2026.
+  const gap = 'mind.the.gap', hood = 'under.the.hood', money = 'follow.the.money';
+  for (const [series, desktop] of [[[gap, hood, money, gap], 1], [[money, money, money, money], 5], [[hood, gap, gap, hood], 2], [[undefined, hood, 'a.new.series', undefined], 3]]) {
+    await checkLiveTiles(1440, 880, false, series, desktop);
+    await checkLiveTiles(1024, 768, false, series, desktop);
+    // On a phone each piece is its own slide with a gap before the next, so none touch.
+    await checkLiveTiles(390, 844, true, series, 0);
+  }
+  console.log('live tiles passed');
+  for (const [width, height, mobile] of [[320,568,true],[390,844,true],[844,390,true],[667,375,true],[980,1750,true],[1440,880,false]]) await checkReader(width, height, mobile);
+  console.log('slide reader passed');
+  // `mobile` is the page expected. `device` is what differs from it: a tablet is a finger on the desktop's
+  // page, and a handset asking for the desktop site keeps its own screen while its window claims 980.
+  const tablet = { touch:true }, handset = { screen:{ width:412, height:735 } }, zoomedLaptop = { touch:false };
+  for (const [width, height, mobile, device = {}] of [[320,568,true],[360,640,true],[375,667,true],[390,844,true],
+    [412,915,true],[430,932,true],[540,800,true],[767,1024,true],[980,1750,true],[980,1750,true,handset],
+    [667,375,true],[740,360,true],[844,390,true],[844,342,true,{ screen:{ width:844, height:390 } }],[720,450,true,zoomedLaptop],
+    [768,1024,false,tablet],[820,1180,false,tablet],[1024,1366,false,tablet],[1180,820,false,tablet],
+    [1024,768,false],[1280,720,false],[1440,880,false],[2560,1440,false],[3840,1600,false]]) {
+    const touch = device.touch ?? mobile;
+    const context = await browser.newContext({ viewport:{width,height}, screen:device.screen ?? {width,height}, hasTouch:touch, isMobile:touch, reducedMotion:'reduce' });
     await context.addInitScript(() => sessionStorage.setItem('kr-loaded', '1'));
     let holdContactRequest;
     const contactRequested = new Promise(resolve => { holdContactRequest = resolve; });
@@ -131,6 +427,9 @@ try {
       await open.waitFor();
       await page.evaluate(() => document.fonts.ready);
       await checkLead(page, width + (mobile ? 'px portrait' : 'px desktop'));
+      await checkFirstScreen(page, width + 'x' + height, mobile);
+      await checkSlash(page, width + 'px', false);
+      if (!mobile && width >= 1264) await checkWide(page, width + 'px desktop');
       assert.equal(await page.locator('#hero .mr-index').count(), 6);
       assert.equal(await page.locator('#hero .mr-index[type="button"]').count(), 6);
       assert.deepEqual(await page.locator('#hero .mr-index').allTextContents(),
@@ -143,17 +442,19 @@ try {
       assert.deepEqual(await fit.getByRole('list', { name:'Leaders I work best with' }).getByRole('listitem').allTextContents(),
         ['curious','determined to evolve','strong standards','imaginative','could 10x if they had the fuel to']);
       assert.match(await fit.locator('p').innerText(), /creative, media & entertainment technologies\./);
-      if (mobile) {
-        assert.notEqual((await renderedLines(fit.locator('#engagement-fit-label'))).at(-1), 'with');
-        const chips = await settledChips(fit);
-        assert.equal(new Set(chips.map(chip => chip.row)).size, 2, width + 'px must fit the five badges in two rows');
-        for (const chip of chips) assert(chip.fits, width + 'px clips or wraps ' + chip.label);
-      }
+      if (mobile) assert.notEqual((await renderedLines(fit.locator('#engagement-fit-label'))).at(-1), 'with');
+      const sentence = await settledFit(fit);
+      assert(!sentence.overflows, width + 'px clips the sentence about the leaders I work best with');
+      assert(!sentence.pageOverflows, width + 'px runs past the screen');
+      assert.deepEqual(sentence.outside, [], width + 'px lets part of the sentence out of its box');
+      assert.equal((await renderedLines(fit.locator('.engagement-qualities'))).join(' '),
+        'Leaders I work best with curious determined to evolve strong standards imaginative could 10x if they had the fuel to');
       assert.equal(await page.locator('#hero').getByText(/creative, media & entertainment technologies/).count(), 0);
       await open.click();
       const back = stage.getByRole('button',{name:'Back to portrait'});
       assert.equal(await back.getAttribute('aria-expanded'), 'true');
       assert.equal(await stage.locator('.pv-portrait-peek').evaluate(el => getComputedStyle(el).opacity), '1');
+      await checkSlash(page, width + 'px open', true);
       await back.click();
       assert.equal(await open.getAttribute('aria-expanded'), 'false');
       await open.click();
@@ -171,14 +472,9 @@ try {
         assert(reverse.start > reverse.middle && reverse.middle > reverse.end, 'Return must follow the same diagonal back');
         assert.equal(forward.duration, reverse.duration);
         await page.emulateMedia({ reducedMotion:'reduce' });
-        const artwork = {};
-        for (const id of ['modules','media','sprint']) {
-          await page.locator(`#hero .mr-index[data-route="${id}"]`).focus();
-          artwork[id] = await page.locator(`#hero .mr-${id} img`).evaluate(async img => { await img.decode(); return img.currentSrc; });
-        }
-        assert.equal(artwork.modules, artwork.sprint);
-        assert.notEqual(artwork.media, artwork.sprint);
       }
+      await checkSlash(page, width + 'px closed again', false);
+      await checkRoutes(page, width + 'px');
       if (width === 390) {
         await page.emulateMedia({ reducedMotion:'no-preference' });
         await page.locator('#hero .mr-route').scrollIntoViewIfNeeded();
@@ -218,7 +514,7 @@ try {
       await page.waitForFunction(() => document.querySelector('dialog button[type=submit]')?.disabled === false);
       assert.equal(await submit.innerText(), direct ? 'Send enquiry' : 'Open in email');
       await page.keyboard.press('Escape');
-      await checkChannelArtwork(page, width + 'px');
+      await checkPortraitAndWordmarks(page, width + 'px');
       if (mobile) {
         // Root zoom and container queries can reflow a frame apart. Measure the
         // enlarged layout last so its font override cannot affect the other checks.

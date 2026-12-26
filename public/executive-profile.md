@@ -8,25 +8,25 @@ At Nine, I grew data and automation revenue from $9M to $61M. At Captify, I buil
 
 ## The commercial record
 
-Nine Entertainment
-
 ### Head of Data & Automation
 
-I grew data and automation revenue from $9M to $61M in three years. Launched 70+ commercial products, including APAC's first authenticated CTV product. Built a $55M automated marketplace from scratch. Ran a $55M P&L at 22% EBITDA.
+Nine Entertainment
+
+I grew data and automation revenue from $9M to $61M in three years. Launched 70+ commercial products, including APAC’s first authenticated CTV product. Built a $55M automated marketplace from scratch. Ran a $55M P&L at 22% EBITDA.
 
 [Read my article for Nine](https://www.nineforbrands.com.au/opinion-opening-the-gateways-to-data-transaction/)
 
-Captify
-
 ### Managing Director APAC
+
+Captify
 
 I built APAC from $0 to $12M ARR in three years at 22% EBITDA, as first hire scaling to an 18-person team.
 
 [Read Captify’s appointment announcement](https://www.captifytechnologies.com/latest/news/captify-hires-video-and-programmatic-executive-krish-raja-as-au-general-manager-to-make-dynamic-and-live-search-data-available-to-australian-programmatic-buyers/)
 
-Nexxen (SingTel)
-
 ### Head of Platform & Product Strategy APAC
+
+Nexxen (SingTel)
 
 I scaled platform revenue from $4M to $38M across twelve markets through two technology M&As.
 

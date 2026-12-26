@@ -6,80 +6,62 @@
 All colors MUST be HSL.
 */
 
-/* Carousel fixed heights for mobile uniformity */
-:root {
-  --carousel-xs: 180px;
-  --carousel-sm: 280px;
-  --carousel-md: 360px;
-  --carousel-lg: 440px;
-  --carousel-xl: 520px;
-  --carousel-2xl: 600px;
-  --carousel-3xl: 680px;
-  --carousel-4xl: 760px;
-  --carousel-5xl: 840px;
-}
-
 @layer base {
   :root {
-    /* 9 Nov 2026: ink and burnt orange, one typeface (Onest). Light only. */
+    /* 25 Dec 2026, the One Slash look: sky, ink and white. Light only.
+       Sky is a ground, or a mark on ink. On white it is 1.65:1, so it is never
+       text, a border or a focus ring there. */
     --background: 0 0% 100%;
-    --foreground: 0 0% 6.7%;
+    --foreground: 215 27% 9%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 6.7%;
+    --card-foreground: 215 27% 9%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 6.7%;
+    --popover-foreground: 215 27% 9%;
 
-    /* Ink */
-    --primary: 0 0% 4%;
+    /* Ink, #10151C */
+    --primary: 215 27% 9%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 6.7%;
+    /* Mist, #EDF1F4 */
+    --secondary: 206 24% 94%;
+    --secondary-foreground: 215 27% 9%;
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
+    --muted: 206 24% 94%;
+    /* Quiet, #4A535E: 7.8:1 on white, 4.7:1 on sky */
+    --muted-foreground: 213 12% 33%;
 
-    /* Burnt orange, #b15f2c */
-    --accent: 23 60% 43%;
-    --accent-foreground: 0 0% 100%;
+    /* Sky, #9FD0EC */
+    --accent: 202 67% 77%;
+    --accent-foreground: 215 27% 9%;
 
-    --destructive: 0 84% 60%;
+    /* #B42318, text on white only */
+    --destructive: 4 76% 40%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 23 60% 43%;
+    --border: 208 19% 82%;
+    --input: 208 19% 82%;
+    --ring: 215 27% 9%;
 
-    --radius: 0.5rem;
+    /* Square. Tailwind's md and sm radii subtract from this, guarded in tailwind.config.ts. */
+    --radius: 0px;
 
-    /* Typography tokens: Mindmaker-shared stack */
-    --font-display: 'Onest', system-ui, -apple-system, sans-serif;
-    --font-body: 'Onest', system-ui, -apple-system, sans-serif;
+    /* Piazzolla speaks, Sofia Sans works. The files are in src/assets/fonts. */
+    --font-display: 'Piazzolla Variable', 'Piazzolla Fallback', Georgia, serif;
+    --font-body: 'Sofia Sans Variable', 'Sofia Fallback', system-ui, sans-serif;
 
-    /* Spacing tokens */
-    --section-padding: clamp(4rem, 8vw, 8rem);
-    --content-width: 1200px;
 
     /* Animation tokens */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary) / 0.8));
-    --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(var(--muted)));
-
-    /* Shadows */
-    --shadow-subtle: 0 1px 3px hsl(var(--foreground) / 0.1);
-    --shadow-medium: 0 4px 12px hsl(var(--foreground) / 0.1);
-    --shadow-large: 0 12px 40px hsl(var(--foreground) / 0.15);
-  }
-
-  @media (max-width: 767px) {
-    :root {
-      --section-padding: 2rem;
-    }
+    /* No gradients and no shadows in this look. The names stay so nothing that reads them breaks. */
+    --gradient-primary: none;
+    --gradient-subtle: none;
+    --shadow-subtle: none;
+    --shadow-medium: none;
+    --shadow-large: none;
   }
 
   .dark {
@@ -131,15 +113,20 @@ All colors MUST be HSL.
     line-height: 1.6;
   }
 
-  html {
-    scroll-behavior: smooth;
+  /* A jump to a section glides only for a visitor who has not asked for less motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    line-height: 1.2;
-    font-weight: 600;
-    letter-spacing: -0.025em;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.008em;
+    word-spacing: 0.06em;
+    text-wrap: balance;
   }
 
   /* Focus styles for accessibility */
@@ -149,150 +136,12 @@ All colors MUST be HSL.
 }
 
 @layer components {
-  /* Section utilities */
-  .section-padding {
-    padding: var(--section-padding) 0;
-  }
-
-  .container-width {
-    max-width: var(--content-width);
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-
-  /* Animation utilities */
-  .fade-in-up {
-    animation: fade-in-up 0.6s ease-out forwards;
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  .fade-in-up.animate {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Interactive elements */
-  .link-underline {
-    @apply relative inline-block;
-  }
-
-  .link-underline::after {
-    content: '';
-    @apply absolute bottom-0 left-0 w-full h-px bg-current scale-x-0 origin-right transition-transform duration-300;
-  }
-
-  .link-underline:hover::after {
-    @apply scale-x-100 origin-left;
-  }
-
-  .card-hover {
-    @apply transition-all duration-300;
-  }
-
-  .card-hover:hover {
-    transform: scale(1.01);
-    box-shadow: var(--shadow-medium);
-  }
-
-  /* Typography styles */
-  .headline-xl {
-    @apply text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight;
-  }
-
-  .headline-lg {
-    @apply text-2xl md:text-4xl lg:text-5xl font-semibold tracking-tight;
-  }
-
-  .headline-md {
-    @apply text-2xl md:text-3xl font-semibold tracking-tight;
-  }
-
-  .body-lg {
-    @apply text-base md:text-xl leading-relaxed;
-  }
-
-  .body-md {
-    @apply text-base md:text-lg leading-relaxed;
-  }
-
   /* Skip link for accessibility */
   .skip-link {
-    @apply absolute left-4 top-4 z-50 bg-primary text-primary-foreground px-4 py-2 rounded-md transform -translate-y-16 focus:translate-y-0 transition-transform;
+    @apply absolute left-4 top-4 z-50 bg-primary text-primary-foreground px-4 py-2 transform -translate-y-16 focus:translate-y-0 transition-transform;
   }
 
-  /* Mobile-only typography. Used inside src/components/mobile/*, desktop is unaffected. */
-  .mobile-eyebrow {
-    @apply text-[11px] uppercase tracking-[0.14em] font-medium text-muted-foreground;
-  }
-
-  .mobile-h1 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.625rem;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-  }
-
-  .mobile-h2 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.375rem;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
-
-  .mobile-h3 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.0625rem;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-  }
-
-  .mobile-body {
-    font-size: 0.9375rem;
-    line-height: 1.55;
-  }
-
-  .mobile-meta {
-    font-size: 0.8125rem;
-    line-height: 1.5;
-    color: hsl(var(--muted-foreground));
-  }
-
-  /* Mobile section shell */
-  .mobile-section {
-    padding: 2.25rem 1.25rem;
-    scroll-margin-top: 3.5rem;
-    scroll-snap-align: start;
-  }
-
-  /* Frosted glass on the dock and sticky controls */
-  .mobile-dock-blur {
-    background-color: hsl(var(--background) / 0.85);
-    backdrop-filter: blur(14px) saturate(160%);
-    -webkit-backdrop-filter: blur(14px) saturate(160%);
-  }
-
-  /* Haptic-feel press on dock buttons + tap rows */
-  .mobile-tap-spring {
-    transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .mobile-tap-spring:active {
-    transform: scale(0.97);
-  }
-
-  /* Hide scrollbars on horizontal nav rails */
-  .mobile-scroll-x {
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .mobile-scroll-x::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* Snap-scroll horizontal track for mobile decks */
+  /* Snap-scroll horizontal track for the phone rails */
   .mobile-snap-track {
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
@@ -301,23 +150,9 @@ All colors MUST be HSL.
   .mobile-snap-track::-webkit-scrollbar {
     display: none;
   }
-  .mobile-snap-item {
-    scroll-snap-align: center;
-    scroll-snap-stop: always;
-  }
-
-  /* Tap row used for contact links and list items */
-  .mobile-tap-row {
-    @apply flex items-center gap-3 px-4 py-3.5 rounded-xl bg-card border border-border/60 active:bg-muted transition-colors;
-    min-height: 56px;
-  }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
   /* Mobile vertical snap. Opt-in via data-mobile-snap on <body> so desktop is unaffected. */
   body[data-mobile-snap="true"] {
     scroll-snap-type: y proximity;
@@ -333,17 +168,5 @@ All colors MUST be HSL.
     body[data-mobile-snap="true"] {
       scroll-snap-type: none;
     }
-  }
-}
-
-/* Keyframes */
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }

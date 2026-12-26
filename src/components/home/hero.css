@@ -1,78 +1,138 @@
-/* A portrait at reading distance. The same speaking and engagement paths stay in view. */
-.mr-window {display:flex;align-items:center;min-width:0;min-height:100%;overflow:clip;}
-.mr-window .mr-slide {width:100%;}
-.home--d .mp-hero .mp-layout {
-  display:grid; grid-template-columns:minmax(0,1.04fr) minmax(0,1fr); align-items:center;
-  gap:clamp(2.25rem,5.3vw,5.3rem); max-width:83rem; min-height:min(100svh,54rem);
-  padding:clamp(2rem,4.5svh,3.5rem) 2.2rem;
-}
-.home--d .mp-layout .mp-copy {grid-column:auto; gap:clamp(1.55rem,3.8svh,2.4rem);}
-.mp-copy > * {min-width:0;}
-.home--d .mp-h1 {max-width:9.1em;font-size:clamp(3.15rem,5.35vw,5rem);line-height:.97;letter-spacing:-.054em;}
-.mp-decision {display:flex;flex-direction:column;gap:.72rem;width:100%;max-width:33.75rem;}
-.mp-sub {display:flex;flex-direction:column;gap:.14rem;margin:0;max-width:none;}
-.mp-context {color:#77716b;font-size:clamp(1.06rem,1.5vw,1.25rem);font-weight:500;letter-spacing:-.024em;line-height:1.18;}
-.mp-promise {color:#111;font-size:clamp(2.05rem,3.2vw,2.72rem);font-weight:650;letter-spacing:-.052em;line-height:.98;}
-.mp-bridge {width:3.5rem;height:3px;margin:.14rem 0 .1rem;border-radius:999px;background:linear-gradient(90deg,#a85423 0%,#d29a70 100%);}
-.home--d .mp-copy .mr-route {max-width:none;}
-.home--d .mp-copy .h-exp {max-width:33.75rem;padding-top:1.05rem;gap:.65rem;}
-.mp-stage {position:relative;height:min(41rem,calc(100svh - 5rem));min-height:25rem;isolation:isolate;overflow:hidden;background:#242424;border-radius:1.85rem;box-shadow:0 26px 55px -35px #1d1b19a8;}
-.mp-portrait {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 34%;}
-.home--d .mp-stage .h-brain {height:100%;min-height:0;border-radius:inherit;box-shadow:none;}
-@media (max-width:1099px) {
-  .home--d .mp-hero .mp-layout {gap:1.65rem;padding-inline:1.5rem;}
-  .home--d .mp-layout .mp-copy {gap:1.55rem;}
-  .home--d .mp-stage {min-height:25rem;height:min(34rem,calc(100svh - 5rem));}
-  .home--d .mp-stage .h-lobe {font-size:.55rem;padding-inline:.4rem;}
-}
-@media (max-height:770px) {
-  .home--d .mp-hero .mp-layout {padding-block:1.75rem;}
-  .home--d .mp-layout .mp-copy {gap:1.5rem;}
-  .home--d .mp-h1 {font-size:clamp(3.05rem,4.9vw,4.4rem);}
-}
-.home--m .mp-hero .mp-layout {padding-top:max(1.2rem,env(safe-area-inset-top));padding-bottom:1rem;}
-.home--m .mp-hero .mp-copy {flex:1;justify-content:space-between;gap:1.35rem;}
-.mp-cover {position:relative;isolation:isolate;overflow:hidden;background:#252526;border-radius:1.25rem;height:var(--cover-height,13rem);flex:none;display:flex;align-items:center;}
-.mp-cover img {position:absolute;inset:0 0 0 auto;width:64%;height:100%;object-fit:cover;object-position:50% 34%;mask-image:linear-gradient(90deg,transparent 0%,#000 25%);z-index:-1;}
-.mp-cover::after {position:absolute;content:'';inset:0;background:linear-gradient(90deg,#222224 0%,#2222247a 32%,transparent 60%);z-index:-1;pointer-events:none;}
-.mp-cover h1 {width:54%;margin:0 0 0 1.08rem;color:#faf8f3;font-size:2.32rem;line-height:.99;font-weight:600;letter-spacing:-.056em;text-wrap:balance;}
-.home--m .mp-hero .mp-decision {gap:.66rem;}
-.home--m .mp-hero .mp-context {font-size:1.14rem;}
-.home--m .mp-hero .mp-promise {font-size:1.9rem;}
-.home--m .mp-hero .mp-bridge {width:3rem;height:2px;margin-top:.08rem;}
-.home--m .mp-hero .mp-copy > .h-exp {margin:0;padding-top:.85rem;gap:.55rem;}
-.home--m .mp-hero .h-exp .h-label {font-size:.67rem;}
-.home--m .mp-hero .mp-copy .mr-route {display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"feature" "links";container-type:normal;}
-.home--m .mp-hero .mr-feature {grid-area:feature;}
-.home--m .mp-hero .mr-lower {display:contents;}
-.home--m .mp-hero .mr-links {grid-area:links;display:flex;align-items:stretch;justify-content:space-evenly;gap:0;padding:0 .16rem;border-top:1px solid #e8dfd3;}
-.home--m .mp-hero .mr-index {font-size:.72rem;min-width:40px;min-height:42px;padding:0 .09rem;}
-.home--m .mp-hero .mr-mainlink {height:5.05rem;padding:.5rem .5rem .5rem .55rem;gap:.38rem;}
-.home--m .mp-hero .mr-slide {gap:.55rem;}
-.home--m .mp-hero .mr-title {font-size:1.09rem;letter-spacing:-.036em;}
-.home--m .mp-hero .mr-detail {font-size:.58rem;letter-spacing:.065em;}
-.home--m .mp-hero .mr-go {width:1.86rem;height:1.86rem;}
-.home--m .mp-hero .mr-go svg {width:.98rem;height:.98rem;}
-.home--m .mp-hero .mr-art {width:2.65rem;height:2.65rem;flex-basis:2.65rem;border-radius:.55rem;}
-.home--m .mp-hero[data-compact] .mp-layout {padding-top:max(1rem,env(safe-area-inset-top));padding-bottom:.85rem;}
-.home--m .mp-hero[data-compact] .mp-copy {gap:1.1rem;}
-.home--m .mp-hero[data-short] .mp-layout {padding:max(.75rem,env(safe-area-inset-top)) .85rem .7rem;}
-.home--m .mp-hero[data-short] .mp-copy {gap:.9rem;}
-.home--m .mp-hero[data-short] .mp-cover {border-radius:1rem;}
-.home--m .mp-hero[data-short] .mp-cover img {width:59%;object-position:50% 7%;}
-.home--m .mp-hero[data-short] .mp-cover h1 {width:47%;font-size:1.81rem;margin-left:.78rem;}
-.home--m .mp-hero[data-short] .mp-decision {gap:.48rem;}
-.home--m .mp-hero[data-short] .mp-context {font-size:.98rem;}
-.home--m .mp-hero[data-short] .mp-promise {font-size:1.58rem;}
-.home--m .mp-hero[data-short] .mp-bridge {width:2.65rem;}
-.home--m .mp-hero[data-short] .mp-copy > .h-exp {display:flex;flex-direction:row;align-items:center;padding-top:.55rem;gap:.65rem;}
-.home--m .mp-hero[data-short] .h-exp .h-label {font-size:.6rem;line-height:1.1;max-width:6.6em;}
-.home--m .mp-hero[data-short] .h-exp ul {flex:1;gap:.7rem;}
-.home--m .mp-hero[data-short] .h-exp img {max-height:1rem;}
-.home--m .mp-hero[data-short] .mr-title {font-size:1rem;}
-.home--m .mp-hero[data-short] .mr-art {width:2.2rem;height:2.2rem;flex-basis:2.2rem;}
-.home--m .mp-hero[data-short] .mr-detail {font-size:.56rem;}
+/*
+ * The first screen: a sky panel, the words on the left, the portrait on the right
+ * behind the one cut. On a phone the portrait comes first, full width, and the
+ * words sit under it on the same sky.
+ */
+.mp-copy > * { min-width: 0; }
+.mp-decision { display: flex; flex-direction: column; }
+.mp-sub { margin: 0; }
+/* Each thought keeps its own line without a manual break inside the sentence. */
+.mp-sub > span { display: block; max-inline-size: 100%; }
+.mp-context { font-size: 19px; font-weight: 600; line-height: 1.36; text-wrap: balance; }
+.mp-portrait { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 
-/* The reassurance and routes are one decision point. Each thought keeps its own
-   editorial line without relying on a fragile manual break inside the sentence. */
-.mp-sub > span {display:block;max-inline-size:100%;text-wrap:balance;}
+/* desktop tree */
+.home--d .mp-hero {
+  /* 860 of 1440, as approved. Past about 2000px the stage stops widening: the portrait
+     is square, and a stage much wider than it is tall crops the top of his head. It
+     also keeps the words' column from narrowing as the side gutters grow. */
+  --stage-w: min(59.72%, 1200px);
+  /* Never taller than 78% of the width: on an upright 1024px tablet a 900px panel made the portrait
+     so narrow for its height that the cut ran through his ear. --slash is the cut until the stage
+     has been measured. */
+  --slash: calc(clamp(640px, min(100svh, 78vw), 900px) * .1817);
+  min-height: clamp(640px, min(100svh, 78vw), 900px); overflow: hidden;
+}
+/* The copy stops 24px short of the stage's left edge, so the words never meet the
+   photograph, even while the cut is straight (the brain is open). */
+.home--d .mp-copy {
+  position: relative; z-index: 1; box-sizing: border-box;
+  margin-left: var(--gutter); width: calc(100% - var(--stage-w) - var(--gutter) - 24px);
+  padding-block: clamp(40px, 9.3svh, 84px) clamp(28px, 4.9svh, 44px);
+}
+/* Three lines at every width: on a very wide screen the column could otherwise hold two words a line. */
+.home--d .mp-copy .h-h1 { max-width: 5em; }
+.home--d .mp-decision { margin-top: clamp(22px, 3.8svh, 34px); }
+.home--d .mp-context { font-size: clamp(19px, 1.6vw, 23px); max-width: 470px; }
+.home--d .mp-copy .mr-route { margin-top: clamp(20px, 3.3svh, 30px); }
+.home--d .mp-copy .h-exp { margin-top: clamp(22px, 3.4svh, 30px); }
+.home--d .mp-stage { position: absolute; inset: 0 0 0 auto; width: var(--stage-w); background: var(--behind); }
+.home--d .mp-stage .h-brain { height: 100%; }
+/* Just under the approved width the six tabs still take one row, down to 1264px. */
+@media (max-width: 1439px) {
+  .home--d .mr-links { column-gap: 16px; }
+  .home--d .mr-index { font-size: 19px; }
+}
+@media (max-width: 1339px) {
+  .home--d .mr-index { font-size: 18px; }
+}
+/* Below that they take two, four and two as on a phone, never one alone on the second. */
+@media (min-width: 960px) and (max-width: 1263px) {
+  .home--d .mr-links { max-width: 340px; }
+}
+@media (max-width: 1279px) {
+  .home--d .h-exp { gap: 10px 22px; }
+  .home--d .h-exp img { height: 20px; }
+}
+/* From 960 to 1099px the column is 315 to 370px: the longest route title needs 355 at
+   full size, so the button's words step down and it stays one line and one height. */
+@media (min-width: 960px) and (max-width: 1099px) {
+  .home--d .mp-copy .mr-mainlink { font-size: 17px; padding: 20px; line-height: 1; white-space: nowrap; }
+}
+/* Between 768 and 959px there is no room beside the portrait: stack as on a phone. */
+@media (max-width: 959px) {
+  .home--d .mp-hero { --stage-h: max(52vw, min(42svh, 480px)); --slash: calc(var(--stage-h) * .1817); min-height: 0; }
+  .home--d .mp-layout { display: flex; flex-direction: column; }
+  .home--d .mp-stage { position: relative; order: -1; inset: auto; width: 100%; height: var(--stage-h); }
+  .home--d .mp-copy { margin-inline: var(--gutter); width: auto; padding-block: 28px 40px; }
+  .home.home--d .h-h1 { font-size: 76px; }
+  /* An upright tablet, where the logos end the first screen. Never under 52vw, or his chin is lost; his
+     hair starts .067 of the way down the square file, so the crop takes less than that. */
+  .home--d .mp-portrait { object-position: 50% 13%; }
+}
+
+/* mobile tree: no media queries and no viewport units below this line */
+.home--m .mp-layout { display: flex; flex-direction: column; }
+.home--m .mp-copy { container-type: inline-size; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 18px 16px 26px; }
+.home--m .mp-main { container-type: inline-size; }
+.home--m .mp-decision { margin-top: 16px; }
+.home--m .mp-copy .mr-route { margin-top: 18px; }
+/* Six tabs in two rows on a phone: 40px each keeps both rows above the dock. */
+.home--m .mr-index { min-height: 40px; }
+.home--m .mr-links { margin-top: 8px; }
+.home--m .mp-hero[data-brain-open] .mp-copy { justify-content: flex-start; }
+.home--m .mp-hero[data-compact] .mp-copy { gap: 18px; padding-bottom: 22px; }
+/* A screen under 780px tall (an iPhone with Safari's bars showing is 664): the headline steps
+   down to the size a 320px layout already takes, on its three lines, so the button and both
+   rows of tabs stay above the dock. The photograph gives the rest (coverHeight, sections.tsx). */
+.home.home--m .mp-hero[data-compact] .mp-h1 { font-size: 56px; max-width: 5em; }
+.home--m .mp-hero[data-short] .mp-copy { gap: 14px; padding: 12px 16px 16px; }
+.home--m .mp-hero[data-short] .mp-decision { margin-top: 8px; }
+.home--m .mp-hero[data-short] .mp-context { font-size: 17px; }
+.home--m .mp-hero[data-short] .mp-copy .mr-route { margin-top: 10px; }
+.home--m .mp-hero[data-short] .mr-links { margin-top: 6px; }
+/* A wide phone (412 and up) holds five tabs and leaves "Modules" alone on the second row: four and
+   two there as on every other, until all six fit one row. */
+@container (min-width: 340px) and (max-width: 480px) {
+  .home--m .mr-links { max-width: 340px; }
+}
+/* The four logos keep one row on a 360 and a 320px layout. */
+@container (max-width: 340px) { .home--m .h-exp { gap: 10px 16px; } }
+@container (max-width: 300px) { .home--m .h-exp img { height: 17px; } }
+/* A 320px layout: the headline steps down so "of Staff." keeps its line. On a short screen
+   there (an iPhone SE is 320 by 568) the line under it and the gaps step down once more, which
+   is what keeps the button whole and the first row of tabs readable above the dock. */
+@container (max-width: 340px) {
+  .home.home--m .mp-h1 { font-size: 56px; }
+  .home--m .mp-context { font-size: 18px; }
+  .home.home--m .mp-hero[data-short] .mp-h1 { font-size: 53px; }
+  .home--m .mp-hero[data-short] .mp-context { font-size: 16px; }
+  .home--m .mp-hero[data-short] .mp-decision { margin-top: 6px; }
+  .home--m .mp-hero[data-short] .mp-copy .mr-route { margin-top: 8px; }
+  .home--m .mp-hero[data-short] .mr-links { margin-top: 4px; }
+}
+/* A phone on its side (HomeHero sets data-wide): words left, portrait right, both ending at the top
+   of the dock, and the logos in one line just under them. */
+.home--m .mp-hero[data-wide] .mp-layout { display: grid; grid-template-columns: 56% 44%; grid-template-rows: minmax(var(--cover-height, 280px), auto) auto; }
+.home--m .mp-hero[data-wide] .mp-copy { display: contents; }
+.home--m .mp-hero[data-wide] .pv-stage { grid-area: 1 / 2; align-self: start; }
+.home--m .mp-hero[data-wide] .mp-main {
+  grid-area: 1 / 1; align-self: start; box-sizing: border-box; min-height: var(--cover-height, 280px); padding: 10px 16px 8px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.home--m .mp-hero[data-wide] .h-exp { grid-area: 2 / 1 / auto / -1; gap: 10px 28px; padding: 16px; }
+.home--m .mp-hero[data-wide] .h-exp > span { width: auto; }
+.home.home--m .mp-hero[data-wide] .mp-h1 { font-size: 44px; max-width: none; }
+.home--m .mp-hero[data-wide] .mp-decision { margin-top: 9px; }
+.home--m .mp-hero[data-wide] .mp-context { font-size: 16px; line-height: 1.34; }
+.home--m .mp-hero[data-wide] .mp-copy .mr-route { margin-top: 10px; }
+.home--m .mp-hero[data-wide] .mr-mainlink { min-height: 48px; padding-block: 12px; }
+.home--m .mp-hero[data-wide] .mr-links { margin-top: 4px; max-width: none; gap: 0 10px; }
+.home--m .mp-hero[data-wide] .mr-index { font-size: 15px; }
+@container (max-width: 350px) { .home--m .mp-hero[data-wide] .mr-links { max-width: 270px; } }
+/* An iPhone on its side with Safari's bars showing leaves about 240px: the six tabs still clear the dock. */
+.home.home--m .mp-hero[data-wide="low"] .mp-h1 { font-size: 36px; }
+.home--m .mp-hero[data-wide="low"] .mp-main { padding-block: 6px 2px; }
+.home--m .mp-hero[data-wide="low"] .mp-decision { margin-top: 8px; }
+.home--m .mp-hero[data-wide="low"] .mp-copy .mr-route { margin-top: 7px; }
+.home--m .mp-hero[data-wide="low"] .mr-links { margin-top: 0; }

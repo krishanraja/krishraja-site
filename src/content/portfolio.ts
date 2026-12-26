@@ -70,7 +70,7 @@ export const portfolio: PortfolioContent = {
     },
     {
       name: 'Full Time',
-      description: 'An interactive AI football podcast because I believe this is what\'s next in media.',
+      description: 'An interactive AI football podcast because I believe this is what’s next in media.',
       url: 'https://fulltime.fm',
       role: 'Build experiment',
       isBeta: true,

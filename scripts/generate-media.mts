@@ -17,7 +17,8 @@
  *
  * - Appearances. Content-index captures down to 800px WebP. Only records the
  *   manifest marks `approved` are ever emitted; reject and unavailable records
- *   are skipped loudly.
+ *   are skipped loudly. The one photograph In public shows large
+ *   (appearances.featureId) also gets a derivative at its master's own size.
  *
  * The work list comes from the content layer, so an entry that is not on the
  * site does not get built, and an entry on the site with no derivative fails
@@ -212,6 +213,39 @@ for (const item of appearances.items) {
   }
 }
 
+/* the one photograph In public shows large */
+
+/**
+ * The section sets one appearance's picture 560 by 640 on a desktop. The 800px
+ * derivative above is 450 tall, so it was being enlarged by nearly half. This
+ * is the same master with the same crop, left at the master's own size.
+ */
+{
+  const item = appearances.items.find((a) => a.appearanceId === appearances.featureId);
+  if (!item) throw new Error(`appearances.featureId names no appearance: ${appearances.featureId}`);
+  const record = records.get(appearances.featureId);
+  if (!record || record.status !== 'approved' || !record.filename) {
+    throw new Error(`${appearances.featureId} has no approved capture in the content index`);
+  }
+  const src = resolve(FILES, 'content index', record.filename);
+  const out = resolve(root, 'public', appearances.featureMedia.replace(/^\//, ''));
+  if (need(src, out, appearances.featureMedia, { crop: item.crop ?? null, size: 'master' })) {
+    let pipe = sharp(src);
+    if (item.crop) {
+      const { top = 0, bottom = 0, left = 0, right = 0 } = item.crop;
+      const meta = await sharp(src).metadata();
+      pipe = pipe.extract({
+        left,
+        top,
+        width: (meta.width ?? 0) - left - right,
+        height: (meta.height ?? 0) - top - bottom,
+      });
+    }
+    await pipe.webp({ quality: 80, effort: 6 }).toFile(out);
+    built.push(appearances.featureMedia);
+  }
+}
+
 /* done */
 
 if (check) {
@@ -231,8 +265,11 @@ if (check) {
     [
       '# Generated media',
       '',
-      'Everything here is produced by `npm run media` from the masters in',
+      '`deck/`, `brands/` and `appearances/` are produced by `npm run media` from the masters in',
       '`public/files/`. Do not edit these by hand; the next run overwrites them.',
+      '',
+      '`home/` holds images placed by hand for the homepage and the profile pages, and no script',
+      'makes them.',
       '',
       'The work list comes from `src/content/deck.ts`, `src/content/lessons.ts`',
       '(attendee logos) and `src/content/appearances.ts`, so adding an entry there',

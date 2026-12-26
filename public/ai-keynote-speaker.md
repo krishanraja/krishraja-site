@@ -8,25 +8,25 @@ When an AI agent does the work, who makes the call? I show leadership teams what
 
 ## Talks for your audience
 
-Business strategy
-
 ### The Autonomous Business
+
+Business strategy
 
 Which parts of a business can already run with AI? Follow a piece of work from brief to delivery and see the decisions I still make myself.
 
 [See the Maven session](https://maven.com/p/99a529/build-an-autonomous-business-with-ai)
 
-Leadership teams
-
 ### The Agentic Org Chart
+
+Leadership teams
 
 Put an AI agent on an org chart. Who briefs it, who checks its work and who answers when it gets something wrong? The room leaves with a way to draw its own.
 
 [See the Maven session](https://maven.com/p/48674a/create-your-business-agentic-org-chart)
 
-Creative and product teams
-
 ### Vibe Coding
+
+Creative and product teams
 
 What happens when the person with the idea can build the first version? We look at how a team moves from a brief to working software and where judgement matters most.
 

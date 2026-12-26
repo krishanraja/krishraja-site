@@ -28,7 +28,7 @@ Krish's own words set the copy; the pixel limits are the repository's.
 - **Bad.** Until 20 November 2026 there was no such page (commit 147474e). From then until 24 December no wording check read its words, so a banned word or an American spelling would have passed.
 - **Check.** Blocks the merge: `npm run ask:check` opens it on four phones and a laptop, holds it to phone width and sends the form. `npm test` checks its facts, spelling and banned words, and `npm run profiles:check` checks that the address serves its own page. None of them checks what fits on the first screen, or can say whether an organiser would book.
 - **Judge.** Organisers who have never met Krish. He and the maker already know what the page means to say.
-- **Last result.** 24 December 2026. Persuasion: never measured. Form and layout: passed at all five sizes. First screen, measured by hand on an iPhone SE: the button ends at pixel 488 of 568.
+- **Last result.** 25 December 2026, in the new look. Persuasion: never measured. Form and layout: passed at all five sizes. First screen, measured by hand on an iPhone SE: the button ends at pixel 477 of 568, with scripts on and with scripts off. On a phone the words come before the photograph so that this holds.
 - **Raise it.** Run the 60-second test with three organisers, fix the question most of them fail, then run the other seven. Next, replace the photograph: it shows him seated and looking down, under a line about the Sydney Opera House. That needs a stage photograph from Krish.
 - **Stop when.** Eight of ten pass. Then leave the words alone and work on how many organisers reach the page.
 
@@ -47,16 +47,16 @@ The form, the email links and the booking links, and the row each one leaves. [e
 
 ### The first screen of the homepage
 
-The portrait, the brain that opens behind it ("Open my brain", or `/operate`), the line under it, six routes, four logos and the dock.
+The portrait behind its one diagonal cut, the brain that opens behind it ("Open my brain", or `/operate`), the headline and the line under it, one button that carries the chosen route with six text tabs under it, four logos and the dock.
 
-- **Bar.** The line says who it is for, all six routes are reachable, and the logos sit at the foot of the first screen with 40 pixels of slack at most. On an iPhone SE the content is taller than the screen, so the logos fall below it.
+- **Bar.** The line says who it is for, all six routes are reachable, the cut is 10.3 degrees and straightens while the brain is open, no word sits over the portrait, and the logos have 40 pixels of slack at most above the dock. In the look Krish approved on 25 December 2026 the photograph comes first on a phone, so on the four phones checked the logos start just under the first screen: the check prints how far, and does not fail. What must be whole above the dock is the button, and on a screen of 640 pixels or more both rows of its tabs.
 - **Good.** Krish's line of 10 December 2026, "For commercial and operating leaders in media, entertainment, sport and creative businesses who owe their board an AI position." (commit bfc1ac6).
 - **Bad.** 9 November 2026: on a tall phone the spare height sat in one hole between the buttons and the logos (127692e).
-- **Check.** Blocks the merge: `npm run hero:check` opens the brain and checks the rest at eleven sizes from 320 to 1440 pixels wide, and `npm run mobile:check` for where the logos sit.
+- **Check.** Blocks the merge: `npm run hero:check` opens the brain, measures the cut and his face inside it, and checks the six routes and the rest at 24 sizes from 320 to 3840 pixels wide, phones on their side and tablets included. At each one the headline, his whole face and the button must be on the first screen. And `npm run mobile:check` for where the button, the tabs and the logos sit.
 - **Judge.** Krish, on his own phone. He has ruled on this screen many times since 9 November.
-- **Last result.** 24 December 2026: all eleven sizes pass. No visitor has been asked what it says.
+- **Last result.** 25 December 2026, in the new look: all 24 sizes pass (26 December). The button and both rows of tabs are clear of the dock on a Pixel 7, an iPhone 13 and an Android in desktop-site mode. On an iPhone SE, 568 pixels tall, the button and the first row are, and the second row ends 37 pixels under it. The logos end 66 pixels under the fold on a Pixel 7, 62 on an iPhone 13 and 104 on an iPhone SE; before this look all three fitted. A phone held sideways has the words on the left and the portrait on the right; a tablet gets the desktop's page. While the two fonts load, the page moves by 0.005 at most (layout shift, fonts held back 1.5 seconds). No visitor has been asked what it says.
 - **Raise it.** Nothing on this screen says that he speaks. On a phone the first route shown is "Subscribe to Make Your Mind Up", and the nearest route to a talk is "Immersion". Ask Krish whether one route should open the speaker page. The cost is one of six places, and it changes what visitors see.
-- **Stop when.** Now, until bookings are counted. Six commits changed the hero or portrait between 20 November and 10 December, and none can be tied to a booking.
+- **Stop when.** Now, until bookings are counted. Six commits changed the hero or portrait between 20 November and 10 December, and none can be tied to a booking. Krish's approval of the whole new look on 25 December 2026 overrode this once; bookings before and after that day cannot be compared cleanly.
 
 ### The homepage on a phone
 
@@ -65,54 +65,54 @@ Every section, on the phone layout. `CLAUDE.md` explains why there are two layou
 - **Bar.** Laid out between 320 and 460 pixels wide at any browser setting, no sideways scroll, every button at least 40 pixels tall, no section over 950 pixels, five slots in the dock.
 - **Good.** Android with "Request desktop site" on now lays out at 400 pixels and fills the screen (25b5efb).
 - **Bad.** 12 August 2026: every check was green while phones showed the desktop page at 40% of its size. Three rounds of phone fixes looked as if nothing had shipped (c5e1be0, e9737db, 25b5efb).
-- **Check.** Blocks the merge: `npm run mobile:check` on four phone settings, after `npm run mobile:check:self-test` has broken the page fifteen ways and seen each one noticed. All four run in Chromium. Safari on a real iPhone is not covered.
+- **Check.** Blocks the merge: `npm run mobile:check` on four phone settings, after `npm run mobile:check:self-test` has broken the page twenty ways and seen each one noticed. All four run in Chromium. Safari on a real iPhone is not covered.
 - **Judge.** Someone looking at a real phone. The defects of 12 August were all visible and none was measured.
-- **Last result.** 24 December 2026: 83 passed, 0 failed. Three sections are close to the limit; the sessions are 947 of 950 pixels on an iPhone SE, so one more line there will fail.
-- **Raise it.** Look at it in Safari on a real iPhone and write down what differs. Then shorten the introduction to the sessions, with Krish's wording.
+- **Last result.** 25 December 2026, in the new look: 94 passed, 0 failed, and all 20 planted faults caught (26 December). The tallest sections are the receipts at 894 and the sessions at 885 of 950 pixels on an iPhone SE. The ways in, the channel and the receipts are still swiped sideways on a phone, where the approved picture stacks them, because stacked they pass 950.
+- **Raise it.** Look at it in Safari on a real iPhone and write down what differs. Then ask Krish whether the three swiped sections should stack as in his picture, which means lifting the 950 pixel limit for them.
 - **Stop when.** The check passes and a person has looked. Do not polish a section that passes both.
 
 ### Three ways in
 
 `#build`: speaking and immersion, the Mindmake practice, the channel.
 
-- **Bar.** Each card has one label, one title, at most one line and one button, and nothing is cut short.
+- **Bar.** Each way in has one title, at most one line and one button, and nothing is cut short. Speaking is a photograph beside its words; the other two are a wordmark over theirs.
 - **Good.** Krish's titles of 9 November 2026, such as "Educate and inspire your team on what's next." (`src/content/home.ts`).
 - **Bad.** Krish rejected the first version for three or four blocks of text on a card and headers that sat differently on each (`src/content/home.ts`, 9 November 2026).
-- **Check.** Blocks the merge: `npm run mobile:check` finds clipped text here on phones and on a laptop, and `npm run hero:check` keeps the robot's face in its frame. `npm test` also runs `src/content/__tests__/speaking-card.test.ts`, but the line of venues it reads is no longer shown: a link to the speaker page replaced it on 20 November.
+- **Check.** Blocks the merge: `npm run mobile:check` finds clipped text here on phones and on a laptop, and `npm run hero:check` sees both wordmarks drawn and the sentence about the leaders he works best with read whole. `npm test` also runs `src/content/__tests__/speaking-card.test.ts`, but the line of venues it reads is no longer shown: a link to the speaker page replaced it on 20 November.
 - **Judge.** Krish.
-- **Last result.** 24 December 2026: checks pass. How many people press each card is not known here; the presses on the booking button are counted in Control Center.
-- **Raise it.** Ask Krish whether to show "Sydney Opera House · Maven" again above the speaker link. It is the proof an organiser looks for, it is already written, and it makes the card a line taller. The section is 908 of 950 pixels on a Pixel 7.
+- **Last result.** 25 December 2026, in the new look: checks pass. How many people press each way in is not known here; the presses on the booking button are counted in Control Center.
+- **Raise it.** Ask Krish whether to show "Sydney Opera House · Maven" again above the speaker link. It is the proof an organiser looks for, it is already written, and it makes the panel a line taller. The section is 872 of 950 pixels on an iPhone SE. The photograph on the white chair is a 700 pixel copy shown at 800 and looks soft on a sharp screen; only Krish has a larger original.
 - **Stop when.** A card says one thing and its button does it.
 
 ### Receipts and figures
 
 `#proof-points`, and every number on the site.
 
-- **Bar.** Every figure is in [FACTS.md](../project-documentation/FACTS.md) with its source, and reads the same everywhere it appears.
+- **Bar.** Every figure is in [FACTS.md](../project-documentation/FACTS.md) with its source, and reads the same everywhere it appears. The bars beside a figure are a picture of that figure and nothing more: one bar for each unit in it, no axis, no label.
 - **Good.** The Nine revenue growth, which FACTS.md marks as first-party only, so nobody calls it independently confirmed.
 - **Bad.** Until 11 August 2026 the sessions said "20 years of business building" beside a spine that said sixteen (9721c6d).
 - **Check.** Blocks the merge: `npm test` runs `src/content/__tests__/positioning.test.ts`, which compares the headline figures across the cards, the role history and `public/llms.txt`, and fails when a generated file is out of date, so the structured data follows. It also fails on a dollar figure that is not in FACTS.md, a price beside the ask, a venture count, a retired name or a client's name. It does not know whether a figure is true.
 - **Judge.** The source named beside the figure in FACTS.md. Krish settles a conflict.
-- **Last result.** 24 December 2026: passes. FACTS.md lists no open conflict.
+- **Last result.** 25 December 2026: passes. FACTS.md lists no open conflict. `src/content/__tests__/one-slash-look.test.ts` holds every bar count to the number written in its figure.
 - **Raise it.** Find one outside source for the Nine figure, for example a trade article, and put it in FACTS.md. Next, ask Krish about the heading "Success across UK, AU and USA.", which sits beside a house rule that the site makes no geographic claim.
-- **Stop when.** Every figure on the page has a source. Four cards are enough.
+- **Stop when.** Every figure on the page has a source. Four receipts are enough.
 
 ### In public
 
-`#selected-work`: the talks, podcasts and articles.
+`#selected-work`: the talks, podcasts and articles, as one photograph beside a ruled list.
 
 - **Bar.** Every entry is Krish, is proven by a record in the [content index](<../public/files/content index/krish-raja-content-index.md>), links to one of that record's own sources, and runs newest first (Krish, 11 November 2026).
 - **Good.** The Adobe Symposium talk at the Sydney Opera House, backed by a trade interview and Adobe's own release in the index.
 - **Bad.** A threat-modelling podcast ran here because the guest shares his name. Krish said on 19 August 2026 that it is not him (8f3b247).
 - **Check.** Blocks the merge: `npm test` refuses an entry with no record in the index, a record that is not marked approved, or a link that is not among its sources, and `npm run mobile:check` fails on a link with no address. Run by hand: `npm run links:check` asks every outside page whether it still opens.
 - **Judge.** Krish, for whether it is him. A matching name proves nothing.
-- **Last result.** 21 December 2026: every link opens except two sites that refuse automated checks (`NOW.md`). 21 entries show; 20 have a link.
+- **Last result.** 21 December 2026: every link opens except two sites that refuse automated checks (`NOW.md`). 21 entries, 20 with a link; since 25 December 2026 the page shows ten of them on a laptop and four on a phone before the button that opens the rest. The photograph is now cut from its master at full size (1316 by 722, without the strips of white page the capture left), where it had been an 800 pixel copy enlarged by nearly half.
 - **Raise it.** Run `npm run links:check` once a month and read the failures by hand. Then get the missing dates from Krish: months for three 2026 entries and a year for the Captify article.
 - **Stop when.** Every entry is dated and opens. Add a new one only when it is stronger than the last on the wall.
 
 ### Sessions and attendee logos
 
-`#lightning-lessons`: five sessions on Maven and 28 employer logos.
+`#lightning-lessons`: five sessions on Maven. `#attendees`, the band under it: 28 employer logos as a still wall.
 
 - **Bar.** The next session is listed before it happens. The logos claim attendance and nothing more.
 - **Good.** "Attendees from household name businesses learn with me", which is exactly what the record supports.
@@ -125,22 +125,22 @@ Every section, on the phone layout. `CLAUDE.md` explains why there are two layou
 
 ### The thinking
 
-`#the-thinking`: 30 slides from four talks.
+`#the-thinking`: one line from each of four talks, and a reader that holds all 30 slides.
 
-- **Bar.** A slide is his own analysis, can be read at full size, and links to the session it came from where there is one.
+- **Bar.** Each line on the page is a slide's own sentence, word for word. A slide is his own analysis, can be read at full size, and links to the session it came from where there is one.
 - **Good.** `ab-17` in `src/content/deck.ts`: "you're not adding a tool to your company, you're hiring a second species of worker".
 - **Bad.** The slide that opens with "Operator, not advisor", a retired description of him, is left out (`src/content/deck.ts`).
-- **Check.** Blocks the merge: `npm test` finds a slide with a missing image or no talk, and `npm run mobile:check` checks that the row can be swiped and that `/thinking` lands on it. Neither reads the words inside a slide image.
+- **Check.** Blocks the merge: `npm test` finds a slide with a missing image or no talk, and `src/content/__tests__/one-slash-look.test.ts` refuses a line that names no slide or a talk quoted twice. `npm run mobile:check` checks that `/thinking` lands on it. None reads the words inside a slide image, so a line is compared with its slide by eye.
 - **Judge.** A person who opens each slide on a phone and can say its point.
-- **Last result.** 24 December 2026: checks pass. Which slides people open is not measured.
-- **Raise it.** Order the slides so that each of the three talks on the speaker page is among the first six. Then cut any slide a reader cannot explain.
-- **Stop when.** The first six carry the three talks. More slides do not help.
+- **Last result.** 25 December 2026: checks pass, and the four lines were read against slides ab-17, aoc-25, vc-26 and ae-10. Which slides people open is not measured.
+- **Raise it.** Ask Krish whether these are the four lines he would choose. Then cut any slide in the reader that a person cannot explain.
+- **Stop when.** The four lines are his choice. More lines do not help.
 
 ### Live channel
 
-`#live`: four recent pieces from Make Your Mind Up.
+`#live`: four recent pieces from Make Your Mind Up, each a colour tile named for its series.
 
-- **Bar.** The newest piece appears within about half an hour, with a picture. If the feed fails, the page still shows four pieces.
+- **Bar.** The newest piece appears within about half an hour, in its own series' colour. If the feed fails, the page still shows four pieces. The tiles show words only since 25 December 2026; the feed still carries each piece's picture.
 - **Good.** `api/live.js` falls back to the article's own picture when it finds no video.
 - **Bad.** 11 November 2026: the video feed answered 404 and no piece had a picture (19f5448).
 - **Check.** Blocks the merge: `npm test` runs `src/lib/__tests__/live-feed.test.ts` on invented feeds. With the video feed down, four pieces must still have a picture; with the main feed down, the function must say so. It cannot notice the real feeds changing their format.
@@ -158,7 +158,7 @@ Every section, on the phone layout. `CLAUDE.md` explains why there are two layou
 - **Bad.** An enquiry from this page reaches the inbox and never becomes an item on Krish's list, because Control Center looks only for "Speaking enquiry:" (`NOW.md`, 21 December 2026).
 - **Check.** Blocks the merge: `npm run ask:check` sends its form from a Pixel 7, `npm run profiles:check` checks its address, and `npm test` checks its dollar figures against FACTS.md.
 - **Judge.** An executive recruiter who does not know him. None has been asked.
-- **Last result.** Form and layout pass on one phone, 24 December 2026. Persuasion: never measured.
+- **Last result.** Form and layout pass on one phone, 25 December 2026, in the new look. Persuasion: never measured.
 - **Raise it.** Have Control Center list these enquiries too. That change belongs in the Control Center repository.
 - **Stop when.** An enquiry from here reaches Krish's list. It does not move the North Star, so do nothing more.
 
@@ -171,7 +171,7 @@ The share card, the structured data, the Markdown copies, `public/llms.txt` and 
 - **Bad.** 13 November 2026: nothing on the share card could be read in LinkedIn's preview (713272d).
 - **Check.** Blocks the merge: `npm test` runs `src/content/__tests__/markdown-mirror.test.ts` and `src/content/__tests__/proof-feed.test.ts`, which compare each copy with its page and fail when a generated file is out of date. Nothing checks that the share card is readable.
 - **Judge.** The copies need none. For the card, a person looking at it at 550 pixels.
-- **Last result.** 24 December 2026: every copy matches. Whether the search engines have read the sitemap is waiting on Krish (`NOW.md`).
+- **Last result.** 24 December 2026: every copy matches. 25 December 2026: the share card was redrawn in the One Slash look (sky ground, the name in Piazzolla, the bitmoji on an ink panel behind the cut) and its three lines read at 550 pixels, looked at by the session that drew it. Whether the search engines have read the sitemap is waiting on Krish (`NOW.md`).
 - **Raise it.** Submit the sitemap in the two search consoles, which only Krish can do. Then see whether anything reads `public/proof.json`; nothing did on 29 November.
 - **Stop when.** The copies match and the sitemap is read. Add no new format until something uses the ones here.
 
@@ -212,7 +212,14 @@ The share card, the structured data, the Markdown copies, `public/llms.txt` and 
 | 11 November 2026 | The channel's pieces lost their pictures when the video feed failed (19f5448) | `src/lib/__tests__/live-feed.test.ts`, since 24 December |
 | 14 November 2026 | A database address and key in the public page | `npm run build` fails (`scripts/public-script-guard.ts`, 1b55617) |
 | 14 November 2026 | The channel described as free, though it has paid tiers | `src/content/__tests__/subscribe-label.test.ts` (60a4a3c) |
-| 20 November 2026 | The robot's head cut off in its card | `npm run hero:check` (390fd7e) |
+| 20 November 2026 | The robot's head cut off in its card | `npm run hero:check` (390fd7e), until the robot left the page on 25 December 2026; the same place now keeps Krish's face inside the cut |
+| 25 December 2026 | A receipt figure wider than its panel pushed the phone page sideways, and a first check for it could not fail | `npm run mobile:check`, proved by `npm run mobile:check:self-test` |
+| 25 December 2026 | With reduced motion on, the route button showed the last route's title, or none, for a frame after a choice; the check counted visible titles and passed with the wrong one showing | `npm run hero:check` now requires the visible title to be the chosen one |
+| 25 December 2026 | Past 2400 pixels wide the hero's tabs wrapped, the panel grew past its limit and the portrait was cropped at the hairline; nothing looked wider than 1440 | `npm run hero:check` at 2560 and 3840 pixels: one row of tabs, three lines of headline, 900 pixels at most |
+| 26 December 2026 | At 1280 by 720 the fold cut the logos and one tab sat alone on a second row; the crop took the top of his head on short phones and past 2000 pixels wide | `npm run hero:check`, now at 1280 by 720 too, holds the logos and the top of his head |
+| 26 December 2026 | A phone held sideways opened on half a face with no headline, and an upright iPad got the phone's page at twice its size with the dock over the button; no size checked was wider than tall on a finger, and none was a tablet | `npm run hero:check` at five sideways and four tablet sizes: the headline, his face and the button on the first screen, and the right page for the device |
+| 26 December 2026 | Two pieces from one series touched in the live section and read as one block | `npm run hero:check` feeds it four orders of series and wants an ink rule wherever two tiles of one colour touch |
+| 26 December 2026 | The slide reader showed "1 / 30" and no way to turn the slide, and Tab walked out of it on to the page behind | `npm run hero:check` presses both arrows at four sizes and tabs round the reader |
 | 19 December 2026 | A lost setting would have stopped the count with no sign of it | The function answers with an error and logs it (2fca4f6) |
 | 21 December 2026 | A link to a page that had gone | `npm run links:check`, by hand; an entry with no address fails `npm run mobile:check` (a3d2b7c) |
 | 24 December 2026 | The index still approved a second recording of that other person, though commit 8f3b247 said it was marked | The record is marked reject, so `npm test` refuses it |
@@ -228,6 +235,9 @@ The share card, the structured data, the Markdown copies, `public/llms.txt` and 
 - **Krish:** which paid talks were confirmed since 14 November. His answer makes the count true.
 - **Krish:** whether to run the 60-second test, and with whom. It costs ten organisers a minute each and the favour of asking them.
 - **Krish:** whether a route or line on the first screen should lead to the speaker page. It changes the page.
+- **Krish:** whether the ways in, the channel and the receipts should stack on a phone as in the picture he approved on 25 December 2026. Stacked, each passes the 950 pixel limit, so the page keeps them swiped until he says to lift it.
+- **Krish:** larger originals of two photographs, him on the white chair (700 pixels wide here) and the portrait (1024). The new look shows both bigger than their files.
+- **Krish:** whether the In public photograph is framed on the right person. It shows the man in the middle of the Cannes Lions panel, as the picture he approved on 25 December 2026 did. If he is one of the other two, the crop moves (`featureId` and its `crop` in `src/content/appearances.ts`, then `npm run media`).
 - **Krish:** three places where the page and a written rule disagree. The heading "Success across UK, AU and USA." makes a geographic claim. The hero route marked "Free · 6 questions" names a price. The speaker page opens with a question, "When an AI agent does the work, who makes the call?", which the voice rules in `CLAUDE.md` ban.
 - **Control Center:** the button that sets `booked`, and a place on Krish's list for enquiries that are not about speaking.
 - **Whoever has an iPhone:** a look at the site in Safari. No check here covers it.

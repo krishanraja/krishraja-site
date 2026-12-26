@@ -85,7 +85,7 @@ export const site: SiteContent = {
   // Rendered by `npm run brand` from the bitmoji. The ?v= changes whenever the
   // card does, because LinkedIn, Slack and WhatsApp cache a preview image by URL
   // and would otherwise keep showing the old one for weeks.
-  ogImage: 'https://www.krishraja.com/og-image.png?v=20261113b',
+  ogImage: 'https://www.krishraja.com/og-image.png?v=20261225a',
   ogImageAlt: 'Krish Raja, AI-native commercial strategy leader and keynote speaker, as his bitmoji',
   // A real photograph for the structured data. Search engines match a person to
   // a face, not to a cartoon, so the bitmoji stays on the cards and the tab.
@@ -97,9 +97,8 @@ export const site: SiteContent = {
   websiteDescription:
     'Personal website of Krish Raja, AI-native commercial strategy leader, keynote speaker and founder of Mindmake',
   updated: '2026-11-20',
-  // The hero's own off-white, so a phone's address bar matches the page
-  // instead of turning blue.
-  themeColor: '#fbfaf8',
+  // The hero's own sky, so a phone's address bar matches the top of the page.
+  themeColor: '#9FD0EC',
 
   // Prose below is rendered into public/llms.txt by scripts/generate-static.mts.
   // It lives here, next to the meta it has to agree with, so the two cannot drift.
@@ -125,7 +124,7 @@ export const site: SiteContent = {
       name: 'CTRL',
       qualifier: hosts.ctrl,
       detail:
-        "a portable, private memory system that keeps an operator's judgement usable across the tools they work in.",
+        'a portable, private memory system that keeps an operator’s judgement usable across the tools they work in.',
     },
   ],
 

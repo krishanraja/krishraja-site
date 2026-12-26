@@ -1,7 +1,7 @@
 import type { DeckContent } from './types';
 
 /**
- * The thinking: a flickable deck of slides from four talks.
+ * The thinking: four lines from four talks, and a reader that holds every slide.
  *
  * Sources are the masters in public/files/slides/, 3600x2025 each.
  * `npm run media` renders two WebP widths per slide:
@@ -22,7 +22,7 @@ import type { DeckContent } from './types';
  */
 export const deck: DeckContent = {
   id: 'the-thinking',
-  title: 'I\'ve run sessions with 4000+ leaders.',
+  title: 'I’ve run sessions with 4000+ leaders.',
   sub: 'I capture the shifts behind AI builds and monetisation every week and distill them to make the complex feel simple. Flick through for yourself to get a feel for how I teach.',
   readerHint: 'Tap to read',
   sessionLabel: 'See the session',
@@ -47,13 +47,21 @@ export const deck: DeckContent = {
     { id: 'ai_economics', title: 'The Economics of AI' },
   ],
 
+  // One line from each talk, in the slide's own words. Checked against the
+  // slides themselves on 25 Dec 2026 (ab-17, aoc-25, vc-26, ae-10).
+  lines: [
+    { slide: 'ab-17', text: 'You’re not adding a tool to your company. You’re hiring a second species of worker.' },
+    { slide: 'aoc-25', text: 'Never let a worker grade its own homework.' },
+    { slide: 'vc-26', text: 'You are the architect. AI is a contractor at 100x speed.' },
+    { slide: 'ae-10', text: 'It behaves like an electricity bill and arrives looking like a rent bill.' },
+  ],
   slides: [
     // The Autonomous Business
-    { id: 'ab-17', deck: 'autonomous_business', source: 'autonomous_business_17.jpg', alt: "Slide: you're not adding a tool to your company, you're hiring a second species of worker" },
+    { id: 'ab-17', deck: 'autonomous_business', source: 'autonomous_business_17.jpg', alt: 'Slide: you’re not adding a tool to your company, you’re hiring a second species of worker' },
     { id: 'ab-23', deck: 'autonomous_business', source: 'autonomous_business_23.jpg', alt: 'Slide: AI is the brain, automation and data are the machine' },
     { id: 'ab-25', deck: 'autonomous_business', source: 'autonomous_business_25.jpg', alt: 'Slide: a terminal showing the fleet actually running, captioned before any theory, here it is' },
     { id: 'ab-26', deck: 'autonomous_business', source: 'autonomous_business_26.jpg', alt: 'Slide: she does not ask permission for routine work, she asks for the judgement calls' },
-    { id: 'ab-29', deck: 'autonomous_business', source: 'autonomous_business_29.jpg', alt: "Slide: the teams pulling ahead aren't executing the work, they're governing it" },
+    { id: 'ab-29', deck: 'autonomous_business', source: 'autonomous_business_29.jpg', alt: 'Slide: the teams pulling ahead aren’t executing the work, they’re governing it' },
     { id: 'ab-31', deck: 'autonomous_business', source: 'autonomous_business_31.jpg', alt: 'Slide: each step eliminates something you were doing yourself' },
     { id: 'ab-42', deck: 'autonomous_business', source: 'autonomous_business_42.jpg', alt: 'Slide: 120 emails of noise become 8 actions of signal' },
     { id: 'ab-46', deck: 'autonomous_business', source: 'autonomous_business_46.jpg', alt: 'Slide: the model is the brain, the harness is the body around it' },
@@ -61,7 +69,7 @@ export const deck: DeckContent = {
     // The Agentic Org Chart
     { id: 'aoc-05', deck: 'agentic_org_chart', source: 'agentic_org_chart_05.jpg', alt: 'Slide: 78 percent of organisations used AI in 2024, almost none of them redrew the org chart' },
     { id: 'aoc-06', deck: 'agentic_org_chart', source: 'agentic_org_chart_06.jpg', alt: 'Slide: 49,135 AI-attributed job cuts in four months of 2026' },
-    { id: 'aoc-11', deck: 'agentic_org_chart', source: 'agentic_org_chart_11.jpg', alt: "Slide: you're hiring a workforce, not buying a tool" },
+    { id: 'aoc-11', deck: 'agentic_org_chart', source: 'agentic_org_chart_11.jpg', alt: 'Slide: you’re hiring a workforce, not buying a tool' },
     { id: 'aoc-15', deck: 'agentic_org_chart', source: 'agentic_org_chart_15.jpg', alt: 'Slide: this is a management problem wearing a technical costume' },
     { id: 'aoc-16', deck: 'agentic_org_chart', source: 'agentic_org_chart_16.jpg', alt: 'Slide: every org chart before 2025 had a human in every box' },
     { id: 'aoc-19', deck: 'agentic_org_chart', source: 'agentic_org_chart_19.jpg', alt: 'Slide: as the base automates, the pyramid becomes a diamond' },

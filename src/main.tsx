@@ -1,10 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import App from './App.tsx'
 // Fonts are self-hosted so nothing blocks the first paint on a third-party host.
-import '@fontsource/onest/400.css'
-import '@fontsource/onest/500.css'
-import '@fontsource/onest/600.css'
-import '@fontsource/onest/700.css'
+import './assets/fonts/fonts.css'
 import './index.css'
 import { installEnquiryTrace } from './lib/enquiry'
 
