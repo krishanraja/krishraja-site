@@ -89,7 +89,7 @@
  "brands/us-bank.webp": "null",
  "/media/appearances/austin-leonard-retail-media.webp": "{\"left\":280,\"right\":280}",
  "/media/appearances/alanna-laforet-hacker-mentality.webp": "{\"top\":460,\"left\":20,\"right\":20}",
- "/media/appearances/cannes-lions-2026-day-4.webp": "{\"left\":110}",
+ "/media/appearances/cannes-lions-2026-day-4.webp": "{\"top\":15,\"bottom\":3,\"left\":110}",
  "/media/appearances/cannes-lions-2026-day-3.webp": "{\"top\":67,\"bottom\":160,\"left\":16,\"right\":390}",
  "/media/appearances/cannes-live-justin-kramm.webp": "{\"top\":167,\"bottom\":251,\"right\":743}",
  "/media/appearances/possible-2026-day-3.webp": "{\"left\":280,\"right\":280}",
@@ -108,5 +108,5 @@
  "/media/appearances/nine-data-transaction-byline.webp": "{\"top\":360,\"left\":126,\"right\":514}",
  "/media/appearances/adobe-digital-data-overload.webp": "{\"top\":200,\"left\":170,\"right\":186}",
  "/media/appearances/mumbrella360-travel-marketing-panel.webp": "{\"top\":315,\"left\":300,\"right\":260}",
- "/media/appearances/cannes-lions-2026-day-4-feature.webp": "{\"crop\":{\"left\":110},\"size\":\"master\"}"
+ "/media/appearances/cannes-lions-2026-day-4-feature.webp": "{\"crop\":{\"top\":15,\"bottom\":3,\"left\":110},\"size\":\"master\"}"
 }

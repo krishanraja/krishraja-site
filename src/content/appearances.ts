@@ -68,8 +68,9 @@ export const appearances: AppearancesContent = {
       year: '2026',
       href: 'https://www.youtube.com/watch?v=6ebe_DRwjsc',
       media: '/media/appearances/cannes-lions-2026-day-4.webp',
-      // Already a still rather than a page capture, so this only centers it.
-      crop: { left: 110 },
+      // Already a still rather than a page capture, so this centers it and takes off
+      // the strips of white page the capture left above and below the frame.
+      crop: { top: 15, bottom: 3, left: 110 },
     },
     {
       appearanceId: 'cannes-lions-2026-day-3',
