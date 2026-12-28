@@ -24,7 +24,7 @@ Event organisers deciding who to book, and leaders checking who Krish is. A book
 
 ## Where it is right now (as of 2026-12-26)
 
-<!-- north-star-state {"week_of":"2026-12-21","week_target":"private","current":"private","current_as_of":"2026-12-27","current_source":"Control Center site_enquiries with status booked (krishraja.com's enquiries, marked by Krish)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, needs a new plan.** Confirmed paid speaking bookings: at 0% of this week's target, 100% to go (figures private). Stop everything that does not help this number.
+<!-- north-star-state {"week_of":"2026-12-28","week_target":"private","current":"private","current_as_of":"2026-12-28","current_source":"Control Center site_enquiries with status booked: enquiries from krishraja.com that Krish marked as booked, and talks he added himself","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, needs a new plan.** Confirmed paid speaking bookings: at 0% of this week's target, 100% to go (figures private). This number needs a new plan. The next step that moves it goes first, every time, and other building carries on.
 
 The site is live at https://www.krishraja.com, deployed by Vercel from `main`. How it runs is in `README.md`; older state is in `docs/history/LOG.md`. A session's closeout note folds into this file from `now-notes/` on main (`.github/workflows/closeout-fold.yml`).
 
