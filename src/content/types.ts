@@ -46,6 +46,16 @@ export interface SectionHeader {
   readonly sub: string;
 }
 
+/** One of the four jobs the AI system does, and the engines that do it. */
+export interface FleetJob {
+  readonly id: 'watch' | 'decide' | 'make' | 'check';
+  readonly title: string;
+  readonly engines: readonly { readonly name: string; readonly does: string }[];
+}
+export interface FleetContent extends SectionHeader {
+  readonly jobs: readonly FleetJob[];
+}
+
 export interface TrustLogo {
   readonly asset: string;
   readonly alt: string;
@@ -172,6 +182,13 @@ export interface Appearance {
    * is a real image of that region rather than a scaled-down page.
    */
   readonly crop?: MediaCrop;
+  /**
+   * The designed thumbnail under /media/thumbs/, shown in place of the capture. Fifteen were made
+   * for this site before 25 Dec 2026, taken off with the redraw and put back on 31 Dec 2026
+   * (Krish: "the thumbnails for my podcasts, have all disappeared and that diminishes the proof").
+   * They are finished pictures; what made them is in git history. An entry without one shows `media`.
+   */
+  readonly thumb?: string;
   readonly note?: string;
 }
 
@@ -297,6 +314,8 @@ export interface Lesson {
   readonly title: string;
   readonly description: string;
   readonly link: string;
+  /** The session's own cover from its Maven page, cut by `npm run media` from public/files/sessions/. */
+  readonly cover: string;
 }
 
 /**
@@ -479,20 +498,24 @@ export interface SectionLink {
  * channel and the enquiry form. Section framing stays SectionHeader.
  */
 
-/** One of the three ways in: a wordmark or a photograph, the title, one line, one button. */
+/** One of the three ways in, all built alike: a picture, the title, one line, one button, one quiet link. */
 export interface HomeOption {
   readonly id: 'speaking' | 'mindmake' | 'channel';
-  /** A short description of the way in. Shown as the line under the speaking title; kept for the others. */
+  /** A short description of the way in. Not on the page. */
   readonly label: string;
   readonly title: string;
-  /** One line of plain text, optional. */
-  readonly line?: string;
+  /** One line of plain text. Every card has one, or the row stops lining up. */
+  readonly line: string;
   readonly cta: string;
   /** Opens the enquiry form when absent. */
   readonly href?: string;
-  /** Photograph under /media/home/. Only the speaking way in shows one. */
-  readonly image?: string;
-  /** Wordmark under /media/home/, set above the title. */
+  /** The quiet link under the button. */
+  readonly more: ExternalLink;
+  /** The picture under /media/home/: a photograph, the poster of `video`, or for the channel its stacked mark. */
+  readonly image: string;
+  /** A silent loop shown in place of the picture while the card is on screen. */
+  readonly video?: string;
+  /** Wordmark under /media/home/, laid over the picture. */
   readonly wordmark?: string;
   readonly wordmarkAlt?: string;
 }

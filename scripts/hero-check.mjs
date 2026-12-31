@@ -165,7 +165,7 @@ async function checkPortraitAndWordmarks(page, label) {
   // Only an iPhone SE is too short for his hair and his chin both; everywhere else the top of his head stays on.
   if (!label.startsWith('320px')) assert(face.hairInFrame, label + ' sliced the top of his head off');
   assert(face.clearOfCut, label + ' ran the cut through the face');
-  for (const selector of ['#build [data-id="mindmake"] .mk img', '#build [data-id="channel"] .mk img', '#live .mast img']) {
+  for (const selector of ['#build [data-id="mindmake"] .mk img', '#build [data-id="channel"] .ink-rise > img', '#live .mast img']) {
     const mark = page.locator(selector);
     await mark.scrollIntoViewIfNeeded();
     const drawn = await mark.evaluate(async image => { await image.decode(); return image.naturalWidth > 0 && image.offsetWidth > 40 && image.offsetHeight >= 20; });
@@ -258,58 +258,49 @@ async function openHome(width, height, mobile, live = { available:false }) {
 }
 
 /**
- * The live channel's colour tiles. A tile takes its series' colour and the feed decides the order,
- * so two tiles of one colour can land side by side or one above the other, and with no gap between
- * tiles they would read as one block. Added 25 Dec 2026, later the same day as the look: the rule between two stacked tiles was
- * there, but none between the lead tile and a tile beside it, and the real feed (three shows in
- * turn, so the first and fourth pieces are often the same show) drew an L of one colour. Held here
- * by shape, whatever the layout: wherever two tiles of one colour touch, the right-hand or lower
- * one carries an ink rule of 2px on that side.
+ * The four live pieces are four holo cards of one build. They were flat tiles that touched until
+ * 31 Dec 2026, and what mattered then was a rule between two of one colour. Now each stands apart, so
+ * what is held is what the cards are for: four of them, each in its own series' colour whatever the
+ * feed sends, none touching another, and in every row the pictures, dates and titles start level.
  */
-async function checkLiveTiles(width, height, mobile, series, touching) {
-  const label = width + 'px live tiles ' + series.map(name => name ?? 'none').join(', ');
-  const feed = series.map((name, index) => ({ title:'Piece ' + (index + 1), link:'https://makeyourmindup.ai/p/' + index, date:'2026-12-0' + (index + 1), series:name }));
+async function checkLiveCards(width, height, mobile, series) {
+  const label = width + 'px live cards ' + series.map(name => name ?? 'none').join(', ');
+  const feed = series.map((name, index) => ({ title:index % 2 ? 'Piece ' + (index + 1) + ' with a title long enough to run on to a second and a third line' : 'Piece ' + (index + 1), link:'https://makeyourmindup.ai/p/' + index, date:'2026-12-0' + (index + 1), series:name }));
   const { context, page } = await openHome(width, height, mobile, feed);
   try {
     await page.waitForFunction(() => document.querySelector('#live .h-ep h3')?.textContent === 'Piece 1');
-    // Under reduced motion every property has a 0.01ms transition, so for a frame a tile the feed
-    // changed still shows its last colour. Read the tiles once they have stopped.
-    await page.evaluate(async () => {
-      const frame = () => new Promise(requestAnimationFrame);
-      await frame(); await frame();
-      while (document.querySelector('#live').getAnimations({ subtree:true }).length) await frame();
-    });
-    const tiles = await page.locator('#live .h-feed .h-ep').evaluateAll(elements => elements.map(element => {
-      const box = element.getBoundingClientRect(), style = getComputedStyle(element);
-      const rules = style.boxShadow === 'none' ? [] : style.boxShadow.split(/,(?![^(]*\))/).map(shadow => {
-        const [x, y] = shadow.replace(/rgba?\([^)]*\)/, '').match(/-?[\d.]+px/g).map(parseFloat);
-        return { inset:/inset/.test(shadow), ink:/rgb\(16, 21, 28\)/.test(shadow), x, y };
-      });
-      return { left:box.left, right:box.right, top:box.top, bottom:box.bottom, colour:style.backgroundColor,
-        ruleLeft:rules.some(rule => rule.inset && rule.ink && rule.x >= 2), ruleTop:rules.some(rule => rule.inset && rule.ink && rule.y >= 2) };
+    const cards = await page.locator('#live .h-feed .h-ep').evaluateAll(elements => elements.map(element => {
+      const box = element.getBoundingClientRect(), inner = element.querySelector('.hc-in');
+      return { left:box.left, right:box.right, top:box.top, bottom:box.bottom, series:element.dataset.series ?? '', colour:getComputedStyle(inner).backgroundColor,
+        starts:[...inner.children].map(child => child.offsetTop) };
     }));
-    assert.equal(tiles.length, 4, label);
-    let met = 0;
-    for (const [index, tile] of tiles.entries()) for (const other of tiles.slice(index + 1)) {
-      if (tile.colour !== other.colour) continue;
-      const sideBySide = Math.abs(tile.right - other.left) < 1 && Math.min(tile.bottom, other.bottom) - Math.max(tile.top, other.top) > 1;
-      const stacked = Math.abs(tile.bottom - other.top) < 1 && Math.min(tile.right, other.right) - Math.max(tile.left, other.left) > 1;
-      if (sideBySide) { met += 1; assert(other.ruleLeft, label + ': two tiles of one colour touch side by side with no rule between them'); }
-      if (stacked) { met += 1; assert(other.ruleTop, label + ': two tiles of one colour touch one above the other with no rule between them'); }
+    assert.equal(cards.length, 4, label);
+    const colours = { 'mind.the.gap':'rgb(255, 107, 74)', 'under.the.hood':'rgb(183, 166, 255)', 'follow.the.money':'rgb(255, 216, 77)' };
+    let level = 0;
+    for (const [index, card] of cards.entries()) {
+      const own = colours[series[index]] ?? null;
+      if (own) assert.equal(card.colour, own, label + ': card ' + (index + 1) + ' is not in its series colour');
+      else assert(!Object.values(colours).includes(card.colour), label + ': card ' + (index + 1) + ' has no series here but wears one\'s colour');
+      for (const other of cards.slice(index + 1)) {
+        assert(card.right < other.left - 4 || other.right < card.left - 4 || card.bottom < other.top - 4 || other.bottom < card.top - 4, label + ': two cards touch');
+        if (Math.abs(card.top - other.top) > 1) continue;
+        level += 1;
+        assert.deepEqual(card.starts, other.starts, label + ': two cards in one row do not line up');
+      }
     }
-    // So that this cannot pass by measuring nothing: the layout must put as many same-colour tiles together as expected.
-    assert.equal(met, touching, label + ': expected ' + touching + ' touching pairs of one colour, found ' + met);
+    // So that this cannot pass by measuring nothing: some cards must share a row.
+    assert(level > 0, label + ': no two cards share a row');
   } finally {
     await context.close();
   }
 }
 
 /**
- * The slide reader can be turned from the screen. The section shows four lines where it showed
+ * The slide reader can be turned from the screen. The section shows four cards where it showed
  * thirty cards, so the reader is the only way to the other slides, and as first built on 25 Dec 2026 it showed
  * "1 / 30" and a close button: the arrow keys and a swipe moved it, and nothing on screen said so.
  * Held here: two arrows a thumb can hit, each moving one slide and wrapping at the ends, the arrow
- * keys still working, Tab staying inside the reader, and Escape handing focus back to the row that opened it.
+ * keys still working, Tab staying inside the reader, and Escape handing focus back to the card that opened it.
  */
 async function checkReader(width, height, mobile) {
   const label = width + 'px slide reader';
@@ -363,7 +354,7 @@ async function checkReader(width, height, mobile) {
     await page.keyboard.press('Escape');
     await reader.waitFor({ state:'detached' });
     await page.waitForFunction(() => document.activeElement?.classList.contains('h-say'));
-    assert(await row.evaluate(element => element === document.activeElement), label + ' did not hand focus back to the row that opened it');
+    assert(await row.evaluate(element => element === document.activeElement), label + ' did not hand focus back to the card that opened it');
   } finally {
     await context.close();
   }
@@ -390,23 +381,22 @@ try {
   browser = await launch();
   // mind.the.gap, under.the.hood, follow.the.money, mind.the.gap is the order the feed served on 25 Dec 2026.
   const gap = 'mind.the.gap', hood = 'under.the.hood', money = 'follow.the.money';
-  for (const [series, desktop] of [[[gap, hood, money, gap], 1], [[money, money, money, money], 5], [[hood, gap, gap, hood], 2], [[undefined, hood, 'a.new.series', undefined], 3]]) {
-    await checkLiveTiles(1440, 880, false, series, desktop);
-    await checkLiveTiles(1024, 768, false, series, desktop);
-    // On a phone each piece is its own slide with a gap before the next, so none touch.
-    await checkLiveTiles(390, 844, true, series, 0);
+  for (const series of [[gap, hood, money, gap], [money, money, money, money], [hood, gap, gap, hood], [undefined, hood, 'a.new.series', undefined]]) {
+    // Each opens its own page, so the three sizes run side by side.
+    await Promise.all([[1440, 880, false], [1024, 768, false], [390, 844, true]].map(size => checkLiveCards(...size, series)));
   }
-  console.log('live tiles passed');
-  for (const [width, height, mobile] of [[320,568,true],[390,844,true],[844,390,true],[667,375,true],[980,1750,true],[1440,880,false]]) await checkReader(width, height, mobile);
+  console.log('live cards passed');
+  for (const lot of [[[320,568,true],[390,844,true],[844,390,true]], [[667,375,true],[980,1750,true],[1440,880,false]]]) await Promise.all(lot.map(size => checkReader(...size)));
   console.log('slide reader passed');
   // `mobile` is the page expected. `device` is what differs from it: a tablet is a finger on the desktop's
   // page, and a handset asking for the desktop site keeps its own screen while its window claims 980.
   const tablet = { touch:true }, handset = { screen:{ width:412, height:735 } }, zoomedLaptop = { touch:false };
-  for (const [width, height, mobile, device = {}] of [[320,568,true],[360,640,true],[375,667,true],[390,844,true],
+  const sizes = [[320,568,true],[360,640,true],[375,667,true],[390,844,true],
     [412,915,true],[430,932,true],[540,800,true],[767,1024,true],[980,1750,true],[980,1750,true,handset],
     [667,375,true],[740,360,true],[844,390,true],[844,342,true,{ screen:{ width:844, height:390 } }],[720,450,true,zoomedLaptop],
     [768,1024,false,tablet],[820,1180,false,tablet],[1024,1366,false,tablet],[1180,820,false,tablet],
-    [1024,768,false],[1280,720,false],[1440,880,false],[2560,1440,false],[3840,1600,false]]) {
+    [1024,768,false],[1280,720,false],[1440,880,false],[2560,1440,false],[3840,1600,false]];
+  const checkSize = async ([width, height, mobile, device = {}]) => {
     const touch = device.touch ?? mobile;
     const context = await browser.newContext({ viewport:{width,height}, screen:device.screen ?? {width,height}, hasTouch:touch, isMobile:touch, reducedMotion:'reduce' });
     await context.addInitScript(() => sessionStorage.setItem('kr-loaded', '1'));
@@ -527,7 +517,9 @@ try {
     } finally {
       await context.close();
     }
-  }
+  };
+  // Every size opens its own page, so three run side by side; one at a time took minutes.
+  await Promise.all([0, 1, 2].map(async () => { while (sizes.length) await checkSize(sizes.shift()); }));
 } finally {
   await browser?.close();
   await close();

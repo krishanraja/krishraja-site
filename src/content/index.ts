@@ -4,6 +4,7 @@ export { hero } from './hero';
 export { heroRoutes, routeCopy } from './hero-routes';
 export { operate } from './operate';
 export { deck } from './deck';
+export { fleet } from './fleet';
 export { portfolio } from './portfolio';
 export { receipts } from './receipts';
 export { appearances } from './appearances';

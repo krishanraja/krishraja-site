@@ -4,6 +4,7 @@ import SlideDeck from '@/components/SlideDeck';
 import ProofPoints from '@/components/ProofPoints';
 import Contact from '@/components/Contact';
 import { HomeHero, WaysIn, Channel, InPublic, Sessions } from '@/components/home/sections';
+import { System } from '@/components/home/System';
 import { AskProvider } from '@/components/home/EnquiryDialog';
 import { PageLoader, useReveals } from '@/components/home/shared';
 import '@/components/home/home.css';
@@ -26,6 +27,7 @@ export const DesktopPage = () => (
       <HomeHero mobile={false} />
       <WaysIn mobile={false} />
       <SlideDeck />
+      <System mobile={false} />
       <Channel mobile={false} />
       <InPublic mobile={false} />
       <Sessions mobile={false} />

@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import BlockTitle from '@/components/home/BlockTitle';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { deck } from '@/content';
+import { deck, home } from '@/content';
+import { HoloCard, cardRow } from '@/components/home/HoloCard';
+import { SlideTurn } from '@/components/home/pictures';
 
 const full = (id: string) => `/media/deck/${id}-1600.webp`;
 
@@ -12,7 +14,7 @@ const deckHref = (id: string) => deck.decks.find((d) => d.id === id)?.href;
  * The full-screen reader.
  *
  * These slides were built for a projector, so this is where one is legible, and
- * where all thirty are: the section itself shows four lines. The two arrows in
+ * where all thirty are: the section itself shows four cards. The two arrows in
  * the bar, the arrow keys and a swipe all move between slides; Escape closes.
  *
  * The arrows are there because the section no longer shows thirty cards to
@@ -111,19 +113,48 @@ const Reader = ({
   );
 };
 
+/** Each talk with its line, and its own slides in deck order: `at` is where each sits among all thirty. */
+const talks = deck.lines.flatMap((line) => {
+  const first = deck.slides.find((s) => s.id === line.slide);
+  if (!first) return [];
+  const at = deck.slides.flatMap((s, i) => (s.deck === first.deck ? [i] : []));
+  return [{
+    id: first.deck,
+    title: deckTitle(first.deck),
+    line: line.text,
+    at,
+    pictures: at.map((i) => `/media/deck/${deck.slides[i].id}-640.webp`),
+    start: at.indexOf(deck.slides.indexOf(first)),
+  }];
+});
+
+const TalkCard = ({ talk, n, onOpen }: { talk: (typeof talks)[number]; n: number; onOpen: (index: number, from: HTMLButtonElement) => void }) => {
+  // The slide on the card now, so pressing it opens what the reader was looking at.
+  const up = useRef(talk.start);
+  return (
+    <HoloCard
+      as="button"
+      type="button"
+      n={n}
+      className="h-say"
+      onClick={(e) => onOpen(talk.at[up.current], e.currentTarget)}
+      picture={<SlideTurn slides={talk.pictures} start={talk.start} wait={n * 900} onShow={(i) => { up.current = i; }} />}
+    >
+      <span className="t">{talk.title}</span>
+      <span className="l">{talk.line}</span>
+    </HoloCard>
+  );
+};
+
 /**
- * The thinking: one line from each of four talks, in the slide's own words,
- * beside the talk's title. Each row is a button that opens the reader at that
- * slide, so all thirty slides and the session links stay one press away.
+ * The thinking: four talks, one card each. The picture turns over that talk's own
+ * slides, the words are one line from it, and a press opens the reader at the slide
+ * showing, so all thirty and the session links stay one press away.
  *
- * It was a flickable deck of thirty cards until 25 Dec 2026. The cards were
- * texture: at card size a projector slide's body text is about two pixels tall,
- * so the section showed thirty pictures of sentences nobody could read. Four
- * sentences set large say what the talks say.
- *
- * `compact` is passed by the mobile tree and changes nothing here now: the two
- * layouts differ only in CSS, under `.home--m` and `.home--d`. It stays so the
- * caller, which knows which tree is rendering, keeps saying so.
+ * It was thirty flickable cards until 25 Dec 2026 and four lines of text until
+ * 31 Dec 2026, when Krish said the slides had disappeared and that it diminished the
+ * proof. A projector slide is hard to read at card size, so the line is the reading
+ * and the slide is the evidence.
  */
 const SlideDeck = ({ compact = false }: { compact?: boolean }) => {
   const [open, setOpen] = useState<number | null>(null);
@@ -142,26 +173,20 @@ const SlideDeck = ({ compact = false }: { compact?: boolean }) => {
   }, []);
 
   return (
-    <section id={deck.id} className="h-sec h-mist" data-compact={compact || undefined}>
+    <section id={deck.id} className="h-sec h-mist">
       <div className="shell">
         <div className="h-sec-head">
           <BlockTitle className="h-h2" text={deck.title} />
           <p className="h-lede">{deck.sub}</p>
         </div>
-        <ul className="h-says">
-          {deck.lines.map((line) => {
-            const index = deck.slides.findIndex((s) => s.id === line.slide);
-            if (index < 0) return null;
-            return (
-              <li key={line.slide}>
-                <button type="button" className="h-say" onClick={(e) => { opener.current = e.currentTarget; setOpen(index); }}>
-                  <span className="t">{deckTitle(deck.slides[index].deck)}</span>
-                  <span className="l">{line.text}</span>
-                </button>
-              </li>
-            );
-          })}
+        <ul className={`hc-row h-says${compact ? ' h-rail mobile-snap-track' : ''}`} {...cardRow(3)}>
+          {talks.map((talk, n) => (
+            <li key={talk.id}>
+              <TalkCard talk={talk} n={n} onOpen={(index, from) => { opener.current = from; setOpen(index); }} />
+            </li>
+          ))}
         </ul>
+        {compact && <p className="h-swipe">{home.swipeHint} &rarr;</p>}
       </div>
 
       {open !== null && <Reader index={open} onClose={shut} onMove={move} />}

@@ -46,6 +46,7 @@ export const appearances: AppearancesContent = {
       year: '2026',
       href: 'https://www.youtube.com/watch?v=o2X4g-bmRWI',
       media: '/media/appearances/austin-leonard-retail-media.webp',
+      thumb: '/media/thumbs/austin-leonard-retail-media.webp',
       // The square episode artwork, without the black bars either side of it.
       crop: { left: 280, right: 280 },
     },
@@ -57,6 +58,7 @@ export const appearances: AppearancesContent = {
       year: '2026',
       href: 'https://www.signalandnoise.ai/post/alanna-laforet-developing-a-hacker-mentality-to-take-control-of-your-career-journey',
       media: '/media/appearances/alanna-laforet-hacker-mentality.webp',
+      thumb: '/media/thumbs/alanna-laforet-hacker-mentality.webp',
       // The bottom half, which is where the two headshots are.
       crop: { top: 460, left: 20, right: 20 },
     },
@@ -68,6 +70,7 @@ export const appearances: AppearancesContent = {
       year: '2026',
       href: 'https://www.youtube.com/watch?v=6ebe_DRwjsc',
       media: '/media/appearances/cannes-lions-2026-day-4.webp',
+      thumb: '/media/thumbs/cannes-lions-2026-day-4.webp',
       // Already a still rather than a page capture, so this centers it and takes off
       // the strips of white page the capture left above and below the frame.
       crop: { top: 15, bottom: 3, left: 110 },
@@ -80,6 +83,7 @@ export const appearances: AppearancesContent = {
       year: '2026',
       href: 'https://www.youtube.com/watch?v=SrqZdwyV2PA',
       media: '/media/appearances/cannes-lions-2026-day-3.webp',
+      thumb: '/media/thumbs/cannes-lions-2026-day-3.webp',
       // The player, without the page around it or the sidebar beside it.
       crop: { top: 67, bottom: 160, left: 16, right: 390 },
     },
@@ -91,6 +95,7 @@ export const appearances: AppearancesContent = {
       year: '2026',
       href: 'https://www.youtube.com/watch?v=lmXf5iiTOVk',
       media: '/media/appearances/cannes-live-justin-kramm.webp',
+      thumb: '/media/thumbs/cannes-live-justin-kramm.webp',
       // His face, filling the frame.
       crop: { top: 167, bottom: 251, right: 743 },
     },
@@ -102,6 +107,7 @@ export const appearances: AppearancesContent = {
       year: '2026',
       href: 'https://www.youtube.com/watch?v=Xiwv1L5y-2k',
       media: '/media/appearances/possible-2026-day-3.webp',
+      thumb: '/media/thumbs/possible-2026-day-3.webp',
       // The square episode artwork, without the black bars either side of it.
       crop: { left: 280, right: 280 },
     },
@@ -113,6 +119,7 @@ export const appearances: AppearancesContent = {
       year: '2026',
       href: 'https://www.youtube.com/watch?v=xPTyQ9XMmiA',
       media: '/media/appearances/possible-2026-day-2.webp',
+      thumb: '/media/thumbs/possible-2026-day-2.webp',
       // The square episode artwork, without the black bars either side of it.
       crop: { left: 280, right: 280 },
     },
@@ -124,6 +131,7 @@ export const appearances: AppearancesContent = {
       year: '2026',
       href: 'https://www.youtube.com/watch?v=6yCi20GFUN4',
       media: '/media/appearances/possible-2026-day-1.webp',
+      thumb: '/media/thumbs/possible-2026-day-1.webp',
       // The player, him on the left.
       crop: { top: 67, bottom: 160, left: 16, right: 390 },
     },
@@ -138,6 +146,7 @@ export const appearances: AppearancesContent = {
       year: '2026',
       href: 'https://www.youtube.com/watch?v=dcD-G00RDcE',
       media: '/media/appearances/dan-pratl-expertise-as-an-asset.webp',
+      thumb: '/media/thumbs/dan-pratl-expertise-as-an-asset.webp',
       // The player, both faces.
       crop: { top: 67, bottom: 160, left: 16, right: 390 },
     },
@@ -149,6 +158,7 @@ export const appearances: AppearancesContent = {
       year: '2026',
       href: 'https://www.youtube.com/watch?v=XXPm0gQOy4k',
       media: '/media/appearances/justin-kramm-authentic-voice.webp',
+      thumb: '/media/thumbs/justin-kramm-authentic-voice.webp',
       // His face, filling the frame.
       crop: { top: 143, bottom: 237, right: 675 },
     },
@@ -160,6 +170,7 @@ export const appearances: AppearancesContent = {
       year: '2026',
       href: 'https://dothinkdo.com/webinars/is-ai-strengthening-your-leadership-or-quietly-undermining-it',
       media: '/media/appearances/ai-leadership-dothinkdo-webinar.webp',
+      thumb: '/media/thumbs/ai-leadership-dothinkdo-webinar.webp',
       // His face, in the clip embedded on the page.
       crop: { top: 435, left: 669, right: 104 },
     },
@@ -171,6 +182,7 @@ export const appearances: AppearancesContent = {
       year: '2025',
       href: 'https://www.youtube.com/watch?v=Jvu7DSN9SnU',
       media: '/media/appearances/ai-edge-podcast-episode-1.webp',
+      thumb: '/media/thumbs/ai-edge-podcast-episode-1.webp',
       // All three on the call, Krish on the right.
       crop: { top: 20, bottom: 19 },
     },
@@ -182,6 +194,7 @@ export const appearances: AppearancesContent = {
       year: '2022',
       href: 'https://www.youtube.com/watch?v=6_bf9L1OX3s',
       media: '/media/appearances/give-it-a-nudge-captify.webp',
+      thumb: '/media/thumbs/give-it-a-nudge-captify.webp',
       // The player, him on stage.
       crop: { top: 67, bottom: 175, left: 16, right: 414 },
     },
@@ -229,6 +242,7 @@ export const appearances: AppearancesContent = {
       year: '2017',
       href: 'https://www.marketingmag.com.au/tech-data/nine-head-of-data-and-programmatic-why-programmatic-wont-be-a-word-within-a-few-years/',
       media: '/media/appearances/adobe-symposium-opera-house-keynote.webp',
+      thumb: '/media/thumbs/adobe-symposium-opera-house-keynote.webp',
       // No face in this one, so the masthead and the headline.
       crop: { top: 50, bottom: 140, left: 170, right: 168 },
     },
@@ -273,6 +287,7 @@ export const appearances: AppearancesContent = {
       year: '2017',
       href: 'https://mumbrella.com.au/wp-content/uploads/2017/11/Travel_program_PRINT_LR-1.pdf',
       media: '/media/appearances/mumbrella360-travel-marketing-panel.webp',
+      thumb: '/media/thumbs/mumbrella360-travel-marketing-panel.webp',
       // Nothing legible at thumbnail size, so the conference brand block.
       crop: { top: 315, left: 300, right: 260 },
     },

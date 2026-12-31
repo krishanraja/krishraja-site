@@ -1,0 +1,121 @@
+/*
+ * The holo card (HoloCard.tsx), 31 Dec 2026. Krish: "Every picture card but can we
+ * just make the corners sharp instead?"
+ *
+ * Square, a flat edge, no blurred shadow. The foil and the glare lie over the
+ * picture only, never over words. Everything that moves is a transform or an
+ * opacity, so nothing here changes a size and the page never moves with it.
+ *
+ * Shared by both trees, so no media query on width and no vh: the only media
+ * query is for people who ask for less motion.
+ */
+.hc {
+  --edge: #10151C; --face: #fff; --loop: 8.6s;
+  position: relative; display: grid; grid-template-rows: subgrid; min-width: 0; padding: 0; border: 0; background: none;
+  color: #10151C; font: inherit; text-align: left; text-decoration: none; perspective: 900px;
+}
+.hc-in {
+  position: relative; display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); align-items: start; min-width: 0;
+  background: var(--face); outline: 2px solid var(--edge); outline-offset: -2px;
+  /* A barely visible rim past the edge, so the browser smooths the edge itself as the card turns. */
+  box-shadow: 0 0 0 2px rgba(128, 128, 128, .012);
+  animation: hc-drift var(--loop) linear infinite paused; animation-delay: calc(var(--n) * -2.3s);
+}
+.hc-pic { position: relative; display: block; overflow: hidden; aspect-ratio: var(--shape, 16 / 9); background: #10151C; border: 2px solid var(--edge); isolation: isolate; }
+.hc-pic > :is(img, video) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.hc-in > :not(.hc-pic) { margin-inline: var(--hc-pad, 16px); }
+
+/* The foil: a band of colour crossing fine contour lines, so it glints along them. */
+.hc-foil, .hc-glare { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.hc-foil {
+  mix-blend-mode: hard-light; opacity: .55;
+  --lines: repeating-radial-gradient(ellipse 140% 90% at 18% 112%, #000 0 .9px, rgba(0, 0, 0, .2) 1.6px 10px);
+  -webkit-mask-image: var(--lines); mask-image: var(--lines);
+}
+.hc-foil > i {
+  position: absolute; top: -50%; left: -100%; width: 300%; height: 200%;
+  background: linear-gradient(112deg, transparent 41%, #ffb36b 44.5%, #ffe38a 46.8%, #9ff1c9 49%, #8ad7ff 51.2%, #c8a2ff 53.4%, #ff9ad1 55.5%, transparent 59%);
+  animation: hc-foil var(--loop) linear infinite paused; animation-delay: inherit;
+}
+.hc-glare { mix-blend-mode: soft-light; }
+.hc-glare > i {
+  position: absolute; inset: -50%;
+  background: radial-gradient(circle at 50% 50%, #fff 0%, rgba(255, 255, 255, .55) 12%, rgba(255, 255, 255, .14) 28%, transparent 44%);
+  animation: hc-glare var(--loop) linear infinite paused; animation-delay: inherit;
+}
+.hc-foil, .hc-glare { animation-delay: calc(var(--n) * -2.3s); }
+.hc[data-live] :is(.hc-in, .hc-foil > i, .hc-glare > i) { animation-play-state: running; }
+
+/* One slow turn round an ellipse, as twelve straight steps: at this size nobody can see the corners. */
+@keyframes hc-drift {
+  0%, 100% { transform: rotateX(0deg) rotateY(2.8deg); }
+  8.33% { transform: rotateX(0.75deg) rotateY(2.42deg); }
+  16.67% { transform: rotateX(1.3deg) rotateY(1.4deg); }
+  25% { transform: rotateX(1.5deg) rotateY(0deg); }
+  33.33% { transform: rotateX(1.3deg) rotateY(-1.4deg); }
+  41.67% { transform: rotateX(0.75deg) rotateY(-2.42deg); }
+  50% { transform: rotateX(0deg) rotateY(-2.8deg); }
+  58.33% { transform: rotateX(-0.75deg) rotateY(-2.42deg); }
+  66.67% { transform: rotateX(-1.3deg) rotateY(-1.4deg); }
+  75% { transform: rotateX(-1.5deg) rotateY(0deg); }
+  83.33% { transform: rotateX(-1.3deg) rotateY(1.4deg); }
+  91.67% { transform: rotateX(-0.75deg) rotateY(2.42deg); }
+}
+@keyframes hc-foil {
+  0%, 100% { transform: translate3d(17%, 0, 0); } 12.5% { transform: translate3d(12%, 0, 0); } 25% { transform: translate3d(0, 0, 0); } 37.5% { transform: translate3d(-12%, 0, 0); }
+  50% { transform: translate3d(-17%, 0, 0); } 62.5% { transform: translate3d(-12%, 0, 0); } 75% { transform: translate3d(0, 0, 0); } 87.5% { transform: translate3d(12%, 0, 0); }
+}
+@keyframes hc-glare {
+  0%, 100% { transform: translate3d(20%, 0, 0); } 12.5% { transform: translate3d(14%, -11%, 0); } 25% { transform: translate3d(0, -16%, 0); } 37.5% { transform: translate3d(-14%, -11%, 0); }
+  50% { transform: translate3d(-20%, 0, 0); } 62.5% { transform: translate3d(-14%, 11%, 0); } 75% { transform: translate3d(0, 16%, 0); } 87.5% { transform: translate3d(14%, 11%, 0); }
+}
+
+/*
+ * A row of cards. Every card takes the same tracks (`--rows` of them) from the row
+ * through subgrid, so a title starts where its neighbour's title starts and a button
+ * sits where its neighbour's button sits. A card may be a direct child or the only
+ * child of a list item. Do not put `container-type` or `contain` on a card or its
+ * list item: either one cuts the subgrid and the rows drift apart again.
+ */
+.hc-row { --gap: 28px; display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); column-gap: var(--gap); row-gap: 0; list-style: none; margin: 0 0 calc(-1 * var(--gap)); padding: 0; }
+.hc-row > * { display: grid; grid-row: span var(--rows); grid-template-rows: subgrid; min-width: 0; margin: 0 0 var(--gap); }
+.hc-row > :not(.hc) > .hc { grid-row: 1 / -1; }
+/* The phone's row: one card and the edge of the next. The block padding is room for the drift, which the row would clip. */
+.home--m .h-rail.hc-row { --gap: 14px; row-gap: 0; display: grid; grid-template-columns: none; grid-template-rows: repeat(calc(var(--rows) * var(--deep, 1)), auto); grid-auto-flow: column; grid-auto-columns: var(--wide, 86%); margin-block: -8px; padding-block: 8px; }
+.home--m .h-rail.hc-row > * { margin-bottom: 0; scroll-snap-align: start; }
+
+@media (hover: hover) and (pointer: fine) {
+  a.hc:hover h3, button.hc:hover .l { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+}
+.home a.hc:focus-visible, .home button.hc:focus-visible { outline: 3px solid var(--focus, #10151C); outline-offset: 5px; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hc-in, .hc-foil > i, .hc-glare > i { animation: none; }
+  .hc-foil, .hc-glare { display: none; }
+}
+
+/* The ink that rises in the Make Your Mind Up mark (RisingInk). Butter over ink at 86% is the faint mark the splash starts from. */
+.ink-rise { position: absolute; inset: 0; display: block; overflow: hidden; background: #FFD84D; }
+.ink-rise > img { position: absolute; inset: 7%; display: block; width: 86%; height: 86%; max-width: none; object-fit: contain; }
+.ink-rise .air { position: absolute; inset: 0; animation: ink-level var(--loop) cubic-bezier(.45, .05, .35, 1) infinite paused; }
+.ink-rise .air > i {
+  position: absolute; left: 0; bottom: 0; width: 200%; height: 240%;
+  background: linear-gradient(#FFD84D, #FFD84D) 0 0 / 100% calc(100% - 17px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 18' preserveAspectRatio='none'%3E%3Cpath fill='%23FFD84D' d='M0 0H400V9C350 -3 330 21 270 11S170 -1 120 12S40 20 0 9Z'/%3E%3C/svg%3E") 0 100% / 50% 18px repeat-x;
+  animation: ink-ripple 4.3s linear infinite paused;
+}
+.ink-rise .air.front > i { opacity: .5; }
+.ink-rise .air.back > i { opacity: .72; bottom: 7px; animation-duration: 6.1s; animation-direction: reverse; }
+.hc[data-live] .ink-rise :is(.air, .air > i) { animation-play-state: running; }
+@keyframes ink-ripple { to { transform: translate3d(-50%, 0, 0); } }
+/* Empty, a quick rise to full, a rest, then it settles and starts again. */
+@keyframes ink-level { 0%, 100% { transform: translate3d(0, 0, 0); } 30%, 62% { transform: translate3d(0, -112%, 0); } }
+
+/* A talk's slides turning over (SlideTurn): the next one slides across the one before, as they do on the day. */
+.slide-turn { position: absolute; inset: 0; display: block; overflow: hidden; }
+.slide-turn > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.slide-turn > .over { animation: slide-over .7s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes slide-over { from { transform: translate3d(100%, 0, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-rise .air { display: none; }
+}

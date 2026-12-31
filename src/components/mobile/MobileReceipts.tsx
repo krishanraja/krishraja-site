@@ -2,7 +2,7 @@ import { useState } from 'react';
 import MobileSection from './MobileSection';
 import { home, receipts } from '@/content';
 import { executiveProfile } from '@/content/discovery';
-import { Figure, Ranged, UnitBars, Prose } from '@/components/Receipts';
+import { Figure, Ranged, UnitBars, YearBars, Prose } from '@/components/Receipts';
 
 type Tab = 'receipts' | 'journey' | 'credentials';
 
@@ -26,15 +26,13 @@ const MobileReceipts = () => {
 
       {tab === 'receipts' && (
         <>
-          <div className="h-rail mobile-snap-track">
+          <div className="h-rail h-rc-row mobile-snap-track">
             {receipts.achievements.map((a) => (
               <article key={a.metric} className="h-rc">
                 <Figure metric={a.metric} />
                 <UnitBars units={a.units} />
-                <div>
-                  <h3><Ranged text={a.category} /></h3>
-                  <p><b>{a.context}.</b> <Prose text={a.description} /></p>
-                </div>
+                <h3><Ranged text={a.category} /></h3>
+                <p><b>{a.context}.</b> <Prose text={a.description} /></p>
               </article>
             ))}
           </div>
@@ -48,6 +46,7 @@ const MobileReceipts = () => {
             <div key={l.city} className="h-j">
               <h3>{l.city}</h3>
               <span>{l.period}</span>
+              <YearBars period={l.period} />
               <p><b>{l.role}.</b> {l.story}</p>
             </div>
           ))}
