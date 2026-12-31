@@ -28,7 +28,8 @@
   position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 3px; min-width: 0; min-height: 56px;
   margin: 0; padding: 5px 10px 10px; border: 0; border-radius: 0; overflow: hidden; isolation: isolate; cursor: pointer;
   background: #1C242E; color: #fff; font: 500 14px/1.15 var(--font-body); text-align: left; text-decoration: none; white-space: nowrap;
-  transition: color .3s ease;
+  /* Leaving, the sheet uncovers the words first, so they turn white at once; arriving, they turn ink as it passes under them. */
+  transition: color .06s linear .04s;
 }
 .mr-tile strong { font-size: 17px; font-weight: 700; line-height: 1.1; }
 /* The light: a sheet of sky with the page's 10.3 degree edge. It enters from the left and leaves to the right. */
@@ -36,7 +37,7 @@
   content: ""; position: absolute; inset: 0 -12%; z-index: -1; background: var(--sky, #9FD0EC);
   transform: translate3d(-112%, 0, 0) skewX(-10.3deg);
 }
-.mr-tile[data-state="on"] { color: var(--ink, #10151C); }
+.mr-tile[data-state="on"] { color: var(--ink, #10151C); transition: color .06s linear .08s; }
 .mr-tile[data-state="on"]::before { transform: translate3d(0, 0, 0) skewX(-10.3deg); transition: transform .5s cubic-bezier(.2, .75, .2, 1); }
 .mr-tile[data-state="was"]::before { transform: translate3d(112%, 0, 0) skewX(-10.3deg); transition: transform .5s cubic-bezier(.2, .75, .2, 1); }
 .mr-beats { position: absolute; left: 10px; right: 10px; bottom: 5px; display: flex; gap: 1px; height: 3px; overflow: hidden; }
