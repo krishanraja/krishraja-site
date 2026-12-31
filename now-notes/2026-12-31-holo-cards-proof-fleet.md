@@ -1,0 +1,3 @@
+Status: The homepage has its pictures and movement back, on a branch and not live (2026-12-31). Every picture sits on one square holo card that shimmers and drifts, on both the phone and the desktop page; swiped cards now line up, held by a check; the talk slides, podcast thumbnails, session covers, video stills, the Mindmake film and the Make Your Mind Up ink are back; a new section, `/system`, names the twelve engines Krish runs his work on. Not looked at in Safari on a real iPhone.
+Next: Krish looks at the pictures and says yes to going live, with any change to the words of the AI system section and the figures he approves for it.
+North Star check (2026-12-31): holds. This helps an organiser trust the talks; it adds no booking by itself, and the number is still U5.

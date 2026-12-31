@@ -1,0 +1,59 @@
+import type { FleetContent } from './types';
+
+/**
+ * The AI system, twelve engines in four jobs. Krish named eleven of them for this page on
+ * 31 Dec 2026 and asked for it "as minimalistically and simply as possible without
+ * overloading the screen or someone's ability to understand it"; the content engine is
+ * the twelfth.
+ *
+ * What each one does is read from its own repository's entry in ai-harness
+ * (krish-principles, references/capabilities.md). No status, no money, no client, and
+ * nothing about what a private engine holds: a name and what it is for, in one line.
+ *
+ * TODO(krish): the measured line (repositories, skills, changes merged in a month) waits
+ * for your yes in project-documentation/FACTS.md. Until then the section carries no count
+ * but the twelve you can see.
+ */
+export const fleet: FleetContent = {
+  id: 'the-system',
+  title: 'The AI system\nbehind my work.',
+  sub: 'Twelve engines I built, each with one job. Nothing goes out in my name until I say so.',
+  jobs: [
+    {
+      id: 'watch',
+      title: 'Watch',
+      engines: [
+        { name: 'Observatory', does: 'Tracks where AI is heading and scores its own calls.' },
+        { name: 'Answers Engine', does: 'Checks who AI assistants name when buyers ask.' },
+        { name: 'Music Watcher', does: 'Follows artists, gigs, set lists and new music.' },
+      ],
+    },
+    {
+      id: 'decide',
+      title: 'Decide',
+      engines: [
+        { name: 'Strategist', does: 'Turns a stuck number into a one-week test.' },
+        { name: 'Divergence Engine', does: 'Catches ideas that sound like everyone else’s.' },
+        { name: 'Compound', does: 'Keeps my own finances in view.' },
+      ],
+    },
+    {
+      id: 'make',
+      title: 'Make',
+      engines: [
+        { name: 'Content Engine', does: 'Turns research into articles, videos and carousels.' },
+        { name: 'Ghostwriter', does: 'Drafts talks and scripts from my own recorded words.' },
+        { name: 'Krish Clone', does: 'My voice and face in AI, tested against the real me.' },
+      ],
+    },
+    {
+      id: 'check',
+      title: 'Check',
+      engines: [
+        { name: 'Taste Engine', does: 'Holds what I like, learned from my own words.' },
+        { name: 'Humour Engine', does: 'Reads whether a joke lands, and why.' },
+        { name: 'Software QA', does: 'Looks at every screen on phones and desktops.' },
+      ],
+    },
+  ],
+};

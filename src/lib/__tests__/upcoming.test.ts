@@ -8,7 +8,7 @@ const slot: UpcomingLesson = {
   timeZone: 'America/New_York',
   link: 'https://maven.com/p/abc123/example',
   title: 'Example',
-  description: '',
+  description: '', cover: '/media/home/stage.jpg',
 };
 const start = Date.parse(slot.startDate);
 

@@ -6,13 +6,14 @@ import { useMobileViewport } from '@/hooks/use-mobile';
 import { sectionIdForPath } from '@/hooks/use-land-on-section';
 import AttendeeStrip from '@/components/AttendeeStrip';
 import { Btn, TextLink } from './shared';
+import { HoloCard, cardRow } from './HoloCard';
+import { OnScreenVideo, RisingInk } from './pictures';
 import { useAsk } from './EnquiryDialog';
 import { isAhead, shortDate } from '@/lib/upcoming';
 import { typeset } from '@/lib/typeset';
 import { HeroRoutes } from './HeroRoutes';
 import { routeCopy } from '@/content/hero-routes';
 import { PortraitStage } from './PortraitStage';
-import { speakerProfile } from '@/content/discovery';
 
 type Tree = { mobile: boolean };
 const d = (ms: number): CSSProperties => ({ ['--d' as string]: `${ms}ms` });
@@ -185,31 +186,31 @@ export const WaysIn = ({ mobile }: Tree) => {
           </div>
         </div>
       </div>
-      <div className={mobile ? 'shell' : undefined}>
-        <div className={`h-opts${mobile ? ' h-rail mobile-snap-track' : ''}`}>
-          {p.options.map((o, i) => {
-            const button = o.href
-              ? <Btn label={o.cta} href={o.href} external />
-              : <Btn label={o.cta} onClick={() => ask('speaking')} />;
-            return o.image ? (
-              <article key={o.id} className="h-opt h-lead" data-id={o.id}>
-                <div className="ph"><img src={o.image} alt="" loading="lazy" /></div>
-                <div className="tx">
-                  <h3>{o.title}</h3>
-                  <p className="line">{o.label}</p>
-                  {button}
-                  {o.id === 'speaking' && <TextLink label="AI keynote talks and speaking footage" href={speakerProfile.path} />}
-                </div>
-              </article>
-            ) : (
-              <article key={o.id} className="h-opt h-col h-r" data-id={o.id} style={d(i * 90)}>
-                {o.wordmark && <span className="mk"><img src={o.wordmark} alt={o.wordmarkAlt ?? ''} /></span>}
-                <h3>{o.title}</h3>
-                {o.line && <p className="line">{o.line}</p>}
-                {button}
-              </article>
-            );
-          })}
+      <div className="shell">
+        <div className={`hc-row h-opts${mobile ? ' h-rail mobile-snap-track' : ''}`} {...cardRow(4)}>
+          {p.options.map((o, i) => (
+            <HoloCard
+              key={o.id}
+              n={i}
+              className="h-opt"
+              data-id={o.id}
+              picture={
+                <>
+                  {o.video ? <OnScreenVideo src={o.video} poster={o.image} />
+                    : o.id === 'channel' && o.image ? <RisingInk mark={o.image} alt={o.wordmarkAlt ?? ''} />
+                    : <img src={o.image} alt="" loading="lazy" />}
+                  {o.wordmark && <span className="mk"><img src={o.wordmark} alt={o.wordmarkAlt ?? ''} /></span>}
+                </>
+              }
+            >
+              <h3>{o.title}</h3>
+              <p className="line">{o.line}</p>
+              <div className="acts">
+                {o.href ? <Btn label={o.cta} href={o.href} external /> : <Btn label={o.cta} onClick={() => ask('speaking')} />}
+                <TextLink label={o.more.label} href={o.more.href} external={/^https?:/.test(o.more.href)} />
+              </div>
+            </HoloCard>
+          ))}
         </div>
         <p className="h-swipe">{home.swipeHint} &rarr;</p>
       </div>
@@ -221,23 +222,16 @@ export const WaysIn = ({ mobile }: Tree) => {
 
 const fmtDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
-/** The three shows with a colour of their own (home.css). A piece from no series, or from one not named here, takes the fourth. */
-const shows = ['mind.the.gap', 'under.the.hood', 'follow.the.money'];
-const tileColour = (it: ChannelItem) => (it.series && shows.includes(it.series) ? it.series : '');
-
-/**
- * One piece as a square colour tile. The colour is the series', so it follows a piece wherever the feed puts it.
- * `same` says the tile above is the same colour, `sameLead` that the lead tile beside it is: each gets an ink rule
- * on that side, or two tiles would read as one block.
- */
-const Episode = ({ it, lead, same, sameLead }: { it: ChannelItem; lead: boolean; same: boolean; sameLead: boolean }) => {
-  const meta = <p className="h-meta">{[it.series, fmtDate(it.date)].filter(Boolean).join(', ')}{lead && it.format ? `. ${it.format}` : ''}</p>;
+/** One piece: its still, the show and day, the title. The colour behind the words is the series', so it follows a piece wherever the feed puts it. */
+const Episode = ({ it, n }: { it: ChannelItem; n: number }) => {
+  // hqdefault exists for every video; maxresdefault answers 404 when none was uploaded.
+  const still = it.video ? `https://i.ytimg.com/vi/${it.video}/hqdefault.jpg` : it.image;
   return (
-    <a className={`h-ep${lead ? ' lead' : ''}`} data-series={it.series} data-same={same || undefined} data-same-lead={sameLead || undefined} href={it.link} target="_blank" rel="noopener noreferrer">
-      {lead && meta}
+    <HoloCard as="a" n={n} className="h-ep" data-series={it.series} href={it.link} target="_blank" rel="noopener noreferrer"
+      picture={still ? <img src={still} alt="" loading="lazy" /> : null}>
+      <p className="h-meta">{[it.series, fmtDate(it.date)].filter(Boolean).join(', ')}</p>
       <h3>{typeset(it.title)}</h3>
-      {!lead && meta}
-    </a>
+    </HoloCard>
   );
 };
 
@@ -249,8 +243,6 @@ export const Channel = ({ mobile }: Tree) => {
     fetch('/api/live').then((r) => (r.ok ? r.json() : null)).then((j) => { if (live && Array.isArray(j) && j.length >= 4) setItems(j); }).catch(() => {});
     return () => { live = false; };
   }, []);
-  const four = items.slice(0, 4);
-  const rest = four.slice(1);
   return (
     <section id={c.id} className="h-sec h-live h-ink h-dark">
       <div className="shell">
@@ -258,11 +250,8 @@ export const Channel = ({ mobile }: Tree) => {
           <h2><img src={c.wordmark} alt={c.title} /></h2>
           <p className="tag">{c.sub}</p>
         </div>
-        <div className={`h-feed${mobile ? ' h-rail mobile-snap-track' : ''}`}>
-          {four[0] && <Episode it={four[0]} lead same={false} sameLead={false} />}
-          <div className="rest">
-            {rest.map((it, i) => <Episode key={it.link} it={it} lead={false} same={i > 0 && tileColour(rest[i - 1]) === tileColour(it)} sameLead={tileColour(four[0]) === tileColour(it)} />)}
-          </div>
+        <div className={`hc-row h-feed${mobile ? ' h-rail mobile-snap-track' : ''}`} {...cardRow(3)}>
+          {items.slice(0, 4).map((it, i) => <Episode key={it.link} it={it} n={i} />)}
         </div>
         <p className="h-swipe">{home.swipeHint} &rarr;</p>
         <div className="foot h-acts">
@@ -280,18 +269,26 @@ export const InPublic = ({ mobile }: Tree) => {
   const [filter, setFilter] = useState<string>('all');
   const [open, setOpen] = useState(false);
   const head = useRef<HTMLDivElement>(null);
+  const wall = useRef<HTMLUListElement>(null);
   // An entry with no capture on file stays off the page.
   const all = appearances.items.filter((a) => a.media);
-  const feature = all.find((a) => a.appearanceId === appearances.featureId);
-  // Filtering never removes a row: matches move to the front and the rest fade back.
-  // Same count, same size, so nothing under the list moves.
+  // Filtering never removes a card: matches move to the front and the rest fade back.
+  // Same count, same size, so nothing under the wall moves.
   const match = (a: (typeof all)[number]) => filter === 'all' || a.kind === filter;
   const items = [...all.filter(match), ...all.filter((a) => !match(a))];
-  const limit = open ? items.length : mobile ? 4 : 10;
-  const hidden = items.length - limit;
+  // The desktop wall opens on one large card: the chosen photograph while it matches, else the newest that does.
+  const lead = items.find((a) => a.appearanceId === appearances.featureId && match(a)) ?? items[0];
+  const ordered = mobile ? items : [lead, ...items.filter((a) => a !== lead)];
+  // The large card takes four places, so nine cards fill three rows and all twenty-one fill six.
+  const limit = open || mobile ? ordered.length : 9;
+  const hidden = ordered.length - limit;
   const toggle = () => {
     if (open) head.current?.scrollIntoView({ block: 'start' });
     setOpen(!open);
+  };
+  const choose = (id: string) => {
+    setFilter(id);
+    wall.current?.scrollTo({ left: 0 });
   };
   return (
     <section id={appearances.id} className="h-sec">
@@ -302,37 +299,30 @@ export const InPublic = ({ mobile }: Tree) => {
             <p className="h-r" style={d(120)}>{appearances.sub}</p>
             <div className="h-tabs" role="group" aria-label={appearances.title}>
               {home.wallFilters.map((f) => (
-                <button key={f.id} type="button" className="h-tab" data-label={f.label} aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}><span>{f.label}</span></button>
+                <button key={f.id} type="button" className="h-tab" data-label={f.label} aria-pressed={filter === f.id} onClick={() => choose(f.id)}><span>{f.label}</span></button>
               ))}
             </div>
           </div>
         </div>
-        <div className="h-pub">
-          {feature && (
-            <figure>
-              <img src={appearances.featureMedia} alt="" loading="lazy" />
-              <figcaption>{feature.title}</figcaption>
-            </figure>
-          )}
-          <ul className="h-wall">
-            {items.slice(0, limit).map((a) => {
-              const on = match(a);
-              // An appearance whose page is gone stays in the list as plain text, never as a dead link.
-              const link = a.href ? { href: a.href, target: '_blank', rel: 'noopener noreferrer', tabIndex: on ? 0 : -1 } : null;
-              const Piece = link ? 'a' : 'div';
-              return (
-                <li key={a.appearanceId ?? a.title} className={on ? '' : 'dim'}>
-                  <Piece className="h-piece" {...link}>
-                    <h3>{a.title}</h3>
-                    {/* The year follows the outlet, unless the outlet's own name already carries it (POSSIBLE 2026). */}
-                    <p>{a.outlet}{a.year && !a.outlet.includes(a.year) ? `, ${a.year}` : ''}</p>
-                  </Piece>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-        {(open || hidden > 0) && (
+        <ul ref={wall} className={`hc-row h-wall${mobile ? ' h-rail mobile-snap-track' : ''}`} {...cardRow(3)}>
+          {ordered.slice(0, limit).map((a, i) => {
+            const on = match(a);
+            const big = !mobile && a === lead;
+            // An appearance whose page is gone stays on the wall as a plain card, never as a dead link.
+            const link = a.href ? { as: 'a' as const, href: a.href, target: '_blank', rel: 'noopener noreferrer', tabIndex: on ? 0 : -1 } : { as: 'div' as const };
+            return (
+              <li key={a.appearanceId ?? a.title} className={[!on && 'dim', big && 'big'].filter(Boolean).join(' ') || undefined}>
+                <HoloCard {...link} n={i} className="h-piece" picture={<img src={big && a.appearanceId === appearances.featureId ? appearances.featureMedia : a.thumb ?? a.media} alt="" loading="lazy" />}>
+                  <h3>{a.title}</h3>
+                  {/* The year follows the outlet, unless the outlet's own name already carries it (POSSIBLE 2026). */}
+                  <p>{a.outlet}{a.year && !a.outlet.includes(a.year) ? `, ${a.year}` : ''}</p>
+                </HoloCard>
+              </li>
+            );
+          })}
+        </ul>
+        {mobile && <p className="h-swipe">{home.swipeHint} &rarr;</p>}
+        {!mobile && (open || hidden > 0) && (
           <div className="h-more">
             <Btn label={open ? appearances.lessLabel : `${appearances.moreLabel} (${hidden} more)`} onClick={toggle} />
           </div>
@@ -348,34 +338,42 @@ export const Sessions = ({ mobile }: Tree) => {
   // The next session, once Krish has announced it in src/content/lessons.ts.
   // Read on mount, so it never shows after it has started.
   const [next] = useState(() => (isAhead(lessons.upcoming, Date.now()) ? lessons.upcoming : null));
+  const invite = (
+    <>
+      <h3>{routeCopy.sessionInvite}</h3>
+      <p>{routeCopy.sessionLine}</p>
+      <Btn label={routeCopy.contact} href={site.links.booking} external tone={mobile ? 'dark' : 'white'} />
+    </>
+  );
   return (
     <>
       <section id={lessons.id} className="h-sec h-sessions h-sky mr-sessions">
-        <div className="shell wrap">
-          <div className="sd">
+        <div className="shell">
+          <div className="h-sec-head">
             <h2 className="h-h2" tabIndex={-1}>{lessons.title}</h2>
             <p className="h-r" style={d(120)}>{lessons.sub}</p>
-            <h3>{routeCopy.sessionInvite}</h3>
-            <p>{routeCopy.sessionLine}</p>
-            <Btn label={routeCopy.contact} href={site.links.booking} external />
           </div>
-          <ol className="h-setlist">
+          <ul className={`hc-row h-setlist${mobile ? ' h-rail mobile-snap-track' : ''}${next ? ' has-next' : ''}`} {...cardRow(3)}>
             {next && (
-              <li className="h-r next">
-                <a href={next.link} target="_blank" rel="noopener noreferrer">
-                  <time dateTime={next.startDate}>{shortDate(next)}</time>
-                  <h3>{next.title}</h3>{next.description && <p>{next.description}</p>}
-                </a>
+              <li className="next">
+                <HoloCard as="a" href={next.link} target="_blank" rel="noopener noreferrer" picture={<img src={next.cover} alt="" loading="lazy" />}>
+                  <h3>{next.title}</h3>
+                  <p><time dateTime={next.startDate}>{shortDate(next)}</time>{next.description && ` ${next.description}`}</p>
+                </HoloCard>
               </li>
             )}
             {lessons.lessons.map((l, i) => (
-              <li key={l.link} className="h-r" style={d((i + (next ? 1 : 0)) * 70)}>
-                <a href={l.link} target="_blank" rel="noopener noreferrer">
-                  <h3>{l.title}</h3><p>{l.description}</p>
-                </a>
+              <li key={l.link}>
+                <HoloCard as="a" n={i + (next ? 1 : 0)} href={l.link} target="_blank" rel="noopener noreferrer" picture={<img src={l.cover} alt="" loading="lazy" />}>
+                  <h3>{l.title}</h3>
+                  <p>{l.description}</p>
+                </HoloCard>
               </li>
             ))}
-          </ol>
+            {!mobile && <li className="invite">{invite}</li>}
+          </ul>
+          {mobile && <p className="h-swipe">{home.swipeHint} &rarr;</p>}
+          {mobile && <div className="invite">{invite}</div>}
         </div>
       </section>
       <AttendeeStrip />

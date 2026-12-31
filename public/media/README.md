@@ -1,13 +1,13 @@
 # Generated media
 
-`deck/`, `brands/` and `appearances/` are produced by `npm run media` from the masters in
-`public/files/`. Do not edit these by hand; the next run overwrites them.
+`deck/`, `brands/`, `sessions/` and `appearances/` are produced by `npm run media` from the
+masters in `public/files/`. Do not edit these by hand; the next run overwrites them.
 
-`home/` holds images placed by hand for the homepage and the profile pages, and no script
-makes them.
+`home/` holds images and one film placed by hand for the homepage and the profile pages, and
+`thumbs/` holds the fifteen designed In public thumbnails. No script makes either.
 
 The work list comes from `src/content/deck.ts`, `src/content/lessons.ts`
-(attendee logos) and `src/content/appearances.ts`, so adding an entry there
+(attendee logos and session covers) and `src/content/appearances.ts`, so adding an entry there
 and rerunning is the whole process for adding a slide, a logo or an appearance.
 
 Appearance captures are only emitted for records the content index marks

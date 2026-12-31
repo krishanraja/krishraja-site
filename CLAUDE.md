@@ -117,7 +117,7 @@ seated at the foot of the first screen rather than floating above dead backgroun
 button (and, on a screen of 640px or more, both rows of its tabs) clears the dock, the
 dock is one row of five with no sideways scroll, every rail has something to swipe to,
 the dock's "Get in touch" goes to the booking address, and no retired mobile-only string is on
-the page. `npm run mobile:check:self-test` breaks the page twenty ways and fails unless each
+the page. `npm run mobile:check:self-test` breaks the page twenty-three ways and fails unless each
 break is noticed. Give `mobile:check` a URL and it checks that page instead. Every profile is
 Chromium, so nothing here speaks for Safari on a real iPhone.
 
@@ -347,15 +347,19 @@ Rebuilt 9 Nov 2026 from the mock Krish approved round by round. The new sections
 are shared by both trees through a `mobile` prop; their copy is in `src/content/home.ts`.
 Redrawn 25 Dec 2026 in the One Slash look (Ruling, Krish, 2026-12-25: this venture takes
 the look he approved from pictures, "The rest you can upgrade"). The words did not change.
+That redraw also took nearly every picture off, and on 31 Dec 2026 Krish said it had gone
+backwards: "Text does most of the heavy lifting and that didn't used to be the case." The
+pictures came back that day, on one card (below).
 
 1. Hero, with six routes and a portrait behind the one diagonal cut, which reveals `BrainBloom` in place on both trees. `/operate` and `#how-i-operate` open the brain directly.
 2. Your choice of engagement: the three ways in (`#build`)
-3. The thinking (`SlideDeck.tsx`, shared by both trees): four lines from `deck.lines`, each opening the reader that holds all 30 slides
-4. Make Your Mind Up, the live channel (`#live`, fed by `api/live.js`)
-5. In public (`#selected-work`, one photograph beside a ruled list; ten rows on a desktop, four on a phone, then the button that opens the rest)
-6. See me in action: the sessions (`#lightning-lessons`), then the attendee logos as a still wall in a band of their own (`#attendees`)
-7. The receipts (`#proof-points`, `ProofPoints.tsx` / `MobileReceipts.tsx`)
-8. Contact (`Contact.tsx` / `MobileContact.tsx`)
+3. The thinking (`SlideDeck.tsx`, shared by both trees): four cards, one a talk, its own slides turning over in the picture and its line from `deck.lines` under it; a press opens the reader that holds all 30 slides, at the slide showing
+4. The AI system (`#the-system`, `System.tsx`, words in `src/content/fleet.ts`): four jobs, three engines in each, one line an engine. No status, money, client or private detail, and no count that is not in FACTS.md
+5. Make Your Mind Up, the live channel (`#live`, fed by `api/live.js`): four cards, each with its video still
+6. In public (`#selected-work`): a wall of cards, the first one large; nine on a desktop and then the button that opens the rest, all of them in one swiped row on a phone
+7. See me in action: the sessions with their Maven covers (`#lightning-lessons`), then the attendee logos as a still wall in a band of their own (`#attendees`)
+8. The receipts (`#proof-points`, `ProofPoints.tsx` / `MobileReceipts.tsx`)
+9. Contact (`Contact.tsx` / `MobileContact.tsx`)
 
 The operating system recordings and the portfolio shelf came off on 9 Nov 2026 (Krish).
 
@@ -364,7 +368,7 @@ two typefaces, Piazzolla 800 for headlines and figures and Sofia Sans for everyt
 both served from `src/assets/fonts/` with their licences, never an italic; sky, ink and
 white, where sky is a ground or a mark on ink and never text, a border or a focus ring on
 white; one cut, the 10.3 degree diagonal down the portrait, and everything else square
-with no radius, shadow, gradient, card or pill; one button (a square ink label, white on
+with no radius, shadow, gradient or pill, and no card but the holo card; one button (a square ink label, white on
 an ink ground, fixed height, never wraps) and an underlined text link as its quiet form;
 a small set of choices always shows every option; anything that swaps content reserves
 the space of its longest option, so clicking never moves the page; hovers change colour
@@ -372,9 +376,24 @@ or opacity only. No capital labels above a heading. Nothing under `.home--m` may
 media query; where the phone layout needs a width rule it is a container query. The cut
 belongs to this site alone: do not copy it into shared code or another repository.
 
-On a phone the ways in, the channel and the receipts are swiped sideways, where the
-approved picture stacks them, because stacked each passes the 950px a section may take.
-Whether to stack them and lift the limit is Krish's call (`docs/QUALITY_MANUAL.md`, "Open").
+**The holo card (`HoloCard.tsx`, `holo.css`)** holds every picture on the homepage (Rulings,
+Krish, 2026-12-31: holo cards, "Every picture card but can we just make the corners sharp
+instead?", always shimmering and moving slightly). Its foil and glare are the one place a
+gradient is allowed, over the picture and never over words. Four rules keep it working:
+
+- Everything that moves is a transform or an opacity, only while the card is on screen, and
+  nothing at all under reduced motion.
+- Every child after the picture is one row, and `.hc-row` gives every card in it the same rows
+  by subgrid. That is what keeps titles level with titles as a phone swipes. Give each card in
+  a row the same number of children, and pass that number to `cardRow()`.
+- **Never put `container-type` or `contain` on a card or its list item.** It cuts the subgrid
+  and the rows drift apart with no error.
+- Figures and lists with no picture (receipts, credentials, contact) stay ruled and flat.
+
+`npm run mobile:check` fails if cards in a row stop lining up or a card moves under reduced motion.
+
+On a phone the rows are swiped sideways (Ruling, Krish, 2026-12-31: "Keep swiping, fix
+alignment"), which settles the question left open on 25 December.
 
 "Work with me" was section 9 until 12 August 2026. It was a whole section explaining one
 card whose button linked to themindmaker.ai, which is what Contact does in a single row,
@@ -399,7 +418,7 @@ The contract is in `docs/enquiry-trace.md`.
 ## Short section addresses: `krishraja.com/thinking`
 
 Every section has a short address, defined once in `src/content/links.ts`:
-`/operate`, `/build`, `/thinking`, `/live`, `/work`, `/lessons`, `/receipts`,
+`/operate`, `/build`, `/thinking`, `/system`, `/live`, `/work`, `/lessons`, `/receipts`,
 `/contact`. Each opens the homepage and lands on that section. The old `#the-thinking`
 anchors work as well.
 
@@ -443,6 +462,9 @@ The work list comes from the content layer, so:
 
 - a slide: add an entry to `deck.ts` naming a file in `public/files/slides/`
 - an appearance: add an entry to `appearances.ts` with its `appearanceId`, and a `crop`
+- a session: save its Maven cover as `public/files/sessions/<name>.png`, less the strip along
+  the foot, and name it in that lesson's `cover`. On 31 Dec 2026 the strip still carried the
+  retired brand name and a retired student count, and no test can read a picture
 - an attendee logo: put `<slug>.png` in `public/files/brand logos/`, add an entry to
   `lessons.attendees`
 
@@ -455,11 +477,12 @@ and the JSON-LD as an `EducationEvent`. Until both a link and a title are filled
 nothing, and the page hides it once its start time passes. Clear it after the session. The
 3 December 2026 slot was never filled; `NOW.md` holds the way out.
 
-The designed In public thumbnails (`public/media/thumbs/`, the `thumb` field, and their
-generator `scripts/render-thumbs.cjs` with `public/files/thumbs/render.html`) left the page
-on 25 Dec 2026 and were deleted the same day: the section shows one photograph,
-`appearances.featureId`, beside a ruled list. The photographs they were cut from stay in
-`public/files/thumbs/` as masters. Git history has the rest.
+The designed In public thumbnails (`public/media/thumbs/`, the `thumb` field) left the page on
+25 Dec 2026 and came back on 31 Dec 2026, when Krish asked for them. An entry shows its
+`thumb` where it has one and its capture where it does not; `appearances.featureId` is the
+large card. Their generator (`scripts/render-thumbs.cjs`) is only in git history, before
+commit e1902f3, so a new thumbnail needs it back or an entry without one. The photographs
+they were cut from are in `public/files/thumbs/`.
 
 The operating system recordings (`os.ts`, `public/files/os screenshots/`, the video step
 of the media script and its poster fingerprints) were deleted on 13 November 2026, four

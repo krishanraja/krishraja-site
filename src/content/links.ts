@@ -1,6 +1,7 @@
 import type { SectionLink } from './types';
 import { operate } from './operate';
 import { deck } from './deck';
+import { fleet } from './fleet';
 import { receipts } from './receipts';
 import { appearances } from './appearances';
 import { lessons } from './lessons';
@@ -24,6 +25,7 @@ export const sectionLinks: readonly SectionLink[] = [
   { path: 'operate', section: operate },
   { path: 'build', section: home.practice },
   { path: 'thinking', section: deck },
+  { path: 'system', section: fleet },
   { path: 'live', section: home.channel },
   { path: 'work', section: appearances },
   { path: 'lessons', section: lessons },

@@ -1,7 +1,7 @@
 import BlockTitle from '@/components/home/BlockTitle';
 import { receipts } from '@/content';
 import { executiveProfile } from '@/content/discovery';
-import { Figure, Ranged, UnitBars, Prose } from '@/components/Receipts';
+import { Figure, Ranged, UnitBars, YearBars, Prose } from '@/components/Receipts';
 
 /**
  * The receipts on the desktop tree: four ruled rows on ink (the figure, a bar
@@ -40,6 +40,7 @@ const ProofPoints = () => {
               <div key={stop.city} className="h-j">
                 <h3>{stop.city}</h3>
                 <span>{stop.period}</span>
+                <YearBars period={stop.period} />
                 <p><b>{stop.role}.</b> {stop.story}</p>
               </div>
             ))}

@@ -5,6 +5,7 @@ import SlideDeck from '@/components/SlideDeck';
 import MobileReceipts from './MobileReceipts';
 import MobileContact from './MobileContact';
 import { HomeHero, WaysIn, Channel, InPublic, Sessions } from '@/components/home/sections';
+import { System } from '@/components/home/System';
 import { AskProvider } from '@/components/home/EnquiryDialog';
 import { PageLoader, useReveals } from '@/components/home/shared';
 import '@/components/home/home.css';
@@ -36,6 +37,7 @@ const MobileIndex = () => {
           <HomeHero mobile />
           <WaysIn mobile />
           <SlideDeck compact />
+          <System mobile />
           <Channel mobile />
           <InPublic mobile />
           <Sessions mobile />

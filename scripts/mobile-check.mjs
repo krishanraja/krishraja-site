@@ -74,6 +74,51 @@ const clippedText = (page) =>
     return bad;
   });
 
+/**
+ * Cards that share a row share their lines: picture level with picture, title with title,
+ * button with button. Krish, 31 Dec 2026: "carousel cards don't horizontally align in terms
+ * of the elements inside them". Every row of cards takes its tracks from the row by subgrid
+ * (`.hc-row` in holo.css, `.h-rc-row` in home.css), and this is what fails when one stops.
+ *
+ * `offsetTop` rather than a rect: it is where the layout put the line, before the card's
+ * drift tilts it. The large first card in In public and the invitation are built differently
+ * on purpose and sit in no comparison.
+ */
+const unlevelCards = (page) =>
+  page.evaluate(() => {
+    const bad = [];
+    let compared = 0;
+    for (const row of document.querySelectorAll('.hc-row, .h-rc-row')) {
+      const places = [...row.children].filter((el) => !el.matches('.big, .invite'));
+      const rows = new Map();
+      for (const place of places) {
+        const card = place.querySelector('.hc-in') ?? place;
+        const base = card.matches('.hc-in') ? 0 : place.offsetTop;
+        // A receipt's figure sits on the foot of its line, so a smaller one starts lower: read from its bars on.
+        const lines = [...card.children].slice(card.matches('.hc-in') ? 0 : 1).map((el) => el.offsetTop - base);
+        const at = place.offsetTop;
+        if (!rows.has(at)) rows.set(at, { lines, height: place.offsetHeight });
+        else {
+          compared += 1;
+          const first = rows.get(at);
+          const off = first.lines.findIndex((top, i) => Math.abs(top - (lines[i] ?? -999)) > 1);
+          if (off >= 0 || lines.length !== first.lines.length || Math.abs(first.height - place.offsetHeight) > 1) {
+            bad.push(`${row.closest('section[id]')?.id}: "${(card.querySelector('h3, .t')?.textContent ?? '').trim().slice(0, 24)}" line ${off + 1}`);
+          }
+        }
+      }
+    }
+    return { bad, compared };
+  });
+
+/** Anyone who asks their device for less motion gets still cards: no drift, no foil, no film. */
+const movingCards = (page) =>
+  page.evaluate(() => ({
+    cards: document.querySelectorAll('.hc').length,
+    moving: document.getAnimations().filter((a) => a.effect?.target?.closest?.('.hc') && a.effect.getComputedTiming().duration > 1).length
+      + [...document.querySelectorAll('.hc video')].filter((v) => !v.paused).length,
+  }));
+
 const browser = await launch();
 const LAPTOP = { viewport: { width: 1440, height: 900 } };
 
@@ -299,6 +344,13 @@ async function inspect(name, page) {
     clipped.slice(0, 3).join('; '),
   );
 
+  const level = await unlevelCards(page);
+  check(
+    level.compared > 0 && level.bad.length === 0,
+    `${name}: cards in a row line up`,
+    level.bad.slice(0, 3).join('; ') || `${level.compared} compared`,
+  );
+
   // The dock is orientation, not a page. One row, nothing scrolling sideways.
   const dock = await page.evaluate(() => {
     const el = document.querySelector('[role="navigation"][aria-label]');
@@ -374,6 +426,8 @@ async function inspectLaptop() {
   await page.waitForTimeout(400);
   const clipped = await clippedText(page);
   check(clipped.length === 0, 'Desktop 1440: no clipped text in the three ways in, the live tiles or the receipts', clipped.slice(0, 3).join('; '));
+  const level = await unlevelCards(page);
+  check(level.compared > 0 && level.bad.length === 0, 'Desktop 1440: cards in a row line up', level.bad.slice(0, 3).join('; ') || `${level.compared} compared`);
   await page.context().close();
 }
 
@@ -395,6 +449,18 @@ async function inspectLanding(name, profile, path = 'thinking') {
     return Math.round(el.getBoundingClientRect().top / zoom);
   });
   check(top !== null && top >= 0 && top <= 140, `${name}: /thinking lands on the slides`, `top ${top}px`);
+  await page.context().close();
+}
+
+/** The cards move for everyone else and stand still for this visitor. */
+async function inspectStill(name, profile, plant) {
+  const page = await open({ ...profile, reducedMotion: 'reduce' });
+  await page.waitForTimeout(700);
+  await page.locator('section#build').scrollIntoViewIfNeeded();
+  if (plant) await page.evaluate(plant);
+  await page.waitForTimeout(500);
+  const { cards, moving } = await movingCards(page);
+  check(cards > 0 && moving === 0, `${name}: the cards stand still when less motion is asked for`, `${moving} moving of ${cards} cards`);
   await page.context().close();
 }
 
@@ -434,6 +500,13 @@ const FAULTS = [
   ['a dock label cut short', 'no clipped text', () => {
     Object.assign(document.querySelector('[role="navigation"][aria-label] a span').style, { width: '12px', overflow: 'hidden' });
   }],
+  ['a way in whose title pushes its button out of line', 'cards in a row line up', () => {
+    document.querySelector('section#build .h-opt .line').style.marginTop = '34px';
+  }],
+  ['a receipt with bars taller than its neighbours allow', 'cards in a row line up', () => {
+    const rc = document.querySelector('section#proof-points .h-rc');
+    Object.assign(rc.style, { gridTemplateRows: 'repeat(4, auto)' });
+  }],
   ['a dock two rows deep', 'the dock stays under 110px', () => { document.querySelector('[role="navigation"][aria-label]').style.height = '130px'; }],
   ['a sixth slot in the dock', 'five slots or fewer', () => {
     const slots = document.querySelector('[role="navigation"][aria-label] a').parentElement;
@@ -457,13 +530,16 @@ async function selfTest() {
     if (!caught) missed.push(fault);
     failures = [];
   };
-  for (const [fault, label, plant] of FAULTS) {
-    const page = await open(pixel);
-    await page.waitForTimeout(900);
-    await page.evaluate(plant);
-    await inspect(fault, page);
-    await page.context().close();
-    expectFailure(fault, label);
+  // The pages load side by side, a few at a time; each fault is still planted and read on its own.
+  for (let i = 0; i < FAULTS.length; i += 5) {
+    const batch = await Promise.all(FAULTS.slice(i, i + 5).map(async (fault) => ({ fault, page: await open(pixel) })));
+    await batch[0].page.waitForTimeout(900);
+    for (const { fault: [fault, label, plant], page } of batch) {
+      await page.evaluate(plant);
+      await inspect(fault, page);
+      await page.context().close();
+      expectFailure(fault, label);
+    }
   }
   // Desktop-site mode without the zoom that brings it back to phone scale: 980px of page on a 410px screen.
   const shrunk = await open(desktopSite);
@@ -475,7 +551,12 @@ async function selfTest() {
   // The homepage opened at its top is what /thinking would show if it stopped landing on its section.
   await inspectLanding('top of page', pixel, '');
   expectFailure('/thinking left at the top of the page', 'lands on the slides');
-  console.log(`\nmobile self-test: ${FAULTS.length + 2 - missed.length} of ${FAULTS.length + 2} planted faults caught`);
+  // A card that goes on turning for someone who asked for less motion.
+  await inspectStill('restless', pixel, () => {
+    document.head.insertAdjacentHTML('beforeend', '<style>.hc-in { animation: hc-drift 8s linear infinite !important; }</style>');
+  });
+  expectFailure('a card that moves when less motion is asked for', 'stand still');
+  console.log(`\nmobile self-test: ${FAULTS.length + 3 - missed.length} of ${FAULTS.length + 3} planted faults caught`);
   return missed.length;
 }
 
@@ -494,6 +575,8 @@ for (const [name, profile] of phones) {
   await page.context().close();
 }
 await inspectLaptop();
+await inspectStill('Pixel 7', phones[0][1]);
+await inspectStill('Desktop 1440', LAPTOP);
 for (const [name, profile] of [['Desktop 1440', LAPTOP], ...phones]) await inspectLanding(name, profile);
 
 for (const p of passes) console.log(`  ok    ${p}`);

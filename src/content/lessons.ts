@@ -72,38 +72,47 @@ export const lessons: LessonsContent = {
     link: '',
     title: '',
     description: '',
+    cover: '/media/home/stage.jpg',
   },
 
+  // The covers are Krish's own, from the five Maven pages (31 Dec 2026). The strip along the foot
+  // of each was cut off before it was saved here: it carries a retired name and a student count
+  // this site must not repeat (FACTS.md). A new cover from Maven needs the same cut.
   lessons: [
     {
       title: 'Build Your AI’s Permanent Identity',
       description:
         'Give your AI a durable identity so it stays consistent across tools, sessions, and teams.',
       link: 'https://maven.com/p/8fba42/build-your-ai-s-permanent-identity',
+      cover: '/media/sessions/permanent-identity.webp',
     },
     {
       title: 'Build an Autonomous Business with AI',
       description:
         'Design and run an autonomous business where AI handles the heavy lifting.',
       link: 'https://maven.com/p/99a529/build-an-autonomous-business-with-ai',
+      cover: '/media/sessions/autonomous-business.webp',
     },
     {
       title: 'Vibe Coding: How Your Competitors Are Pulling Ahead',
       description:
         'See how AI-native teams are shipping faster, and the unfair advantage you can build with vibe coding.',
       link: 'https://maven.com/p/b118d0/vibe-coding-how-your-competitors-are-pulling-ahead',
+      cover: '/media/sessions/vibe-coding.webp',
     },
     {
       title: 'Create Your Business Agentic Org Chart',
       description:
         'Map out the agents, roles, and handoffs that run your business alongside your team.',
       link: 'https://maven.com/p/48674a/create-your-business-agentic-org-chart',
+      cover: '/media/sessions/agentic-org-chart.webp',
     },
     {
       title: 'Build Your AI Chief of Staff',
       description:
         'Stand up an AI chief of staff that drives execution, follow-ups, and decisions for you.',
       link: 'https://maven.com/p/dd0ebd/build-your-ai-chief-of-staff',
+      cover: '/media/sessions/ai-chief-of-staff.webp',
     },
   ],
 };

@@ -37,12 +37,18 @@ export const Figure = ({ metric }: { metric: string }) => (
  * heard the figure, and it carries no axis, label or claim of its own.
  */
 export const UnitBars = ({ units }: { units: Achievement['units'] }) => (
-  <div className="h-units" aria-hidden="true">
+  <div className="h-units h-r" aria-hidden="true">
     {units.map((count, row) => (
-      <span key={row}>{Array.from({ length: count }, (_, i) => <i key={i} />)}</span>
+      <span key={row}>{Array.from({ length: count }, (_, i) => <i key={i} style={{ ['--i' as string]: i }} />)}</span>
     ))}
   </div>
 );
+
+/** One bar for each year between the two in a period ("2008-2013" is five). The period beside it says the same in words. */
+export const YearBars = ({ period }: { period: string }) => {
+  const [from, to] = (period.match(/\d{4}/g) ?? []).map(Number);
+  return to > from ? <UnitBars units={[to - from]} /> : null;
+};
 
 /**
  * Prose with a number tied to the word it is hyphenated to ("18-person"), so a

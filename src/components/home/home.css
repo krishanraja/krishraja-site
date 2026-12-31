@@ -86,10 +86,8 @@
 .h-btn--white { background: #fff; color: var(--ink, #10151C); }
 /* Focus on an ink ground. The page's ring is ink with a white gap: on ink the ring cannot be
    seen, and round a white button the gap cannot either. Sky is the mark on ink, so the ring
-   there is sky, held off the edge. A colour tile has neighbours on every side, so its ring
-   is ink and sits inside it. */
+   there is sky, held off the edge. */
 .home .h-dark :focus-visible, .h-dock :focus-visible { outline: 2px solid var(--sky, #9FD0EC); outline-offset: 3px; box-shadow: none; }
-.home .h-live .h-feed a:focus-visible { outline: 3px solid var(--ink, #10151C); outline-offset: -7px; }
 .h-btn:disabled { opacity: .6; cursor: default; }
 @media (hover: hover) and (pointer: fine) {
   .h-btn:hover { background: #2C3541; }
@@ -153,48 +151,30 @@
 .engagement-qualities li::after { content: ", "; }
 .engagement-qualities li:last-child::after { content: "."; }
 .engagement-fit p { margin-top: 10px; font-weight: 700; }
-.h-opt { min-width: 0; }
-.h-opt .mk { display: block; height: 24px; }
-.h-opt .mk img { display: block; height: 100%; width: auto; max-width: none; }
-/* The Mindmake wordmark is drawn light for dark grounds; on white it is set to ink. */
-.h-opt[data-id="mindmake"] .mk img { filter: brightness(0); }
-.h-opt h3 { font-size: 31px; line-height: 1.04; }
-.h-opt .line { margin-top: 10px; }
-.h-opt .h-btn { margin-top: 22px; }
-.h-lead { background: var(--sky); }
-.h-lead .ph { position: relative; height: 190px; background: var(--behind); overflow: hidden; }
+/* Three holo cards (holo.css): picture, title, line, then the button and its quiet link. */
+.h-opts { --shape: 4 / 3; }
+.home--m .h-opts { --shape: 5 / 3; }
+.h-opt .hc-in { padding-bottom: 10px; }
+.h-opt .mk { position: absolute; left: 16px; bottom: 16px; z-index: 3; display: block; height: 26px; }
+/* The Mindmake wordmark runs from near black to mint; on the film it is set to white. */
+.h-opt .mk img { display: block; height: 100%; width: auto; max-width: none; filter: brightness(0) invert(1); }
 /* The frame's own top row is light grey and its first column a shade light (it is a video
-   still), so the box is a little larger than the band, up and to the left, and that edge is cut off. */
-.h-lead .ph img { position: absolute; inset: -.4% 0 0 -.25%; width: 100.25%; max-width: none; height: 100.4%; object-fit: cover; object-position: 50% 30%; }
-.h-lead .tx { padding: 20px 16px 22px; }
-.h-lead h3 { font-size: 31px; line-height: 1; }
-.h-lead .line { font-weight: 600; }
-.h-lead .h-btn { margin-top: 18px; }
-.h-lead .h-link { display: flex; margin-top: 10px; text-wrap: balance; }
-.h-col { padding-top: 20px; border-top: 2px solid var(--ink); }
-.h-col h3 { margin-top: 16px; }
-.home--d .h-opts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 72px; padding-inline: var(--gutter); }
-.home--d .h-lead { grid-column: 1 / -1; margin-inline: calc(-1 * var(--gutter)); display: grid; grid-template-columns: 55.56% minmax(0, 1fr); min-height: 520px; }
-.home--d .h-lead .ph { height: auto; min-height: 520px; }
-/* The band runs edge to edge while the page does. Once the content stops at 1536px the band stops
-   with it, on the same two edges as everything above and below. */
-@media (min-width: 1633px) { .home--d .h-lead { margin-inline: 0; } }
-.home--d .h-lead .tx { padding: 72px var(--gutter) 48px 48px; }
-.home--d .h-lead h3 { font-size: clamp(36px, 3.34vw, 48px); max-width: 9em; }
-.home--d .h-lead .line { margin-top: 16px; }
-.home--d .h-lead .h-btn { margin-top: 30px; }
-.home--d .h-lead .h-link { margin-top: 14px; }
-.home--d .h-col { padding-top: 44px; border-top: 0; }
-.home--d .h-col .mk { height: 36px; }
-.home--d .h-col h3 { margin-top: 22px; font-size: 36px; }
-.home--d .h-col .line { max-width: 480px; }
+   still), so the picture is a little larger than its box and that edge is cut off. */
+.h-opt[data-id="speaking"] .hc-pic > img { inset: -.4% 0 0 -.4%; width: 100.4%; height: 100.4%; object-position: 50% 30%; }
+.h-opt[data-id="mindmake"] .hc-pic > video { object-position: 55% 50%; }
+.h-opt h3 { margin-top: 18px; font-size: 29px; line-height: 1.04; }
+.h-opt .line { margin-top: 10px; }
+.h-opt .acts { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 16px; }
+.home--d .h-opt { --hc-pad: 24px; }
+.home--d .h-opt .hc-in { padding-bottom: 20px; }
+.home--d .h-opt .mk { left: 24px; bottom: 22px; height: 34px; }
+.home--d .h-opt h3 { margin-top: 24px; font-size: clamp(27px, 2.3vw, 34px); }
+.home--d .h-opt .acts { margin-top: 24px; }
 .home--d #build { padding-bottom: 72px; }
-/* Below 960px the photograph sits over its words, as on a phone. */
 @media (max-width: 959px) {
-  .home--d .h-lead { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .home--d .h-lead .ph { min-height: 0; height: 420px; }
-  .home--d .h-lead .tx { padding: 40px var(--gutter) 44px; }
-  .home--d .h-opts { column-gap: 40px; }
+  .home--d .h-opts, .home--d .h-setlist { --cols: 2; }
+  /* Two across leaves the third way in on a row of its own, so it takes the whole of it. */
+  .home--d .h-opts > :last-child { grid-column: 1 / -1; --shape: 21 / 9; }
   /* On an upright tablet the map is small: a slimmer label clears its neighbour and keeps a 44px target. */
   .home--d .h-lobe { height: 34px; padding-inline: 8px; font-size: 15px; }
   .home--d .h-lobe::after { content: ''; position: absolute; inset: -5px 0; }
@@ -211,99 +191,85 @@
 .home.home--m .h-swipe { display: block; }
 .home .h-ink .h-swipe { color: #fff; }
 
-/* the thinking: one line from each talk, each row opens the reader at its slide */
-.h-says { list-style: none; margin: 0; padding: 0; border-bottom: 2px solid var(--ink); }
-.h-says li { border-top: 2px solid var(--ink); }
-.h-say { display: block; width: 100%; padding: 14px 0 18px; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.h-say .t { display: block; font-weight: 700; }
-.h-say .l { display: block; margin: 4px 0 -.28em; padding-bottom: .28em; font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 1.08; letter-spacing: -.008em; word-spacing: .06em; text-wrap: balance; }
-.home--d .h-say { display: grid; grid-template-columns: min(300px, 28%) minmax(0, 1fr); gap: 44px; align-items: baseline; padding: 20px 0 22px; }
-.home--d .h-say .l { margin-top: 0; font-size: clamp(28px, 2.5vw, 36px); }
-@media (hover: hover) and (pointer: fine) { .h-say:hover .l { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; } }
+/* the thinking: one card a talk, its slides turning over in the picture */
+.h-says { --cols: 2; }
+.home--d .h-says { --gap: 36px; }
+.h-say { width: 100%; cursor: pointer; }
+.h-say .hc-in { padding-bottom: 16px; }
+.h-say .t { display: block; margin-top: 14px; font-weight: 700; }
+.h-say .l { display: block; margin-top: 4px; margin-bottom: -.2em; padding-bottom: .28em; font-family: var(--font-display); font-weight: 800; font-size: 25px; line-height: 1.08; letter-spacing: -.008em; word-spacing: .06em; text-wrap: balance; }
+.home--d .h-say { --hc-pad: 24px; }
+.home--d .h-say .hc-in { padding-bottom: 22px; }
+.home--d .h-say .t { margin-top: 20px; }
+.home--d .h-say .l { font-size: clamp(26px, 2.3vw, 34px); }
 
-/* live channel: square colour tiles on ink, coloured by the series, never by the position */
+/* live channel: four holo cards on ink. The words sit on the series' colour, never on the position's. */
 .h-live .mast img { display: block; height: 28px; width: auto; max-width: 100%; }
 .h-live .mast h2 { margin: 0 0 16px; padding: 0; }
 .home--d .h-live .mast img { height: 44px; }
 .home--d .h-live .mast h2 { margin-bottom: 22px; }
 .h-live .tag { margin-bottom: -.28em; padding-bottom: .28em; font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -.008em; word-spacing: .06em; text-wrap: balance; }
 .home--d .h-live .tag { font-size: clamp(44px, 4.17vw, 60px); }
-.h-feed { margin-top: 26px; }
-.home--d .h-feed { margin-top: 36px; display: grid; grid-template-columns: 1.1fr 1fr; }
-.h-feed .rest { display: grid; grid-auto-rows: 1fr; }
-/* On a phone each piece is its own slide. Stacked three deep, one long title from the feed would run the section past its height. */
-.home--m .h-feed .rest { display: contents; }
-.home--m .h-feed .h-ep { min-height: 300px; }
-.home--m .h-feed .h-ep[data-same] { box-shadow: none; }
-.h-ep { --tile: var(--show-other); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 18px 18px 20px; background: var(--tile); color: var(--ink); text-decoration: none; min-width: 0; }
-.h-ep[data-series="mind.the.gap"] { --tile: var(--show-gap); }
-.h-ep[data-series="under.the.hood"] { --tile: var(--show-hood); }
-.h-ep[data-series="follow.the.money"] { --tile: var(--show-money); }
-/* Two neighbours of one colour would read as one tile, so an ink rule parts them: along the top
-   from the tile above, and on a desktop down the left from the lead tile beside it. The feed
-   decides the order, and with three shows in turn the first and fourth are often the same one. */
-.h-ep[data-same] { box-shadow: inset 0 2px 0 var(--ink); }
-.home--d .h-ep[data-same-lead] { box-shadow: inset 2px 0 0 var(--ink); }
-.home--d .h-ep[data-same][data-same-lead] { box-shadow: inset 2px 0 0 var(--ink), inset 0 2px 0 var(--ink); }
-.h-ep h3 { font-size: 25px; line-height: 1.08; overflow-wrap: anywhere; }
-.h-ep.lead { min-height: 300px; }
-.h-ep.lead h3 { font-size: 37px; line-height: 1.02; }
-.home--d .h-ep { padding: 26px 28px; }
-.home--d .h-ep h3 { font-size: clamp(23px, 2vw, 29px); max-width: 15em; }
-.home--d .h-ep.lead { min-height: 480px; }
-.home--d .h-ep.lead h3 { font-size: clamp(40px, 3.75vw, 54px); max-width: none; }
-@media (hover: hover) and (pointer: fine) { .h-ep:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; } }
+.h-live .hc-row { --cols: 4; margin-top: 26px; }
+.home--d .h-live .hc-row { margin-top: 36px; }
+.home--m .h-live .hc-row { margin-top: 18px; }
+/* YouTube pads some stills with a thin black band above and below; a little larger and it is out of frame. */
+.h-ep .hc-pic > img { scale: 1.08; }
+.h-ep { --face: var(--show-other); --edge: var(--face); --focus: var(--sky); }
+.h-ep[data-series="mind.the.gap"] { --face: var(--show-gap); }
+.h-ep[data-series="under.the.hood"] { --face: var(--show-hood); }
+.h-ep[data-series="follow.the.money"] { --face: var(--show-money); }
+.h-ep .hc-in { padding-bottom: 20px; }
+.h-ep .h-meta { margin-top: 12px; font-size: 17px; }
+.h-ep h3 { margin-top: 6px; font-size: 25px; line-height: 1.08; overflow-wrap: anywhere; }
+.home--d .h-ep { --hc-pad: 18px; }
+.home--d .h-ep h3 { font-size: clamp(21px, 1.75vw, 25px); }
+@media (max-width: 1199px) { .home--d .h-live .hc-row { --cols: 2; } }
 .h-live .foot { margin-top: 20px; }
 .home--d .h-live .foot { margin-top: 28px; }
 
-/* in public: one photograph beside a ruled list */
-.h-pub { display: grid; gap: 20px; }
-.h-pub figure { margin: 0; }
-.h-pub figure img { display: block; width: 100%; height: 160px; object-fit: cover; object-position: 50% 42%; background: var(--mist); }
-.h-pub figcaption { margin-top: 8px; font-size: 17px; }
-.home--d .h-pub { grid-template-columns: min(560px, 42%) minmax(0, 1fr); gap: 56px; align-items: start; }
-.home--d .h-pub figure img { height: 640px; object-position: 50% 40%; }
-.home--d .h-pub figcaption { margin-top: 10px; font-size: 18px; }
-.h-wall { list-style: none; margin: 0; padding: 0; }
-.h-wall li { border-top: 2px solid var(--ink); transition: opacity .3s ease; }
-.h-wall li.dim { opacity: .32; }
-.h-wall li.dim a { pointer-events: none; }
-.h-piece { display: block; padding: 11px 0 12px; color: inherit; text-decoration: none; }
-.h-piece h3 { font-size: 21px; line-height: 1.12; }
-.h-piece p { font-size: 17px; }
-.home--d .h-piece { display: grid; grid-template-columns: minmax(0, 1fr) min(250px, 34%); gap: 20px; align-items: baseline; padding: 12px 0 13px; }
-.home--d .h-piece h3 { font-size: 23px; max-width: 17em; }
-@media (hover: hover) and (pointer: fine) { a.h-piece:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; } }
+/* in public: a wall of holo cards, the first one four places large on a desktop */
+.h-wall { --cols: 4; }
+.h-wall > li { transition: opacity .3s ease; }
+.h-wall > li.dim { opacity: .32; }
+.h-wall > li.dim a { pointer-events: none; }
+.h-piece .hc-in { padding-bottom: 14px; }
+.h-piece h3 { margin-top: 12px; font-size: 20px; line-height: 1.12; }
+.h-piece p { margin-top: 2px; font-size: 17px; line-height: 1.3; }
+.home--d .h-piece h3 { font-size: 21px; }
+/* The large card keeps no rows in step with anyone: it is as tall as the two rows beside it and its picture takes what is left. */
+.home--d .h-wall > .big { grid-column: span 2; grid-row: span 6; grid-template-rows: minmax(0, 1fr); }
+.home--d .big .h-piece { --hc-pad: 24px; grid-template-rows: minmax(0, 1fr); }
+.home--d .big .hc-in { grid-template-rows: minmax(260px, 1fr) auto auto; padding-bottom: 22px; }
+.home--d .big .hc-pic { aspect-ratio: auto; height: 100%; }
+.home--d .big .h-piece h3 { margin-top: 18px; font-size: clamp(28px, 2.5vw, 36px); }
+.home--d .big .h-piece p { font-size: 20px; }
+/* On a phone all of them ride in one row, two deep, so the wall is still a wall. */
+.home--m .h-wall { --deep: 2; --wide: 68%; --hc-pad: 12px; }
+.home--m .h-rail.h-wall > li { margin-bottom: 14px; }
 .h-more { margin-top: 26px; }
 .home--d .h-more { margin-top: 36px; }
-@media (max-width: 959px) {
-  .home--d .h-pub { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .home--d .h-pub figure img { height: 420px; }
-}
+@media (max-width: 1199px) { .home--d .h-wall { --cols: 2; } }
 
-/* sessions */
-.h-sessions .wrap { display: grid; gap: 28px; }
-.h-sessions .wrap > * { min-width: 0; }
-.home--d .h-sessions .wrap { grid-template-columns: min(480px, 36%) minmax(0, 1fr); gap: 88px; align-items: start; }
-.h-sessions .sd > p { margin-top: 12px; }
-.h-sessions .sd h3 { margin-top: 26px; font-size: 27px; }
-.h-sessions .sd .h-btn { margin-top: 20px; }
-.home--d .h-sessions .sd > p { margin-top: 16px; }
-.home--d .h-sessions .sd h3 { margin-top: 40px; font-size: 30px; max-width: 12em; }
-.home--d .h-sessions .sd .h-btn { margin-top: 24px; }
+/* sessions: Krish's own covers from Maven, five cards and the invitation as the sixth place */
 .h-sessions h2:focus { outline: none; }
-.h-setlist { list-style: none; margin: 0; padding: 0; }
-.h-setlist li { border-top: 2px solid var(--ink); }
-.h-setlist a { display: block; padding: 14px 0 16px; color: inherit; text-decoration: none; }
-.h-setlist h3 { font-size: 24px; line-height: 1.05; }
-.h-setlist p { margin-top: 6px; }
-.h-setlist time { display: block; margin-bottom: 4px; font-weight: 700; }
-/* On a phone the list is titles only; five descriptions would run the section past one screen and a bit. */
-.home--m .h-setlist p { display: none; }
-.home--d .h-setlist a { padding: 18px 0 24px; }
-.home--d .h-setlist h3 { font-size: clamp(28px, 2.4vw, 34px); }
-@media (hover: hover) and (pointer: fine) { .h-setlist a:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; } }
-@media (max-width: 959px) { .home--d .h-sessions .wrap { grid-template-columns: minmax(0, 1fr); gap: 44px; } }
+.h-setlist { --shape: 1200 / 571; }
+.h-setlist .hc-in { padding-bottom: 18px; }
+.h-setlist .hc h3 { margin-top: 14px; font-size: 25px; line-height: 1.05; }
+.h-setlist .hc p { margin-top: 10px; }
+.h-setlist time { font-weight: 700; }
+.home--d .h-setlist .hc { --hc-pad: 22px; }
+.home--d .h-setlist .hc-in { padding-bottom: 22px; }
+.home--d .h-setlist .hc h3 { margin-top: 18px; font-size: clamp(25px, 2.05vw, 30px); }
+.h-sessions .invite h3 { font-size: 27px; }
+.h-sessions .invite p { margin-top: 10px; }
+.h-sessions .invite .h-btn { margin-top: 18px; }
+.home--m .h-sessions div.invite { margin-top: 24px; }
+.home--d .h-setlist > .invite { grid-template-rows: none; align-content: end; justify-items: start; padding: 28px; background: var(--ink); color: #fff; }
+.home--d .h-setlist > .invite h3 { font-size: clamp(28px, 2.5vw, 36px); }
+/* With the next session announced there are six cards, so the invitation takes a row of its own. */
+.home--d .h-setlist.has-next > .invite { grid-column: 1 / -1; }
+.home--d .h-setlist > .invite .h-btn { max-width: 100%; }
 
 /* attendee logos: a still wall of 28 */
 .h-attend { padding-block: 38px; }
@@ -335,11 +301,18 @@
 .home--d .h-to { font-size: 26px; margin-inline: 6px; }
 .home--d .h-fig.long .h-to { font-size: 22px; }
 .h-rc h3 .h-to, .h-cv h3 .h-to { font: inherit; letter-spacing: inherit; word-spacing: inherit; margin: 0; }
-.h-units { display: grid; gap: 12px; padding: 4px 5px 0; }
-.h-units > span { display: flex; flex-wrap: wrap; gap: 6px 5px; }
-.h-units i { width: 9px; height: 26px; background: var(--sky); transform: skewX(-10.3deg); }
+/* Thirty-one bars to a line on every receipt, so 61 is always two lines and the four pictures compare. They fill in one at a time. */
+.h-units { --y: 0px; display: grid; gap: 8px; padding: 4px 4px 0; max-width: 470px; }
+.h-units > span { display: grid; grid-template-columns: repeat(31, minmax(0, 1fr)); gap: 6px 3px; }
+.h-units i { height: 22px; background: var(--sky); transform: skewX(-10.3deg); opacity: 0; transition: opacity .25s linear; transition-delay: calc(var(--i) * 16ms); }
+.h-units.in i { opacity: 1; }
+.home--d .h-units i { height: 28px; }
 /* Where a figure runs from one number to another, the first is white and the second sky. */
 .h-units > span:first-child:not(:last-child) i { background: #fff; }
+/* The journey: one bar a year, on white and on ink. */
+.h-j .h-units { padding: 8px 4px 4px; }
+.h-j .h-units i { background: var(--ink); }
+.h-ink .h-j .h-units i { background: var(--sky); }
 .h-rc h3 { --mb: 6px; }
 .h-rc p { font-size: 18px; }
 .home--d .h-rc p { font-size: 18.5px; }
@@ -461,7 +434,10 @@
 
 /* receipts on a phone: tabs, then a rail of ink panels */
 .h-rc-tabs { margin-bottom: 14px; }
-.home--m .h-rail > .h-rc { align-content: start; border-bottom: 1px solid var(--line-on-ink); }
+/* The same trick as the holo cards: the four receipts share their rows, so figure, bars, title and story each start level. */
+.home--m .h-rc-row { display: grid; grid-auto-flow: column; grid-auto-columns: 86%; grid-template-rows: repeat(4, auto); row-gap: 0; }
+.home--m .h-rail > .h-rc { grid-row: span 4; grid-template-rows: subgrid; row-gap: 14px; align-items: start; border-bottom: 1px solid var(--line-on-ink); }
+.home--m .h-rail > .h-rc .h-fig { align-self: end; }
 .h-ink .h-j { border-top-color: var(--line-on-ink); }
 .h-ink .h-creds li { border-top-color: var(--line-on-ink); }
 .h-j h3 .h-link { font: inherit; }
@@ -475,26 +451,21 @@
 .home--m .shell { container: page / inline-size; }
 /* "with 4000+ leaders." is 3px wider than a 390px phone's column at full size, which broke the title on to three lines. */
 @container page (min-width: 320px) { .home.home--m #the-thinking .h-h2 { font-size: min(40px, 10.6cqi); } }
-.home--m .h-rail > .h-opt, .home--m .h-rail > .h-rc { container-type: inline-size; }
-.home--m .h-feed .rest > * { flex: 0 0 86%; scroll-snap-align: start; min-width: 0; }
-/* A button never wraps, so on a narrow panel its label steps down instead. */
-.home--m .h-opt .h-btn { font-size: min(18px, 6cqi); padding-inline: min(20px, 5cqi); max-width: 100%; }
-.home--m .h-lead .ph { height: min(190px, 52cqi); }
-/* On its side the page is twice as wide, so a photograph takes twice the height: at 190px it was a strip through his face. */
-@container page (min-width: 560px) { .home--m .h-lead .ph { height: 300px; } .home--m .h-pub figure img { height: 320px; } }
-.home--m .h-rc .h-fig { font-size: min(45px, 13.2cqi); }
-.home--m .h-rc .h-fig.long { font-size: min(35px, 9.8cqi); }
+/* A button never wraps, so on a narrow phone its label steps down instead. Measured from the page: a card may not be a container (holo.css). */
+.home--m .h-opt .h-btn { font-size: min(18px, 5cqi); padding-inline: min(20px, 4.2cqi); max-width: 100%; }
+/* On its side the page is twice as wide, so two cards and the edge of a third. */
+@container page (min-width: 560px) { .home--m .h-rail.hc-row { --wide: 44%; } .home--m .h-wall.hc-row { --wide: 30%; } }
+.home--m .h-rc .h-fig { font-size: min(45px, 11.4cqi); }
+.home--m .h-rc .h-fig.long { font-size: min(35px, 8.4cqi); }
 .home--m .h-more { container-type: inline-size; }
 .home--m .h-more .h-btn { font-size: min(18px, 5.2cqi); padding-inline: min(20px, 4.4cqi); }
 @container page (max-width: 330px) {
-  .home--m .h-opt h3, .home--m .h-lead h3 { font-size: 27px; }
-  .home--m .h-say .l { font-size: 21px; }
-  .home--m .h-pub figure img { height: 128px; }
-  .home--m .h-piece h3 { font-size: 19px; }
-  .home--m .h-setlist h3 { font-size: 21px; }
-  .home--m .h-sessions .sd h3 { font-size: 24px; margin-top: 20px; }
+  .home--m .h-opt h3 { font-size: 26px; }
+  .home--m .h-say .l { font-size: 22px; }
+  .home--m .h-piece h3 { font-size: 18px; }
+  .home--m .h-setlist .hc h3 { font-size: 22px; }
+  .home--m .h-sessions .invite h3 { font-size: 24px; }
   .home--m .h-live .tag { font-size: 36px; }
   .home--m .h-rc p { font-size: 17px; }
-  .home--m .h-rail > .h-rc { padding: 16px 0 18px; gap: 10px; }
-  .home--m .h-setlist a { padding: 12px 0 14px; }
+  .home--m .h-rail > .h-rc { padding: 16px 0 18px; row-gap: 10px; }
 }

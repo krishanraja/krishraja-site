@@ -1,0 +1,25 @@
+/* The AI system (System.tsx). Four holo cards on sky; their pictures are one field of bars, moving four ways. */
+.h-jobs { --cols: 4; --shape: 16 / 9; }
+.h-job .hc-in { padding-bottom: 16px; }
+.hc.h-job h3 { margin-top: 18px; font-size: 30px; line-height: 1.05; }
+.hc.h-job p { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line, #C9D2DA); font-size: 17px; line-height: 1.32; align-self: stretch; }
+.hc.h-job p b { display: block; font-weight: 700; }
+.home--d .h-job { --hc-pad: 20px; }
+.home--d .h-job .hc-in { padding-bottom: 22px; }
+.home--d .hc.h-job h3 { margin-top: 20px; font-size: clamp(30px, 2.5vw, 38px); }
+.home--d .hc.h-job p { font-size: 18px; }
+@media (max-width: 1199px) { .home--d .h-jobs { --cols: 2; } }
+
+.sys-field { position: absolute; inset: 0; display: block; width: 100%; height: 100%; background: #10151C; }
+.sys-field rect { fill: #9FD0EC; opacity: .16; animation: sys-lit 6s linear infinite paused; animation-delay: calc(var(--t) * 6s - 6s); }
+.sys-field .off { animation: none; }
+.sys-field[data-job="make"] rect, .sys-field[data-job="check"] rect { animation-name: sys-stay; }
+.sys-field[data-job="decide"] rect:not(.off) { fill: #fff; animation-name: sys-stay; }
+.hc[data-live] .sys-field rect { animation-play-state: running; }
+/* A bar that lights as something passes, and a bar that stays lit until the loop starts again. */
+@keyframes sys-lit { 0% { opacity: .16; } 5% { opacity: 1; } 30%, 100% { opacity: .16; } }
+@keyframes sys-stay { 0% { opacity: .16; } 4%, 55% { opacity: 1; } 68%, 100% { opacity: .16; } }
+@media (prefers-reduced-motion: reduce) {
+  .sys-field rect { animation: none; opacity: .75; }
+  .sys-field .off { opacity: .16; }
+}

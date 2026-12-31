@@ -25,6 +25,7 @@ import { portfolio } from '../portfolio';
 import { receipts } from '../receipts';
 import { appearances } from '../appearances';
 import { deck } from '../deck';
+import { fleet } from '../fleet';
 import { lessons } from '../lessons';
 import { contact } from '../contact';
 import { nav } from '../nav';
@@ -605,7 +606,7 @@ describe('the generated artifacts are in sync with src/content/', () => {
 describe('short section addresses', () => {
   const indexHtml = readFileSync(resolve(root, 'index.html'), 'utf8');
   // os and portfolio came off the homepage on 9 Nov 2026 (Krish); build and live came on.
-  const sectionIds = [operate, home.practice, deck, home.channel, receipts, appearances, lessons, contact].map((s) => s.id);
+  const sectionIds = [operate, home.practice, deck, fleet, home.channel, receipts, appearances, lessons, contact].map((s) => s.id);
 
   it('every section has exactly one address, and every address names a real section', () => {
     expect(sectionLinks.map((l) => l.section.id).sort()).toEqual([...sectionIds].sort());

@@ -1,6 +1,7 @@
 import type { HomeContent } from './types';
 import { site } from './site';
 import { portfolio } from './portfolio';
+import { executiveProfile, speakerProfile } from './discovery';
 
 /**
  * The homepage built on 9 Nov 2026, approved by Krish round by round in review.
@@ -16,12 +17,15 @@ import { portfolio } from './portfolio';
  * Krish rejected the first version for carrying three or four blocks of text
  * per card and for headers that sat differently on each card.
  *
- * 25 Dec 2026, the One Slash look: the speaking way in is a photograph beside
- * its words, the other two are a wordmark over theirs. The Mindmake and channel
- * labels came off the page with the look; the fields stay.
+ * 31 Dec 2026: all three are the same holo card again, each with a picture that
+ * moves (Krish: the redraw of 25 Dec left them "outdated and visually stunted").
+ * The Mindmake film is the one on mindmake.co; the channel shows the splash from
+ * makeyourmindup.ai. Every line and link is one the site already carried.
  */
 
 const MYMU = 'https://home.makeyourmindup.ai';
+const channelLine = 'What’s coming in AI, before it’s obvious.';
+const youtube = { label: 'YouTube', href: 'https://www.youtube.com/@makeyourmind-up' } as const;
 
 const engagementFit = {
   lead: 'Leaders I work best with',
@@ -46,9 +50,10 @@ export const home: HomeContent = {
         id: 'speaking',
         label: 'Speaking & immersion sessions',
         title: 'Educate and inspire your team on what’s next.',
-        line: 'Sydney Opera House · Maven',
+        line: 'Speaking & immersion sessions',
         cta: 'Book an immersion session',
         href: site.links.booking,
+        more: { label: 'AI keynote talks and speaking footage', href: speakerProfile.path },
         image: '/media/home/stage.jpg',
       },
       {
@@ -58,6 +63,9 @@ export const home: HomeContent = {
         line: portfolio.primary.description,
         cta: 'See the advisory practice',
         href: site.links.mindmake,
+        more: { label: 'Advisory work', href: executiveProfile.path },
+        image: '/media/home/mindmake-engine.webp',
+        video: '/media/home/mindmake-engine.mp4',
         wordmark: '/media/home/mindmake-wordmark.png',
         wordmarkAlt: 'Mindmake',
       },
@@ -65,10 +73,12 @@ export const home: HomeContent = {
         id: 'channel',
         label: 'Subscribe to the channel',
         title: 'Keep up to date with live business learnings.',
+        line: channelLine,
         cta: 'Subscribe',
         href: site.links.subscribe,
-        // The official one-line wordmark, ink for a white ground.
-        wordmark: '/media/home/mymu-oneline-ink.svg',
+        more: youtube,
+        // The brand's stacked mark, whole and in ink. The splash fills it.
+        image: '/media/home/mymu-square-ink.svg',
         wordmarkAlt: 'Make Your Mind Up',
       },
     ],
@@ -77,7 +87,7 @@ export const home: HomeContent = {
   channel: {
     id: 'live',
     title: 'Make Your Mind Up',
-    sub: 'What’s coming in AI, before it’s obvious.',
+    sub: channelLine,
     wordmark: '/media/home/mymu-oneline.svg',
     series: [
       { name: 'follow.the.money', day: 'Mon' },
@@ -85,7 +95,7 @@ export const home: HomeContent = {
       { name: 'mind.the.gap', day: 'Fri' },
     ],
     subscribe: { label: 'Subscribe', href: site.links.subscribe },
-    youtube: { label: 'YouTube', href: 'https://www.youtube.com/@makeyourmind-up' },
+    youtube,
     feedUrl: `${MYMU}/feed`,
     youtubeChannelId: 'UCvxmp6eKUqrjGGbCGl7f9-A',
     snapshotLabel: 'Latest episodes',
