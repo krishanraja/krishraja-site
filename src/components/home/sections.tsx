@@ -251,7 +251,9 @@ export const Channel = ({ mobile }: Tree) => {
           <p className="tag">{c.sub}</p>
         </div>
         <div className={`hc-row h-feed${mobile ? ' h-rail mobile-snap-track' : ''}`} {...cardRow(3)}>
-          {items.slice(0, 4).map((it, i) => <Episode key={it.link} it={it} n={i} />)}
+          {/* Keyed by place, not by piece: a card that moved when the live feed replaced the saved list
+              took a phone's scroll with it, and the row opened on its oldest piece. */}
+          {items.slice(0, 4).map((it, i) => <Episode key={i} it={it} n={i} />)}
         </div>
         <p className="h-swipe">{home.swipeHint} &rarr;</p>
         <div className="foot h-acts">

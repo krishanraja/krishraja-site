@@ -220,6 +220,7 @@ The share card, the structured data, the Markdown copies, `public/llms.txt` and 
 
 | Date | What got through | What stops it now |
 |---|---|---|
+| 31 December 2026 | On a phone the live row opened on its oldest piece, because the browser followed a card that moved when the live feed arrived; seen on the live site | `npm run hero:check` holds the feed back, lets it arrive and reads where the row stands |
 | 31 December 2026 | Swiped cards did not line up with each other, and the look of 25 December had taken the slides, covers and thumbnails off; Krish saw both on his phone | `npm run mobile:check` reads every line of every card in a row ("cards in a row line up"). Nothing can tell that a page has too few pictures |
 | 12 August 2026 | Phones showed the desktop page at 40% of its size | `npm run mobile:check` (25b5efb); blocks the merge since 24 December |
 | 19 August 2026 | Another person's podcast on the wall | `npm test`: only records the index approves |

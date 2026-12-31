@@ -269,6 +269,8 @@ async function checkLiveCards(width, height, mobile, series) {
   const { context, page } = await openHome(width, height, mobile, feed);
   try {
     await page.waitForFunction(() => document.querySelector('#live .h-ep h3')?.textContent === 'Piece 1');
+    // A card keeps its place and takes the new piece's colour, which fades across: read it once it has settled.
+    await page.evaluate(() => Promise.all([...document.querySelectorAll('#live .h-ep')].flatMap(card => card.getAnimations({ subtree:true })).filter(move => move instanceof CSSTransition).map(move => move.finished.catch(() => {}))));
     const cards = await page.locator('#live .h-feed .h-ep').evaluateAll(elements => elements.map(element => {
       const box = element.getBoundingClientRect(), inner = element.querySelector('.hc-in');
       return { left:box.left, right:box.right, top:box.top, bottom:box.bottom, series:element.dataset.series ?? '', colour:getComputedStyle(inner).backgroundColor,
@@ -290,6 +292,30 @@ async function checkLiveCards(width, height, mobile, series) {
     }
     // So that this cannot pass by measuring nothing: some cards must share a row.
     assert(level > 0, label + ': no two cards share a row');
+  } finally {
+    await context.close();
+  }
+}
+
+/**
+ * The phone's row opens on the newest piece. The page draws a saved list and then swaps in the live
+ * one, so a saved piece still in the feed moves along. On 31 Dec 2026 the browser followed it and the
+ * row opened on its oldest card. The feed is held back until the saved list has been laid out.
+ */
+async function checkLiveOpensOnNewest() {
+  const { context, page } = await openHome(390, 844, true, { available:false });
+  try {
+    const saved = await page.locator('#live .h-ep').evaluateAll(cards => cards.map(card => ({ title:card.querySelector('h3').textContent, link:card.href, date:'2026-11-06' })));
+    let answer;
+    const held = new Promise(resolve => { answer = resolve; });
+    await page.route('**/api/live', async route => { await held; await route.fulfill({ json:[1, 2, 3].map(n => ({ title:'Newer ' + n, link:'https://makeyourmindup.ai/p/newer-' + n, date:'2026-12-0' + n })).concat(saved[0]) }); });
+    await page.reload();
+    await page.locator('#live').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(600);
+    answer();
+    await page.waitForFunction(() => document.querySelector('#live .h-ep h3')?.textContent === 'Newer 1');
+    await page.waitForTimeout(400);
+    assert.equal(await page.locator('#live .h-feed').evaluate(row => Math.round(row.scrollLeft)), 0, 'the live row does not open on its newest piece');
   } finally {
     await context.close();
   }
@@ -385,6 +411,7 @@ try {
     // Each opens its own page, so the three sizes run side by side.
     await Promise.all([[1440, 880, false], [1024, 768, false], [390, 844, true]].map(size => checkLiveCards(...size, series)));
   }
+  await checkLiveOpensOnNewest();
   console.log('live cards passed');
   for (const lot of [[[320,568,true],[390,844,true],[844,390,true]], [[667,375,true],[980,1750,true],[1440,880,false]]]) await Promise.all(lot.map(size => checkReader(...size)));
   console.log('slide reader passed');
