@@ -61,39 +61,39 @@ I capture the shifts behind AI builds and monetisation every week and distill th
 
 ## The AI system behind my work.
 
-Twelve engines I built around my taste, judgement, standards and vision. Nothing goes out in my name until I say so.
+I built twelve engines to carry my taste, judgement, standards and vision further than I can alone. Nothing goes out in my name until I say so.
 
 ### Watch
 
-**Observatory** Predicts where AI is heading, then checks if it was right.
+**Observatory** Sees where AI is heading while there’s still time to act.
 
-**Answers Engine** Checks whether AI assistants mention my businesses to buyers.
+**Answers Engine** Shows which businesses win when buyers ask AI instead of searching.
 
-**Music Watcher** Builds my music brain and captures my taste.
+**Music Watcher** Builds a music brain that grows with my taste.
 
 ### Decide
 
-**Strategist** Finds a one-week test when a business goal stalls.
+**Strategist** Turns a big ambition into something I can test in a week.
 
-**Divergence Engine** Warns me when an idea sounds like everyone else’s.
+**Divergence Engine** Pushes my thinking past what everyone else’s AI would say.
 
-**Compound** Keeps track of my own finances.
+**Compound** Shows me the big picture of my own money.
 
 ### Make
 
-**Content Engine** Turns research into articles, videos and carousels.
+**Content Engine** Makes what’s coming in AI clear enough to act on.
 
-**Ghostwriter** Drafts talks and scripts from my own recorded words.
+**Ghostwriter** Carries my thinking from my own words to the stage.
 
-**Krish Clone** My AI voice and face, checked against the real me.
+**Krish Clone** My AI voice and face, for rooms I can’t be in.
 
 ### Check
 
-**Taste Engine** Learns what I like from my own words.
+**Taste Engine** Teaches AI what great looks like to me.
 
-**Humour Engine** Checks that my humour reads the way I meant it.
+**Humour Engine** Protects the human part AI still struggles with: wit.
 
-**Software QA** Checks my websites and apps on phones and desktops.
+**Software QA** Holds everything I build to a standard people can feel.
 
 What’s coming in AI, before it’s obvious.
 
