@@ -1,0 +1,3 @@
+Status: The first screen of the homepage has a new block in place of the button and six text tabs Krish disliked: the drawn Make Your Mind Up wordmark in the subscribe button, and six offers under it, each named, explained and linked, with a light moving across them. "Speaking" is new there. On a branch with a preview, not live. (2026-12-31)
+Next: Krish opens the preview on his phone and says whether the block, with Speaking in it, goes live.
+North Star check (2026-12-31): holds. The first screen now says that he speaks and links to his talks, which an organiser could not see there before; no booking is added by it, and the number is still U5.

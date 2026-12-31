@@ -43,23 +43,23 @@ async function checkLead(page, label) {
   });
   assert(hierarchy.h1 >= hierarchy.line * 1.45, label + ' lost the type hierarchy under the H1');
   assert(hierarchy.fits, label + ' pushed the line under the H1 sideways');
-  assert(hierarchy.routeIsGrouped, label + ' separated the line under the H1 from the route selector');
+  assert(hierarchy.routeIsGrouped, label + ' separated the line under the H1 from the offers');
 }
 
 /**
- * A wide desktop. From 1264px up the six tabs sit on one row, as in the approved picture, and the
+ * A wide desktop. The six offers sit three and three, and the
  * panel is never taller than its 900px limit. Added 25 Dec 2026 with the 2560px size: past about
  * 2400px the words' column had narrowed until the tabs wrapped and the panel grew, and nothing here
  * looked wider than 1440.
  */
 async function checkWide(page, label) {
   const wide = await page.locator('#hero').evaluate(hero => ({
-    rows: new Set([...hero.querySelectorAll('.mr-index')].map(tab => Math.round(tab.getBoundingClientRect().top))).size,
+    rows: new Set([...hero.querySelectorAll('.mr-tile')].map(tile => Math.round(tile.getBoundingClientRect().top))).size,
     height: hero.offsetHeight,
     logos: hero.querySelector('[data-trust-strip]').getBoundingClientRect().bottom,
     screen: innerHeight,
   }));
-  assert.equal(wide.rows, 1, label + ' breaks the six tabs on to ' + wide.rows + ' rows');
+  assert.equal(wide.rows, 2, label + ' sets the six offers on ' + wide.rows + ' rows');
   assert(wide.height <= 900, label + ' grows the first screen to ' + wide.height + 'px, past its 900px limit');
   // On a 1280 by 720 laptop the logos were cut by the fold and "Modules" sat alone on a second row.
   assert(wide.logos <= wide.screen, label + ' cuts the logos off at the foot of the first screen, ' + Math.round(wide.logos - wide.screen) + 'px past it');
@@ -201,42 +201,60 @@ async function settledFit(fit) {
   return state;
 }
 
-// heroRoutes in src/content/hero-routes.ts, in order. This script runs under plain Node,
-// which cannot import the TypeScript content layer.
+// heroRoutes in src/content/hero-routes.ts, in order: what each tile says and where it goes. This
+// script runs under plain Node, which cannot import the TypeScript content layer.
 const routes = [
-  ['media', 'Subscribe to Make Your Mind Up'],
-  ['immersion', 'See an AI Immersion Session'],
-  ['sprint', 'Explore the AI Brain Sprint'],
-  ['ongoing', 'Discuss a longer-term engagement'],
-  ['audit', 'Take the AI Judgement Audit'],
-  ['modules', 'Choose an AI Brain module'],
+  ['speaking', 'Speaking', 'Keynotes', '/ai-keynote-speaker'],
+  ['immersion', 'Immersion', 'Team session', '#lightning-lessons'],
+  ['sprint', 'Sprint', '30-day build', 'https://mindmake.co'],
+  ['ongoing', 'Advisory', 'Ongoing', null],
+  ['audit', 'Audit', '6 questions', 'https://mindmake.co'],
+  ['modules', 'Modules', 'Choose one', 'https://mindmake.co'],
 ];
 
 /**
- * Each route shows its own title on the one button, and the button never changes size. Until
- * 25 Dec 2026 this place checked the small pictures beside each route; the look has none. All six
- * titles sit in one cell, so the size is the longest one's whichever is showing.
+ * Everything on offer is readable without a press. Until 31 Dec 2026 this place checked one button whose
+ * title changed and six tabs that said one word each; Krish: it did not "make it clear in a small amount
+ * of space what I can offer at a glance and it sprawls over two lines on mobile". So each of the six
+ * offers must show its name and its line whole, in even rows of one height, and be its own link; the top
+ * row must show the channel's drawn wordmark; and the light crossing them may not move or resize a thing.
  */
 async function checkRoutes(page, label) {
-  const sizes = [];
-  for (const [id, title] of routes) {
-    await page.locator(`#hero .mr-index[data-route="${id}"]`).focus();
-    const button = page.locator('#hero .mr-mainlink');
-    assert.equal(await button.getAttribute('data-route'), id, label);
-    assert.deepEqual(await button.locator('.mr-title[data-on]').allTextContents(), [title], label + ' shows the wrong title for ' + id);
-    const shown = await button.evaluate(element => ({
-      width: element.offsetWidth, height: element.offsetHeight,
-      visible: [...element.querySelectorAll('.mr-title')].filter(item => getComputedStyle(item).visibility === 'visible').length,
-      // Read in the same instant as the choice, with no frame in between: the title that can be seen is the chosen one.
-      currentIsVisible: getComputedStyle(element.querySelector('.mr-title[data-on]')).visibility === 'visible',
-      clipped: element.scrollWidth > element.clientWidth + 1 || element.scrollHeight > element.clientHeight + 1,
-    }));
-    assert.equal(shown.visible, 1, label + ' does not show exactly one route title: ' + shown.visible);
-    assert(shown.currentIsVisible, label + ' is still showing another route\'s title after ' + id + ' was chosen');
-    assert(!shown.clipped, label + ' clips the title of ' + id);
-    sizes.push(shown.width + 'x' + shown.height);
-  }
-  assert.equal(new Set(sizes).size, 1, label + ' changes the button size between routes: ' + sizes.join(', '));
+  const read = () => page.locator('#hero .mr-route').evaluate(block => {
+    const zoom = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    const logo = block.querySelector('.mr-mainlink img');
+    const inside = (part, whole) => { const a = part.getBoundingClientRect(), b = whole.getBoundingClientRect(); return a.left >= b.left && a.right <= b.right && a.top >= b.top && a.bottom <= b.bottom; };
+    return {
+      logo: { alt: logo.alt, drawn: logo.complete && logo.naturalWidth > 0, whole: inside(logo, logo.parentElement), wide: logo.offsetWidth },
+      lead: block.querySelector('.mr-mainlink').getAttribute('href'),
+      tiles: [...block.querySelectorAll('.mr-tile')].map(tile => {
+        const rect = tile.getBoundingClientRect(), name = tile.querySelector('strong'), line = tile.querySelector('.mr-line');
+        return {
+          id: tile.dataset.route, name: name.textContent, line: line.textContent, href: tile.getAttribute('href'),
+          whole: inside(name, tile) && inside(line, tile), lineSize: parseFloat(getComputedStyle(line).fontSize),
+          top: Math.round(rect.top / zoom), width: Math.round(rect.width / zoom), height: Math.round(rect.height / zoom),
+        };
+      }),
+    };
+  });
+  const block = await read();
+  assert.deepEqual([block.logo.alt, block.logo.drawn, block.logo.whole], ['Make Your Mind Up', true, true], label + ' does not show the whole Make Your Mind Up wordmark on the button');
+  assert(block.logo.wide >= 140, label + ' draws the wordmark only ' + block.logo.wide + 'px wide');
+  assert.match(block.lead, /^https:\/\/makeyourmindup\.ai\/go\/subscribe/, label);
+  assert.deepEqual(block.tiles.map(tile => [tile.id, tile.name, tile.line]), routes.map(route => route.slice(0, 3)), label + ' does not say what the six offers are');
+  block.tiles.forEach((tile, index) => {
+    const goes = routes[index][3];
+    assert(goes === null ? tile.href === null : tile.href.startsWith(goes), label + ' sends ' + tile.id + ' to ' + tile.href);
+    assert(tile.whole, label + ' clips the words of ' + tile.id);
+    assert(tile.lineSize >= 13, label + ' sets the line of ' + tile.id + ' at ' + tile.lineSize + 'px');
+  });
+  assert.equal(new Set(block.tiles.map(tile => tile.height)).size, 1, label + ' has offers of different heights');
+  const rows = Object.values(Object.groupBy(block.tiles, tile => tile.top)).map(row => row.length);
+  assert.deepEqual(rows, [3, 3], label + ' sets the offers in uneven rows: ' + rows.join(', '));
+  await page.locator('#hero .mr-tile[data-route="sprint"]').focus();
+  assert.equal(await page.locator('#hero .mr-tile[data-state="on"]').getAttribute('data-route'), 'sprint', label + ' does not light the offer in focus');
+  const lit = await read();
+  assert.deepEqual(lit.tiles.map(tile => [tile.width, tile.height]), block.tiles.map(tile => [tile.width, tile.height]), label + ' changes size as the light moves');
 }
 
 /** The homepage with nothing outside the build reached, and /api/live answered as given. */
@@ -447,12 +465,7 @@ try {
       await checkFirstScreen(page, width + 'x' + height, mobile);
       await checkSlash(page, width + 'px', false);
       if (!mobile && width >= 1264) await checkWide(page, width + 'px desktop');
-      assert.equal(await page.locator('#hero .mr-index').count(), 6);
-      assert.equal(await page.locator('#hero .mr-index[type="button"]').count(), 6);
-      assert.deepEqual(await page.locator('#hero .mr-index').allTextContents(),
-        ['Media','Immersion','Sprint','Ongoing','Audit','Modules']);
-      assert.equal(await page.locator('#hero .mr-route').getAttribute('data-current'), 'media');
-      assert.equal(await page.locator('#hero .mr-controls').count(), 0);
+      assert.equal(await page.locator('#hero .mr-tile').count(), 6);
       assert.equal(await page.locator('.home > header').count(), 0);
       assert.equal(await page.locator('#hero').getByText('Leaders I work best with').count(), 0);
       const fit = page.locator('#build .engagement-fit');
@@ -495,29 +508,30 @@ try {
       if (width === 390) {
         await page.emulateMedia({ reducedMotion:'no-preference' });
         await page.locator('#hero .mr-route').scrollIntoViewIfNeeded();
-        await page.locator('#hero [data-route="modules"].mr-index').click();
+        await page.evaluate(() => document.activeElement?.blur());
         await page.mouse.move(0, 0);
-        await page.locator('#hero .mr-route').evaluate(el => el.setAttribute('data-rotating', ''));
-        assert.equal(await page.locator('#hero .mr-current span').evaluate(el => getComputedStyle(el, '::after').animationName), 'mr-progress');
-        await page.locator('#hero .mr-route').evaluate(el => el.removeAttribute('data-rotating'));
+        // The light moves on its own, and stops for a keyboard.
+        await page.waitForFunction(() => document.querySelector('#hero .mr-route[data-moving] .mr-tile[data-state="on"]'), null, { timeout:5000 });
+        const first = await page.locator('#hero .mr-tile[data-state="on"]').getAttribute('data-route');
+        await page.waitForFunction(was => { const now = document.querySelector('#hero .mr-tile[data-state="on"]'); return now && now.dataset.route !== was; }, first, { timeout:5000 });
+        await page.keyboard.press('Tab');
+        await page.locator('#hero .mr-tile[data-route="audit"]').focus();
+        assert.equal(await page.locator('#hero .mr-route[data-moving]').count(), 0, 'the light keeps moving under a keyboard');
+        await page.evaluate(() => document.activeElement?.blur());
         await page.emulateMedia({ reducedMotion:'reduce' });
       }
       const routeUrl = page.url();
-      await page.locator('#hero [data-route="immersion"].mr-index').click();
-      assert.equal(page.url(), routeUrl);
-      assert.equal(await page.locator('#hero .mr-mainlink').getAttribute('data-route'), 'immersion');
-      await page.locator('#hero .mr-mainlink').click();
+      await page.locator('#hero .mr-tile[data-route="immersion"]').click();
+      assert.equal(page.url(), routeUrl.split('#')[0] + '#lightning-lessons');
       // Get in touch leaves for the booking address on mindmake.co (Krish,
       // 2026-12-10) instead of opening the form, so it is checked, not followed.
       const sessionContact = page.locator('#lightning-lessons').getByRole('link',{name:'Get in touch'});
       assert.equal(await sessionContact.getAttribute('href'), booking);
       assert.equal(await sessionContact.getAttribute('target'), '_blank');
       // The form is still the longer-term engagement route's: check its delivery from there.
-      await page.locator('#hero [data-route="ongoing"].mr-index').evaluate(el => el.scrollIntoView({ block:'center' }));
+      await page.locator('#hero .mr-tile[data-route="ongoing"]').evaluate(el => el.scrollIntoView({ block:'center' }));
       await page.waitForTimeout(900);
-      await page.locator('#hero [data-route="ongoing"].mr-index').click();
-      assert.equal(await page.locator('#hero .mr-mainlink').getAttribute('data-route'), 'ongoing');
-      await page.locator('#hero .mr-mainlink').evaluate(el => el.click());
+      await page.locator('#hero .mr-tile[data-route="ongoing"]').click();
       const dialog = page.getByRole('dialog');
       assert.equal(await dialog.locator('.mr-context').textContent(),'Longer-term engagement');
       assert.equal(await dialog.locator('.mr-emailto strong').innerText(),'krish@mindmake.co');

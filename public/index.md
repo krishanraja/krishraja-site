@@ -2,9 +2,9 @@
 
 For commercial and operating leaders in media, entertainment, sport and creative businesses who owe their board an AI position.
 
-[Subscribe to Make Your Mind Up](https://makeyourmindup.ai/go/subscribe?from=mm&src=krishraja-home)
+[Subscribe to](https://makeyourmindup.ai/go/subscribe?from=mm&src=krishraja-home)
 
-Media Immersion Sprint Ongoing Audit Modules
+[**Speaking** Keynotes](https://www.krishraja.com/ai-keynote-speaker) [**Immersion** Team session](https://www.krishraja.com/#lightning-lessons) [**Sprint** 30-day build](https://mindmake.co/) **Advisory** Ongoing [**Audit** 6 questions](https://mindmake.co/2-minute-ai-upgrade-toolkit) [**Modules** Choose one](https://mindmake.co/2-minute-ai-upgrade-toolkit)
 
 Experience across
 

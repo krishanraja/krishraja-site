@@ -114,7 +114,7 @@ serving, **the document lays out between 320 and 460px whatever the viewport cla
 nothing overflows sideways, no breakpoint class is reachable from the mobile tree, every
 tap target clears 40px, no section outruns a 950px budget, the hero's trust logos are
 seated at the foot of the first screen rather than floating above dead background, the hero's
-button (and, on a screen of 640px or more, both rows of its tabs) clears the dock, the
+subscribe button (and, on a screen of 550px or more, both rows of offers) clears the dock, the
 dock is one row of five with no sideways scroll, every rail has something to swipe to,
 the dock's "Get in touch" goes to the booking address, and no retired mobile-only string is on
 the page. `npm run mobile:check:self-test` breaks the page twenty-three ways and fails unless each
@@ -351,7 +351,7 @@ That redraw also took nearly every picture off, and on 31 Dec 2026 Krish said it
 backwards: "Text does most of the heavy lifting and that didn't used to be the case." The
 pictures came back that day, on one card (below).
 
-1. Hero, with six routes and a portrait behind the one diagonal cut, which reveals `BrainBloom` in place on both trees. `/operate` and `#how-i-operate` open the brain directly.
+1. Hero, with one block of everything he offers (the Make Your Mind Up wordmark on top, six offers under it, each its own link: `HeroRoutes.tsx`) and a portrait behind the one diagonal cut, which reveals `BrainBloom` in place on both trees. `/operate` and `#how-i-operate` open the brain directly.
 2. Your choice of engagement: the three ways in (`#build`)
 3. The thinking (`SlideDeck.tsx`, shared by both trees): four cards, one a talk, its own slides turning over in the picture and its line from `deck.lines` under it; a press opens the reader that holds all 30 slides, at the slide showing
 4. The AI system (`#the-system`, `System.tsx`, words in `src/content/fleet.ts`): four jobs, three engines in each, one line an engine. No status, money, client or private detail, and no count that is not in FACTS.md
@@ -379,7 +379,8 @@ belongs to this site alone: do not copy it into shared code or another repositor
 **The holo card (`HoloCard.tsx`, `holo.css`)** holds every picture on the homepage (Rulings,
 Krish, 2026-12-31: holo cards, "Every picture card but can we just make the corners sharp
 instead?", always shimmering and moving slightly). Its foil and glare are the one place a
-gradient is allowed, over the picture and never over words. Four rules keep it working:
+gradient is allowed, over the picture and never over words; the hero's block of offers shows the same foil in its 3px
+edges only. Four rules keep it working:
 
 - Everything that moves is a transform or an opacity, only while the card is on screen, and
   nothing at all under reduced motion.
@@ -399,7 +400,7 @@ alignment"), which settles the question left open on 25 December.
 card whose button linked to themindmaker.ai, which is what Contact does in a single row,
 so it folded in there. "Get in touch", "Book an immersion session" and "Book a call with me"
 go to the booking address on mindmake.co, `site.links.booking` (Krish, 2026-12-10); until then
-"Get in touch" opened the enquiry form, which the hero's longer-term engagement route and the
+"Get in touch" opened the enquiry form, which the hero's Advisory offer and the
 profile pages still open. The delivery and email-app paths are documented in
 `docs/enquiry-trace.md`.
 

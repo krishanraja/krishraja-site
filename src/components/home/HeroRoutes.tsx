@@ -1,36 +1,52 @@
-import { useEffect, useRef, useState, type CSSProperties, type FocusEvent, type ReactNode } from 'react';
-import { heroRoutes, routeCopy, type HeroRoute } from '@/content/hero-routes';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { heroRoutes, leadRoute, routeCopy, type HeroRoute } from '@/content/hero-routes';
 
-const interval = 6500;
-const last = heroRoutes.length;
-const wrap = (index: number) => (index + last) % last;
+/**
+ * Everything Krish offers, in one block: the channel on top, then six ways to work with him.
+ *
+ * Until 31 Dec 2026 this was one button whose words changed and six text tabs under it. Krish:
+ * "It doesn't feel alive enough or make it clear in a small amount of space what I can offer at a
+ * glance and it sprawls over two lines on mobile." So nothing is behind a tab now: each offer says
+ * what it is and is its own link, one press instead of two. A light crosses the block from offer to
+ * offer; it only points, and no word ever changes or hides.
+ */
+const interval = 3400;
 
-function RouteTarget({ route, children, className, onOngoing, featured = false }: {
-  route: HeroRoute; children: ReactNode; className: string; onOngoing: () => void; featured?: boolean;
-}) {
+/** How long an offer lasts, drawn: one sitting is one bar, six questions are six, thirty days are thirty. */
+const Beats = ({ count }: { count: number }) => (
+  <span className="mr-beats" data-endless={count === 0 || undefined} aria-hidden="true">
+    {Array.from({ length: count || 14 }, (_, i) =>
+      <i key={i} style={{ '--at': count > 1 ? i / count : 0 } as CSSProperties} />)}
+  </span>
+);
+
+function Tile({ route, state, onOngoing, onPoint }: { route: HeroRoute; state?: 'on' | 'was'; onOngoing: () => void; onPoint: () => void }) {
   const props = {
-    className, 'aria-label': route.title + ', ' + route.detail, 'data-route': route.id,
+    className: 'mr-tile', 'data-route': route.id, 'data-state': state,
+    'aria-label': `${route.short}, ${route.line}: ${route.title}`,
+    onFocus: onPoint,
+    onPointerEnter: (e: { pointerType: string }) => { if (e.pointerType === 'mouse') onPoint(); },
   };
-  if (!route.href) return <button {...props} type="button" aria-haspopup="dialog" onClick={onOngoing}>{children}</button>;
-  const external = route.href.startsWith('https:');
+  const words: ReactNode = <>
+    <strong>{route.short}</strong>
+    <span className="mr-line">{route.line}</span>
+    <Beats count={route.beats} />
+  </>;
+  if (!route.href) return <button {...props} type="button" aria-haspopup="dialog" onClick={onOngoing}>{words}</button>;
   return <a {...props} href={route.href}
-    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-    onClick={!external ? () => requestAnimationFrame(() => document.querySelector<HTMLElement>('#lightning-lessons h2')?.focus({ preventScroll: true })) : undefined}
-    data-featured={featured || undefined}>{children}</a>;
+    {...(route.href.startsWith('https:') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+    onClick={route.href.startsWith('#') ? () => requestAnimationFrame(() => document.querySelector<HTMLElement>('#lightning-lessons h2')?.focus({ preventScroll: true })) : undefined}>{words}</a>;
 }
 
 export function HeroRoutes({ onOngoing }: { onOngoing: () => void }) {
-  const [current, setCurrent] = useState(0);
-  const [hovered, setHovered] = useState(false);
-  const [keyboardFocused, setKeyboardFocused] = useState(false);
-  const [visible, setVisible] = useState(true);
+  // -1 is nobody's turn: the light is resting, as it always is under reduced motion.
+  const [{ on, was }, setLight] = useState({ on: -1, was: -1 });
+  const [held, setHeld] = useState(false);
+  const [visible, setVisible] = useState(false);
   const [foreground, setForeground] = useState(!document.hidden);
   const [reduce, setReduce] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [announcement, setAnnouncement] = useState('');
   const root = useRef<HTMLElement>(null);
-  const touch = useRef<{ x: number; y: number } | null>(null);
-  const ignoreClickUntil = useRef(0);
-  const route = heroRoutes[current];
+  const light = (next: number) => setLight(now => now.on === next ? now : { on: next, was: now.on });
 
   useEffect(() => {
     const mq = matchMedia('(prefers-reduced-motion: reduce)');
@@ -43,73 +59,33 @@ export function HeroRoutes({ onOngoing }: { onOngoing: () => void }) {
     return () => { mq.removeEventListener('change', motion); document.removeEventListener('visibilitychange', visibility); io.disconnect(); };
   }, []);
 
+  const moving = !reduce && !held && visible && foreground;
   useEffect(() => {
-    if (hovered || keyboardFocused || reduce || !visible || !foreground) return;
-    const timer = window.setTimeout(() => setCurrent(i => wrap(i + 1)), interval);
+    if (!moving) return;
+    const timer = window.setTimeout(() => light((on + 1) % heroRoutes.length), on < 0 ? 900 : interval);
     return () => clearTimeout(timer);
-  }, [current, hovered, keyboardFocused, reduce, visible, foreground]);
+  }, [on, moving]);
 
-  function select(index: number) {
-    setCurrent(index);
-    setAnnouncement(heroRoutes[index].title + ', ' + heroRoutes[index].detail);
-  }
-  function step(delta: number) { select(wrap(current + delta)); }
-  function focus(event: FocusEvent<HTMLElement>) {
-    if ((event.target as HTMLElement).matches(':focus-visible')) setKeyboardFocused(true);
-  }
-  function openOngoing() {
-    onOngoing();
-  }
-  const rotating = !reduce && !hovered && !keyboardFocused && visible && foreground;
+  const rest = () => { setHeld(false); if (reduce) light(-1); };
   return (
-    <section ref={root} className="mr-route" aria-label={routeCopy.region} data-current={route.id}
-      data-rotating={rotating || undefined}
+    <section ref={root} className="mr-route" aria-label={routeCopy.region} data-moving={moving || undefined}
       style={{ '--mr-interval': interval + 'ms' } as CSSProperties}
-      onPointerEnter={e => { if (e.pointerType === 'mouse') setHovered(true); }}
-      onPointerLeave={e => { if (e.pointerType === 'mouse') setHovered(false); }}
-      onPointerDownCapture={() => setKeyboardFocused(false)}
-      onFocusCapture={focus}
-      onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setKeyboardFocused(false); }}
-      onKeyDown={e => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        e.preventDefault();
-        const delta = e.key === 'ArrowRight' ? 1 : -1;
-        const indexLink = (e.target as HTMLElement).closest('.mr-index');
-        const mainLink = (e.target as HTMLElement).closest('.mr-mainlink');
-        step(delta);
-        if (indexLink) {
-          root.current?.querySelector<HTMLElement>('.mr-index[data-route="' + heroRoutes[wrap(current + delta)].id + '"]')?.focus();
-        } else if (mainLink) {
-          requestAnimationFrame(() => root.current?.querySelector<HTMLElement>('.mr-mainlink')?.focus());
-        }
-      }}>
-      <div className="mr-feature"
-        onTouchStart={e => { const t=e.changedTouches[0]; touch.current={x:t.clientX,y:t.clientY}; }}
-        onTouchEnd={e => {
-          if (!touch.current) return;
-          const t=e.changedTouches[0], dx=t.clientX-touch.current.x, dy=t.clientY-touch.current.y; touch.current=null;
-          if (Math.abs(dx)>38 && Math.abs(dx)>Math.abs(dy)*1.45) { ignoreClickUntil.current=performance.now()+500; step(dx<0?1:-1); }
-        }}
-        onTouchCancel={() => { touch.current=null; }}
-        onClickCapture={e => { if(performance.now()<ignoreClickUntil.current) { e.preventDefault(); e.stopPropagation(); } }}>
-        {/* One button, a square label. Every title sits in the same cell and only the chosen one shows,
-            so the button keeps the size of the longest and choosing a route never moves the page. */}
-        <RouteTarget route={route} className="h-btn mr-mainlink" onOngoing={openOngoing} featured>
-          <span className="mr-stack">
-            {heroRoutes.map((item, index) =>
-              <span key={item.id} className="mr-title" data-on={index === current || undefined} aria-hidden={index !== current}>{item.title}</span>)}
-          </span>
-        </RouteTarget>
+      onPointerEnter={e => { if (e.pointerType === 'mouse') setHeld(true); }}
+      onPointerLeave={e => { if (e.pointerType === 'mouse') rest(); }}
+      onFocusCapture={e => { if ((e.target as HTMLElement).matches(':focus-visible')) setHeld(true); }}
+      onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) rest(); }}>
+      <div className="mr-board">
+        <span className="mr-rim" aria-hidden="true"><i /></span>
+        <a className="mr-mainlink" data-route={leadRoute.id} href={leadRoute.href} target="_blank" rel="noopener noreferrer">
+          <span>{leadRoute.action}</span>
+          <img src={leadRoute.wordmark} alt={leadRoute.wordmarkAlt} width={799} height={89} />
+        </a>
+        <div className="mr-tiles">
+          {heroRoutes.map((route, i) =>
+            <Tile key={route.id} route={route} state={i === on ? 'on' : i === was ? 'was' : undefined}
+              onOngoing={onOngoing} onPoint={() => light(i)} />)}
+        </div>
       </div>
-      <nav className="mr-links h-tabs" aria-label={routeCopy.links}>
-        {heroRoutes.map((item, index) =>
-          <button key={item.id} type="button" data-route={item.id} data-label={item.short} aria-pressed={index === current}
-            className={'h-tab mr-index' + (index === current?' mr-current':'')}
-            onClick={() => select(index)} onFocus={() => select(index)}>
-            <span>{item.short}</span>
-          </button>)}
-      </nav>
-      <span className="sr-only" aria-live="polite" aria-atomic="true">{announcement}</span>
     </section>
   );
 }

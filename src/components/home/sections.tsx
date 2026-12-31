@@ -49,20 +49,20 @@ const tieLastWords = (text: string) => text.replace(/ (\S+)$/, '\u00A0$1');
  * wider one). That is only done while the photograph keeps a fair height (`holds`).
  *
  * Otherwise the logos start just under the fold and the photograph takes the room
- * above the route tabs, so the button and both rows of tabs stay clear of the dock:
- * the tabs are how a visitor chooses. On a short screen that room is small, and the
+ * above the block of offers, so all of it stays clear of the dock: it is how a visitor
+ * sees what he does. On a short screen that room is small, and the
  * photograph stops at the least that keeps his face in frame. It is fitted by its
- * width, so that floor is lower on a narrower phone (190px at 390 wide and above).
+ * width, so that floor is lower on a narrower phone (203px at 390 wide and above): hair to chin is .514 of the width.
  */
-type HeroCopy = { toTabs: number; gap: number; strip: number; foot: number; width: number; dock: number };
-const TABS_CLEAR = 10;
-const coverHeight = (screen: number, { toTabs, gap, strip, foot, width, dock }: HeroCopy) => {
+type HeroCopy = { toOffers: number; gap: number; strip: number; foot: number; width: number; dock: number };
+const OFFERS_CLEAR = 10;
+const coverHeight = (screen: number, { toOffers, gap, strip, foot, width, dock }: HeroCopy) => {
   const holds = screen >= 780 ? 292 : screen >= 690 ? 240 : 190;
-  const room = screen - dock - toTabs;
+  const room = screen - dock - toOffers;
   const seated = room - gap - strip - foot;
   // The padding under the logos may run under the dock; the logos themselves may not.
   if (seated + foot - 4 >= holds) return Math.round(Math.min(Math.max(336, width * .86), Math.max(holds, seated)));
-  return Math.round(Math.max(Math.min(190, width * .487), room - TABS_CLEAR));
+  return Math.round(Math.max(Math.min(203, width * .52), room - OFFERS_CLEAR));
 };
 
 /**
@@ -114,9 +114,9 @@ export const HomeHero = ({ mobile }: Tree) => {
   }, [brainHash]);
   const { width: across, height: screen } = useMobileViewport();
   const wide = mobile && isWide(across, screen);
-  // The words under the phone's photograph, measured: down to the foot of the tabs, the gap, the logos and the padding under them.
+  // The words under the phone's photograph, measured: down to the foot of the offers, the gap, the logos and the padding under them.
   const copy = useRef<HTMLDivElement>(null);
-  const [copySize, setCopySize] = useState<HeroCopy>({ toTabs: 470, gap: 18, strip: 58, foot: 26, width: 400, dock: 56 });
+  const [copySize, setCopySize] = useState<HeroCopy>({ toOffers: 470, gap: 18, strip: 58, foot: 26, width: 400, dock: 56 });
   useLayoutEffect(() => {
     const box = copy.current;
     if (!mobile || !box) return;
@@ -124,7 +124,7 @@ export const HomeHero = ({ mobile }: Tree) => {
       const style = getComputedStyle(box);
       const [main, strip] = Array.from(box.children) as HTMLElement[];
       const now: HeroCopy = {
-        toTabs: parseFloat(style.paddingTop) + (main?.offsetHeight ?? 0),
+        toOffers: parseFloat(style.paddingTop) + (main?.offsetHeight ?? 0),
         gap: parseFloat(style.rowGap) || 0,
         strip: strip?.offsetHeight ?? 0,
         foot: parseFloat(style.paddingBottom),
@@ -145,7 +145,7 @@ export const HomeHero = ({ mobile }: Tree) => {
     '--cover-top': (wide ? 20 : coverTop(cover, copySize.width)) + '%',
   } as CSSProperties : undefined;
   return (
-    <section id="hero" className="h-hero mp-hero" data-brain-open={brainOpen || undefined} data-wide={wide ? (cover < 262 ? 'low' : 'full') : undefined} data-short={mobile && !wide && screen < 720 || undefined} data-compact={mobile && !wide && screen < 780 || undefined}>
+    <section id="hero" className="h-hero mp-hero" data-brain-open={brainOpen || undefined} data-wide={wide ? (cover < 262 ? 'low' : 'full') : undefined} data-tiny={mobile && !wide && screen < 600 || undefined} data-short={mobile && !wide && screen < 720 || undefined} data-compact={mobile && !wide && screen < 780 || undefined}>
       <div className="mp-layout" style={fill}>
         {mobile && <PortraitStage mobile open={brainOpen} onChange={setBrainOpen}/>}
         <div className="copy mp-copy" ref={copy}>
