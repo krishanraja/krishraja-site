@@ -49,7 +49,7 @@ export const fleet: FleetContent = {
       engines: [
         { name: 'Content Engine', does: 'Makes what’s coming in AI clear enough to act on.' },
         { name: 'Ghostwriter', does: 'Carries my thinking from my own words to the stage.' },
-        { name: 'Krish Clone', does: 'My AI voice and face, for rooms I can’t be in.' },
+        { name: 'Krish Clone', does: 'My AI voice and face, checked against the real me.' },
       ],
     },
     {

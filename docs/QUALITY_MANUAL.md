@@ -145,9 +145,9 @@ Every section, on the phone layout. `CLAUDE.md` explains why there are two layou
 - **Bad.** "Checks my websites and apps on phones and desktops." It names a task and no reason to care; Krish called that set "very small minded and not very visionary or big picture". Earlier the same day, of the page before the section existed: it "completely underplays and undersells" what he does. The page then gave the system one receipt and a line inside the brain.
 - **Check.** Blocks the merge: `npm test` reads the words for spelling, banned terms and a venture count, and `npm run mobile:check` holds the four cards level. None of them knows whether an engine still does what its line says: that is read from its entry in the harness registry of what each repository does.
 - **Judge.** Krish, for the words. An organiser, for whether it makes him more bookable; none has been asked.
-- **Last result.** 31 December 2026: built. Krish has not yet approved the words or the measured figures.
+- **Last result.** 31 December 2026: Krish approved the words, after four rounds. He has not yet approved the measured figures.
 - **Raise it.** Put the figures he approves into FACTS.md and one line of them on the page.
-- **Stop when.** He approves the words. Twelve is the most this section can hold.
+- **Stop when.** The figures are settled. Twelve engines is the most this section can hold.
 
 ### Live channel
 
@@ -249,7 +249,7 @@ The share card, the structured data, the Markdown copies, `public/llms.txt` and 
 - **Krish:** which paid talks were confirmed since 14 November. His answer makes the count true.
 - **Krish:** whether to run the 60-second test, and with whom. It costs ten organisers a minute each and the favour of asking them.
 - **Krish:** whether a route or line on the first screen should lead to the speaker page. It changes the page.
-- **Krish:** the words of the AI system section, whether Compound (his private finance app) belongs on a public page, and which measured figures go into FACTS.md.
+- **Krish:** which measured figures about the AI system go into FACTS.md, and so on to the page.
 - **Krish:** larger originals of two photographs, him on the white chair (700 pixels wide here) and the portrait (1024). The new look shows both bigger than their files.
 - **Krish:** whether the In public photograph is framed on the right person. It shows the man in the middle of the Cannes Lions panel, as the picture he approved on 25 December 2026 did. If he is one of the other two, the crop moves (`featureId` and its `crop` in `src/content/appearances.ts`, then `npm run media`).
 - **Krish:** three places where the page and a written rule disagree. The heading "Success across UK, AU and USA." makes a geographic claim. The hero route marked "Free · 6 questions" names a price. The speaker page opens with a question, "When an AI agent does the work, who makes the call?", which the voice rules in `CLAUDE.md` ban.
