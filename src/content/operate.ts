@@ -33,7 +33,7 @@ export const operate: OperateContent = {
       icon: 'file-text',
       title: 'The Taste & Judgement Engine',
       short: 'Taste & Judgement',
-      body: 'I have specific standards for what goes out in my name, so I encode my taste, standards & judgement - codifying my AI brain privately.',
+      body: 'I have specific standards for what goes out in my name, so I encode my taste, judgement, standards & vision - codifying my AI brain privately.',
     },
     {
       icon: 'wrench',

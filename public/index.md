@@ -58,7 +58,7 @@ I capture the shifts behind AI builds and monetisation every week and distill th
 
 ## The AI system behind my work.
 
-Twelve engines I built, each with one job. Nothing goes out in my name until I say so.
+Twelve engines I built around my taste, judgement, standards and vision. Nothing goes out in my name until I say so.
 
 ### Watch
 
@@ -66,7 +66,7 @@ Twelve engines I built, each with one job. Nothing goes out in my name until I s
 
 **Answers Engine** Checks who AI assistants name when buyers ask.
 
-**Music Watcher** Follows artists, gigs, set lists and new music.
+**Music Watcher** Builds my music brain from my taste and gigs.
 
 ### Decide
 

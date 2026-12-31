@@ -10,6 +10,9 @@ import type { FleetContent } from './types';
  * (krish-principles, references/capabilities.md). No status, no money, no client, and
  * nothing about what a private engine holds: a name and what it is for, in one line.
  *
+ * "Music brain" and the four words in the line under the title are his (31 Dec 2026: "music
+ * watcher builds my music brain, and captures my taste, judgement, standards, and vision").
+ *
  * TODO(krish): the measured line (repositories, skills, changes merged in a month) waits
  * for your yes in project-documentation/FACTS.md. Until then the section carries no count
  * but the twelve you can see.
@@ -17,7 +20,7 @@ import type { FleetContent } from './types';
 export const fleet: FleetContent = {
   id: 'the-system',
   title: 'The AI system\nbehind my work.',
-  sub: 'Twelve engines I built, each with one job. Nothing goes out in my name until I say so.',
+  sub: 'Twelve engines I built around my taste, judgement, standards and vision. Nothing goes out in my name until I say so.',
   jobs: [
     {
       id: 'watch',
@@ -25,7 +28,7 @@ export const fleet: FleetContent = {
       engines: [
         { name: 'Observatory', does: 'Tracks where AI is heading and scores its own calls.' },
         { name: 'Answers Engine', does: 'Checks who AI assistants name when buyers ask.' },
-        { name: 'Music Watcher', does: 'Follows artists, gigs, set lists and new music.' },
+        { name: 'Music Watcher', does: 'Builds my music brain from my taste and gigs.' },
       ],
     },
     {
