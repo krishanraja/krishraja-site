@@ -88,7 +88,7 @@ Twelve engines I built around my taste, judgement, standards and vision. Nothing
 
 **Taste Engine** Learns what I like from my own words.
 
-**Humour Engine** Judges whether a joke will land, and says why.
+**Humour Engine** Checks that my humour reads the way I meant it.
 
 **Software QA** Checks my websites and apps on phones and desktops.
 

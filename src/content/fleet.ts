@@ -54,7 +54,7 @@ export const fleet: FleetContent = {
       title: 'Check',
       engines: [
         { name: 'Taste Engine', does: 'Learns what I like from my own words.' },
-        { name: 'Humour Engine', does: 'Judges whether a joke will land, and says why.' },
+        { name: 'Humour Engine', does: 'Checks that my humour reads the way I meant it.' },
         { name: 'Software QA', does: 'Checks my websites and apps on phones and desktops.' },
       ],
     },
