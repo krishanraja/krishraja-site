@@ -1,38 +1,78 @@
 /*
- * The six routes: one button that carries the chosen route's title, and six text
- * tabs under it. All six titles are stacked in one cell, so the button is always
- * the size of the longest and choosing a route never moves the page.
+ * Everything Krish offers, in one ink block (HeroRoutes.tsx): the channel's wordmark on
+ * top, six offers under it. Nothing in it changes size, and what moves is a transform or an
+ * opacity: the light that wipes across one offer at a time with the page's own diagonal, the
+ * bars that count out how long that offer lasts, and the holo foil showing round the edge.
  */
 .mr-route { width: 100%; min-width: 0; container-type: inline-size; }
-.mr-feature { touch-action: pan-y; }
-.mr-mainlink { max-width: 100%; text-align: left; }
-.mr-stack { display: grid; min-width: 0; }
-/* No transition: under reduced motion the page gives every property a 0.01ms one, and a title
-   that is still at the start of it reads as hidden, so for a frame the button showed the last
-   route's title or none at all. */
-/* Centred in the cell: a shorter title shares the spare room between both sides, so the label
-   never sits against the left edge with a hole on its right. */
-.mr-title { grid-area: 1 / 1; justify-self: center; visibility: hidden; transition: none; }
-.mr-title[data-on] { visibility: visible; animation: mr-arrive .36s cubic-bezier(.2,.75,.2,1) both; }
-@keyframes mr-arrive { from { opacity: .1; } to { opacity: 1; } }
-.mr-links { margin-top: 16px; }
-/* The current tab's underline is the route timer: a quiet rule that fills with ink until the next route. */
-.mr-index.mr-current > span::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--line, #10151C66); }
-.mr-index.mr-current > span::after { transform-origin: left; }
-.mr-route[data-rotating] .mr-index.mr-current > span::after { animation: mr-progress var(--mr-interval) linear forwards; }
-@keyframes mr-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.mr-route :focus-visible { outline: 2px solid var(--ink, #10151C); outline-offset: 2px; box-shadow: none; }
-/* A 320px layout leaves a 288px column and the longest title needs 316 at full size, so the
-   label steps down to 16px and stays on one line (286 with its padding). Two lines there left
-   one word alone on the second, the line the dock covers on a short screen. */
+.mr-board { position: relative; display: grid; gap: 2px; padding: 3px; overflow: hidden; background: var(--ink, #10151C); isolation: isolate; }
+/* The foil of the holo cards, seen only in the 3px round the edge: the rows cover the rest. */
+.mr-rim { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.mr-rim > i {
+  position: absolute; top: 0; bottom: 0; left: -100%; width: 300%;
+  background: linear-gradient(112deg, #10151C 30%, #ffb36b 41%, #ffe38a 45%, #9ff1c9 49%, #8ad7ff 53%, #c8a2ff 57%, #ff9ad1 61%, #10151C 72%);
+  animation: mr-foil 8.6s linear infinite alternate paused;
+}
+.mr-route[data-moving] .mr-rim > i { animation-play-state: running; }
+@keyframes mr-foil { from { transform: translate3d(-24%, 0, 0); } to { transform: translate3d(24%, 0, 0); } }
+
+.mr-mainlink {
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 12px;
+  background: var(--ink, #10151C); color: #fff; font: 700 18px/1 var(--font-body); white-space: nowrap; text-decoration: none;
+  transition: background-color .2s ease;
+}
+.mr-mainlink img { display: block; width: auto; height: 22px; max-width: none; }
+
+.mr-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
+.mr-tile {
+  position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 3px; min-width: 0; min-height: 56px;
+  margin: 0; padding: 5px 10px 10px; border: 0; border-radius: 0; overflow: hidden; isolation: isolate; cursor: pointer;
+  background: #1C242E; color: #fff; font: 500 14px/1.15 var(--font-body); text-align: left; text-decoration: none; white-space: nowrap;
+  /* Leaving, the sheet uncovers the words first, so they turn white at once; arriving, they turn ink as it passes under them. */
+  transition: color .06s linear .04s;
+}
+.mr-tile strong { font-size: 17px; font-weight: 700; line-height: 1.1; }
+/* The light: a sheet of sky with the page's 10.3 degree edge. It enters from the left and leaves to the right. */
+.mr-tile::before {
+  content: ""; position: absolute; inset: 0 -12%; z-index: -1; background: var(--sky, #9FD0EC);
+  transform: translate3d(-112%, 0, 0) skewX(-10.3deg);
+}
+.mr-tile[data-state="on"] { color: var(--ink, #10151C); transition: color .06s linear .08s; }
+.mr-tile[data-state="on"]::before { transform: translate3d(0, 0, 0) skewX(-10.3deg); transition: transform .5s cubic-bezier(.2, .75, .2, 1); }
+.mr-tile[data-state="was"]::before { transform: translate3d(112%, 0, 0) skewX(-10.3deg); transition: transform .5s cubic-bezier(.2, .75, .2, 1); }
+.mr-beats { position: absolute; left: 10px; right: 10px; bottom: 5px; display: flex; gap: 1px; height: 3px; overflow: hidden; }
+.mr-beats > i { flex: 1; background: currentColor; opacity: .32; }
+.mr-tile[data-state="on"] .mr-beats > i { opacity: 1; }
+.mr-route[data-moving] .mr-tile[data-state="on"] .mr-beats > i { animation: mr-beat .2s linear calc(300ms + var(--at) * (var(--mr-interval) - 900ms)) both; }
+/* One sitting is one bar, so it fills instead of counting. */
+.mr-route[data-moving] .mr-tile[data-state="on"] .mr-beats > i:only-child { transform-origin: left; animation: mr-fill calc(var(--mr-interval) - 600ms) linear .3s both; }
+/* Ongoing never fills: it keeps moving along. */
+.mr-beats[data-endless] { gap: 3px; right: 0; }
+.mr-route[data-moving] .mr-tile[data-state="on"] .mr-beats[data-endless] > i { animation: mr-march .7s linear infinite; }
+@keyframes mr-beat { from { opacity: .25; } to { opacity: 1; } }
+@keyframes mr-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes mr-march { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(calc(100% + 3px), 0, 0); } }
+@media (hover: hover) and (pointer: fine) { .mr-mainlink:hover { background: #2C3541; } }
+/* On ink the ring is sky; on the lit offer, which is sky, it is ink. Inside the edge, because the block clips. */
+.mr-route :focus-visible { outline: 3px solid var(--sky, #9FD0EC); outline-offset: -5px; box-shadow: none; }
+.mr-route .mr-tile[data-state="on"]:focus-visible { outline-color: var(--ink, #10151C); }
+
+@container (min-width: 430px) {
+  .mr-mainlink { font-size: 20px; gap: 12px; }
+  .mr-mainlink img { height: 25px; }
+  .mr-tile { font-size: 15px; padding-inline: 12px; }
+  .mr-tile strong { font-size: 18px; }
+  .mr-beats { left: 12px; right: 12px; }
+}
+/* A 320px layout. */
 @container (max-width: 315px) {
-  .mr-mainlink { font-size: 16px; }
+  .mr-mainlink { font-size: 16px; gap: 8px; padding-inline: 8px; }
+  .mr-mainlink img { height: 17px; }
+  .mr-tile { padding-inline: 8px; font-size: 13px; }
+  .mr-tile strong { font-size: 16px; }
+  .mr-beats { left: 8px; right: 8px; }
 }
-/* Narrower than any phone lays out: the longest title takes two even lines, and every title keeps that height. */
-@container (max-width: 285px) {
-  .mr-mainlink { white-space: normal; line-height: 1.15; padding-block: 12px; }
-  .mr-title { justify-self: start; text-wrap: balance; }
-}
+@container (max-width: 275px) { .mr-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mr-mainlink { flex-wrap: wrap; padding-block: 8px; } }
 .mr-sessions { scroll-margin-top: 0; }
 
 /* the enquiry dialog */
@@ -74,6 +114,6 @@ html:has(dialog.mr-dialog[open]) { overflow: hidden; }
 html:has(.home--m) .mr-dialog { width: 100%; max-width: 100%; max-height: 96%; margin: auto 0 0; border-width: 2px 0 0; }
 html:has(.home--m) .mr-panel { padding: 24px 16px max(24px, env(safe-area-inset-bottom)); }
 @media (prefers-reduced-motion: reduce) {
-  .mr-title[data-on] { animation: none; }
-  .mr-route[data-rotating] .mr-index.mr-current > span::after { animation: none; }
+  .mr-rim > i, .mr-tile .mr-beats > i { animation: none; }
+  .mr-tile, .mr-tile::before { transition: none !important; }
 }

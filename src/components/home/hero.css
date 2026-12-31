@@ -28,36 +28,30 @@
 .home--d .mp-copy {
   position: relative; z-index: 1; box-sizing: border-box;
   margin-left: var(--gutter); width: calc(100% - var(--stage-w) - var(--gutter) - 24px);
-  padding-block: clamp(40px, 9.3svh, 84px) clamp(28px, 4.9svh, 44px);
+  padding-block: clamp(40px, 8.4svh, 62px) clamp(28px, 4.6svh, 34px);
 }
 /* Three lines at every width: on a very wide screen the column could otherwise hold two words a line. */
 .home--d .mp-copy .h-h1 { max-width: 5em; }
-.home--d .mp-decision { margin-top: clamp(22px, 3.8svh, 34px); }
+.home--d .mp-decision { margin-top: clamp(22px, 3.4svh, 28px); }
 .home--d .mp-context { font-size: clamp(19px, 1.6vw, 23px); max-width: 470px; }
-.home--d .mp-copy .mr-route { margin-top: clamp(20px, 3.3svh, 30px); }
-.home--d .mp-copy .h-exp { margin-top: clamp(22px, 3.4svh, 30px); }
+.home--d .mp-copy .mr-route { margin-top: clamp(20px, 3.1svh, 25px); }
+.home--d .mp-copy .h-exp { margin-top: clamp(22px, 3.2svh, 26px); }
 .home--d .mp-stage { position: absolute; inset: 0 0 0 auto; width: var(--stage-w); background: var(--behind); }
 .home--d .mp-stage .h-brain { height: 100%; }
-/* Just under the approved width the six tabs still take one row, down to 1264px. */
-@media (max-width: 1439px) {
-  .home--d .mr-links { column-gap: 16px; }
-  .home--d .mr-index { font-size: 19px; }
+/* The block of offers: taller where the screen has the room, never wider than the line above it. */
+.home--d .mr-route { max-width: 500px; }
+@media (min-width: 960px) and (min-height: 800px) {
+  .home--d .mr-mainlink { min-height: 58px; }
+  .home--d .mr-tile { min-height: 59px; }
 }
-@media (max-width: 1339px) {
-  .home--d .mr-index { font-size: 18px; }
-}
-/* Below that they take two, four and two as on a phone, never one alone on the second. */
-@media (min-width: 960px) and (max-width: 1263px) {
-  .home--d .mr-links { max-width: 340px; }
+/* A 720px laptop: the logos stay on the first screen. */
+@media (min-width: 960px) and (max-height: 799px) {
+  .home--d .mr-mainlink { min-height: 48px; }
+  .home--d .mr-tile { min-height: 46px; gap: 0; padding-block: 2px 9px; }
 }
 @media (max-width: 1279px) {
   .home--d .h-exp { gap: 10px 22px; }
   .home--d .h-exp img { height: 20px; }
-}
-/* From 960 to 1099px the column is 315 to 370px: the longest route title needs 355 at
-   full size, so the button's words step down and it stays one line and one height. */
-@media (min-width: 960px) and (max-width: 1099px) {
-  .home--d .mp-copy .mr-mainlink { font-size: 17px; padding: 20px; line-height: 1; white-space: nowrap; }
 }
 /* Between 768 and 959px there is no room beside the portrait: stack as on a phone. */
 @media (max-width: 959px) {
@@ -77,31 +71,24 @@
 .home--m .mp-main { container-type: inline-size; }
 .home--m .mp-decision { margin-top: 16px; }
 .home--m .mp-copy .mr-route { margin-top: 18px; }
-/* Six tabs in two rows on a phone: 40px each keeps both rows above the dock. */
-.home--m .mr-index { min-height: 40px; }
-.home--m .mr-links { margin-top: 8px; }
 .home--m .mp-hero[data-brain-open] .mp-copy { justify-content: flex-start; }
 .home--m .mp-hero[data-compact] .mp-copy { gap: 18px; padding-bottom: 22px; }
 /* A screen under 780px tall (an iPhone with Safari's bars showing is 664): the headline steps
-   down to the size a 320px layout already takes, on its three lines, so the button and both
-   rows of tabs stay above the dock. The photograph gives the rest (coverHeight, sections.tsx). */
+   down to the size a 320px layout already takes, on its three lines, so the whole block
+   of offers stays above the dock. The photograph gives the rest (coverHeight, sections.tsx). */
 .home.home--m .mp-hero[data-compact] .mp-h1 { font-size: 56px; max-width: 5em; }
 .home--m .mp-hero[data-short] .mp-copy { gap: 14px; padding: 12px 16px 16px; }
 .home--m .mp-hero[data-short] .mp-decision { margin-top: 8px; }
 .home--m .mp-hero[data-short] .mp-context { font-size: 17px; }
 .home--m .mp-hero[data-short] .mp-copy .mr-route { margin-top: 10px; }
-.home--m .mp-hero[data-short] .mr-links { margin-top: 6px; }
-/* A wide phone (412 and up) holds five tabs and leaves "Modules" alone on the second row: four and
-   two there as on every other, until all six fit one row. */
-@container (min-width: 340px) and (max-width: 480px) {
-  .home--m .mr-links { max-width: 340px; }
-}
+.home--m .mp-hero[data-short] .mr-mainlink { min-height: 46px; }
+.home--m .mp-hero[data-short] .mr-tile { min-height: 46px; gap: 1px; padding-block: 2px 9px; }
 /* The four logos keep one row on a 360 and a 320px layout. */
 @container (max-width: 340px) { .home--m .h-exp { gap: 10px 16px; } }
 @container (max-width: 300px) { .home--m .h-exp img { height: 17px; } }
 /* A 320px layout: the headline steps down so "of Staff." keeps its line. On a short screen
    there (an iPhone SE is 320 by 568) the line under it and the gaps step down once more, which
-   is what keeps the button whole and the first row of tabs readable above the dock. */
+   is what keeps the top of the block of offers above the dock. */
 @container (max-width: 340px) {
   .home.home--m .mp-h1 { font-size: 56px; }
   .home--m .mp-context { font-size: 18px; }
@@ -109,8 +96,17 @@
   .home--m .mp-hero[data-short] .mp-context { font-size: 16px; }
   .home--m .mp-hero[data-short] .mp-decision { margin-top: 6px; }
   .home--m .mp-hero[data-short] .mp-copy .mr-route { margin-top: 8px; }
-  .home--m .mp-hero[data-short] .mr-links { margin-top: 4px; }
 }
+/* Under 600px of screen (an iPhone SE with Safari's bars showing) the headline takes two lines
+   instead of three, which is the room the second row of offers needs above the dock. */
+.home.home--m .mp-hero[data-tiny] .mp-h1 { font-size: 13cqi; max-width: none; }
+.home--m .mp-hero[data-tiny] .mp-copy { padding-top: 8px; }
+.home--m .mp-hero[data-tiny] .mp-decision { margin-top: 4px; }
+.home--m .mp-hero[data-tiny] .mp-copy .mr-route { margin-top: 6px; }
+.home--m .mp-hero[data-tiny] :is(.mr-mainlink, .mr-tile) { min-height: 42px; }
+.home--m .mp-hero[data-tiny] .mr-tile { gap: 0; padding-block: 1px 8px; font-size: 13px; }
+.home--m .mp-hero[data-tiny] .mr-tile strong { font-size: 16px; }
+.home--m .mp-hero[data-tiny] .mr-beats { bottom: 4px; }
 /* A phone on its side (HomeHero sets data-wide): words left, portrait right, both ending at the top
    of the dock, and the logos in one line just under them. */
 .home--m .mp-hero[data-wide] .mp-layout { display: grid; grid-template-columns: 56% 44%; grid-template-rows: minmax(var(--cover-height, 280px), auto) auto; }
@@ -122,17 +118,17 @@
 }
 .home--m .mp-hero[data-wide] .h-exp { grid-area: 2 / 1 / auto / -1; gap: 10px 28px; padding: 16px; }
 .home--m .mp-hero[data-wide] .h-exp > span { width: auto; }
-.home.home--m .mp-hero[data-wide] .mp-h1 { font-size: 44px; max-width: none; }
+.home.home--m .mp-hero[data-wide] .mp-h1 { font-size: 38px; max-width: none; }
 .home--m .mp-hero[data-wide] .mp-decision { margin-top: 9px; }
 .home--m .mp-hero[data-wide] .mp-context { font-size: 16px; line-height: 1.34; }
 .home--m .mp-hero[data-wide] .mp-copy .mr-route { margin-top: 10px; }
-.home--m .mp-hero[data-wide] .mr-mainlink { min-height: 48px; padding-block: 12px; }
-.home--m .mp-hero[data-wide] .mr-links { margin-top: 4px; max-width: none; gap: 0 10px; }
-.home--m .mp-hero[data-wide] .mr-index { font-size: 15px; }
-@container (max-width: 350px) { .home--m .mp-hero[data-wide] .mr-links { max-width: 270px; } }
-/* An iPhone on its side with Safari's bars showing leaves about 240px: the six tabs still clear the dock. */
-.home.home--m .mp-hero[data-wide="low"] .mp-h1 { font-size: 36px; }
+.home--m .mp-hero[data-wide] :is(.mr-mainlink, .mr-tile) { min-height: 42px; }
+.home--m .mp-hero[data-wide] .mr-tile { gap: 0; padding-block: 1px 8px; font-size: 14px; }
+.home--m .mp-hero[data-wide] .mr-tile strong { font-size: 16px; }
+.home--m .mp-hero[data-wide] .mr-beats { bottom: 4px; }
+/* An iPhone on its side with Safari's bars showing leaves about 240px: the offers still clear the dock. */
+.home.home--m .mp-hero[data-wide="low"] .mp-h1 { font-size: min(34px, 8.4cqi); white-space: nowrap; }
 .home--m .mp-hero[data-wide="low"] .mp-main { padding-block: 6px 2px; }
 .home--m .mp-hero[data-wide="low"] .mp-decision { margin-top: 8px; }
 .home--m .mp-hero[data-wide="low"] .mp-copy .mr-route { margin-top: 7px; }
-.home--m .mp-hero[data-wide="low"] .mr-links { margin-top: 0; }
+.home--m .mp-hero[data-wide="low"] :is(.mr-mainlink, .mr-tile) { min-height: 40px; }

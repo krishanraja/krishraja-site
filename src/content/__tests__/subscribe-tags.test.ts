@@ -11,13 +11,12 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { heroRoutes } from '../hero-routes';
+import { leadRoute } from '../hero-routes';
 import { home } from '../home';
 import { site } from '../site';
 
 const channelCard = home.practice.options.find((o) => o.id === 'channel');
-const mediaRoute = heroRoutes.find((r) => r.id === 'media');
-const hrefs = [mediaRoute?.href ?? '', channelCard?.href ?? '', home.channel.subscribe.href];
+const hrefs = [leadRoute.href, channelCard?.href ?? '', home.channel.subscribe.href];
 
 describe('the subscribe links are tagged', () => {
   it('each subscribe link uses the one constant in site.ts', () => {
