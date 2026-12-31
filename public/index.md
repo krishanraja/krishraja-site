@@ -62,19 +62,19 @@ Twelve engines I built around my taste, judgement, standards and vision. Nothing
 
 ### Watch
 
-**Observatory** Tracks where AI is heading and scores its own calls.
+**Observatory** Predicts where AI is heading, then checks if it was right.
 
-**Answers Engine** Checks who AI assistants name when buyers ask.
+**Answers Engine** Checks whether AI assistants mention my businesses to buyers.
 
-**Music Watcher** Builds my music brain from my taste and gigs.
+**Music Watcher** Builds my music brain and captures my taste.
 
 ### Decide
 
-**Strategist** Turns a stuck number into a one-week test.
+**Strategist** Finds a one-week test when a business goal stalls.
 
-**Divergence Engine** Catches ideas that sound like everyone else’s.
+**Divergence Engine** Warns me when an idea sounds like everyone else’s.
 
-**Compound** Keeps my own finances in view.
+**Compound** Keeps track of my own finances.
 
 ### Make
 
@@ -82,15 +82,15 @@ Twelve engines I built around my taste, judgement, standards and vision. Nothing
 
 **Ghostwriter** Drafts talks and scripts from my own recorded words.
 
-**Krish Clone** My voice and face in AI, tested against the real me.
+**Krish Clone** My AI voice and face, checked against the real me.
 
 ### Check
 
-**Taste Engine** Holds what I like, learned from my own words.
+**Taste Engine** Learns what I like from my own words.
 
-**Humour Engine** Reads whether a joke lands, and why.
+**Humour Engine** Judges whether a joke will land, and says why.
 
-**Software QA** Looks at every screen on phones and desktops.
+**Software QA** Checks my websites and apps on phones and desktops.
 
 What’s coming in AI, before it’s obvious.
 

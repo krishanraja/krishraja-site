@@ -26,18 +26,18 @@ export const fleet: FleetContent = {
       id: 'watch',
       title: 'Watch',
       engines: [
-        { name: 'Observatory', does: 'Tracks where AI is heading and scores its own calls.' },
-        { name: 'Answers Engine', does: 'Checks who AI assistants name when buyers ask.' },
-        { name: 'Music Watcher', does: 'Builds my music brain from my taste and gigs.' },
+        { name: 'Observatory', does: 'Predicts where AI is heading, then checks if it was right.' },
+        { name: 'Answers Engine', does: 'Checks whether AI assistants mention my businesses to buyers.' },
+        { name: 'Music Watcher', does: 'Builds my music brain and captures my taste.' },
       ],
     },
     {
       id: 'decide',
       title: 'Decide',
       engines: [
-        { name: 'Strategist', does: 'Turns a stuck number into a one-week test.' },
-        { name: 'Divergence Engine', does: 'Catches ideas that sound like everyone else’s.' },
-        { name: 'Compound', does: 'Keeps my own finances in view.' },
+        { name: 'Strategist', does: 'Finds a one-week test when a business goal stalls.' },
+        { name: 'Divergence Engine', does: 'Warns me when an idea sounds like everyone else’s.' },
+        { name: 'Compound', does: 'Keeps track of my own finances.' },
       ],
     },
     {
@@ -46,16 +46,16 @@ export const fleet: FleetContent = {
       engines: [
         { name: 'Content Engine', does: 'Turns research into articles, videos and carousels.' },
         { name: 'Ghostwriter', does: 'Drafts talks and scripts from my own recorded words.' },
-        { name: 'Krish Clone', does: 'My voice and face in AI, tested against the real me.' },
+        { name: 'Krish Clone', does: 'My AI voice and face, checked against the real me.' },
       ],
     },
     {
       id: 'check',
       title: 'Check',
       engines: [
-        { name: 'Taste Engine', does: 'Holds what I like, learned from my own words.' },
-        { name: 'Humour Engine', does: 'Reads whether a joke lands, and why.' },
-        { name: 'Software QA', does: 'Looks at every screen on phones and desktops.' },
+        { name: 'Taste Engine', does: 'Learns what I like from my own words.' },
+        { name: 'Humour Engine', does: 'Judges whether a joke will land, and says why.' },
+        { name: 'Software QA', does: 'Checks my websites and apps on phones and desktops.' },
       ],
     },
   ],

@@ -140,8 +140,8 @@ Every section, on the phone layout. `CLAUDE.md` explains why there are two layou
 
 `#the-system`: the twelve engines Krish runs his work on, in four jobs.
 
-- **Bar.** Someone who has never heard of them can say what each engine is for after one read. A name and one line under ten words; no status, money, client or private detail; no count that is not in [FACTS.md](../project-documentation/FACTS.md).
-- **Good.** "Turns a stuck number into a one-week test." (`src/content/fleet.ts`).
+- **Bar.** Someone who has never heard of them can say what each engine is for after one read. A name and one line of about ten words, with no term that needs the engine explained first; no status, money, client or private detail; no count that is not in [FACTS.md](../project-documentation/FACTS.md).
+- **Good.** "Warns me when an idea sounds like everyone else's." (`src/content/fleet.ts`).
 - **Bad.** Krish, 31 December 2026, of the page before it: it "completely underplays and undersells" what he does. The page then gave the system one receipt and a line inside the brain.
 - **Check.** Blocks the merge: `npm test` reads the words for spelling, banned terms and a venture count, and `npm run mobile:check` holds the four cards level. None of them knows whether an engine still does what its line says: that is read from its entry in the harness registry of what each repository does.
 - **Judge.** Krish, for the words. An organiser, for whether it makes him more bookable; none has been asked.
